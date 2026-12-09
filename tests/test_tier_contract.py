@@ -277,12 +277,13 @@ def check_workflow(text):
     assert separator, 'workflow has no native-host job'
     placed = (text.count(FLAG), fast.count(FLAG), native.count(FLAG))
     assert placed == (1, 1, 0), 'portable flag placement: %s' % (placed,)
-    assert re.search(r'(?m)^        run: sh scripts/check\.sh ' + re.escape(FLAG) + ' ', fast), 'portable flag placement: not on the check line'
+    assert re.search(r'(?m)^        run: cmake .* -DDREAMBLAST_TIER=portable ', fast), 'portable flag placement: not on the configure line'
 
 
 check_workflow(workflow)
 refuse('workflow-flag-absent', 'portable flag placement', check_workflow, workflow.replace(FLAG + ' ', '', 1))
-refuse('workflow-flag-twice', 'portable flag placement', check_workflow, workflow.replace('sh scripts/check.sh', 'sh scripts/check.sh ' + FLAG, 1))
+refuse('workflow-flag-twice', 'portable flag placement', check_workflow,
+       workflow.replace(FLAG, FLAG + ' ' + FLAG, 1))
 refuse('workflow-flag-native', 'portable flag placement', check_workflow,
        workflow.replace(FLAG + ' ', '', 1).replace('python3 -I tools/check_host.py', 'python3 -I tools/check_host.py ' + FLAG, 1))
 counted('workflow-flag-placement')
