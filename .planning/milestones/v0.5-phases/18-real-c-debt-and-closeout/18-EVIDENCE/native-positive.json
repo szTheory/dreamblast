@@ -1,0 +1,285 @@
+{
+  "action": "verify-positive",
+  "durations_seconds": {
+    "build": 2.388,
+    "native": 0.688,
+    "total": 3.341
+  },
+  "identity": {
+    "check_run_id": "1c77d1efb9da4e91b3a9ddd2f0c8e733",
+    "check_sha256": "062bc22d4bece2145079899c993b2ee42946957c45f6f852105df38f0eb94365",
+    "core_archive_sha256": "68e09da760abb1244f566f187f0da2739bdd62982e08d9710bebdcdfb3c0ccfe",
+    "core_identity": "dreamblast-0b91b37b72c4af65c475a7ce71a14637ba7a5a1b9ecd8e5f0aaf8cc8f1f1aa43",
+    "core_source_files": {
+      "CMakeLists.txt": "7ea78c48bccef07846ca83d160a99ae05bedd2caaa336e099754bd86077b4316",
+      "cmake/DreamblastConfig.cmake.in": "22b0a0d56411b7df7c83f3b5615e7cbad1d6fc326bc66dd6277c310a8cdbe4c7",
+      "include/dreamblast/dreamblast.h": "0d1af195cf2fd8c757d532c2ebbda74a915c46efdce4273e7ca1edc49eb62db8",
+      "src/db_cpu.c": "c232fd3599fa910e3eaedf919ff5db77b68f2319d534aa36ef3aa3c5e0fb47c4",
+      "src/db_internal.h": "6f8221900762a26b83a59e44c313253c23e18d748cf84eba3a29190c56849cc9",
+      "src/dreamblast.c": "396fcb14e6ea9c2d0bd89993add87ef3d5987f070f010969e49302b48a115f54"
+    },
+    "core_source_sha256": "043687c0cac377309a4aa6f32b7260e47372e4ba48631c88fcb791b965a3e248",
+    "host_executable_sha256": "184ddea32aa2a0da36d953a3ea7d173ecd07af7a2cc8eefff73fb16e00e5be7b",
+    "host_source_files": {
+      "tests/fixtures/sh4/compiled_paced.json": "050afebfd4b5e1716bbfb8f40ae5b45c1bd01075e7ad0b854c05ec9995852518",
+      "tools/check_paced_host.py": "c0478c523a2af9f018c464d02686942907548133b02c47c2a7041fa375bb8dac",
+      "tools/macos/SceneHost.h": "ca240db18a0719a612dfdd29d8856b5209e04ed0eb79949e313a9c7a2bd2594c",
+      "tools/macos/SceneHost.m": "c94683d50f05281de2ffe5389be010a59ae8368c2a60d847b0fd0eaea10317b9",
+      "tools/macos/paced/CMakeLists.txt": "899f1adaa76f6361c1213d1a4f6c0d8d670259236f3fa0152bd4f0c27b10ae2c",
+      "tools/macos/paced/paced_selftest.m": "cd62074afd9a6c9f4402f87b0a2102655e639fbff4611e13b48bbbfcbf2e50cd",
+      "tools/paced_guest.py": "b205cecd62aec11e3f48313b04ff54ce8b258e42188bff58e9327026b5e0a080"
+    },
+    "host_source_sha256": "495e04f00dd08699992e1772806dda58a054bdfb115b65849ae4bec6af4fa1ea",
+    "image_bytes": 1552,
+    "image_sha256": "33108bf5d4f32ec16fe8f90b62152f21c981fa1285f117196b84960a51afc64d",
+    "installed_package_sha256": "b5626db8f608d2017df2f1e7b3bd4a71c44990d7fe701ba68e902dfe7640bad2",
+    "manifest_sha256": "36b8fe9eea5da17055a400eadf24e57cde817f967a7852061affe94e389cd197",
+    "sdk_archive_sha256": "cec97a3b2b05f511337a5afb122a9c89c8c3d9b2d70a9df7537e0723a076e432",
+    "selftest_executable_sha256": "d925014c33f59899feef1a3c754e6e053cded722473731a5ba9830d790e4a17b"
+  },
+  "launch_method": "direct-executable",
+  "limits": {
+    "child_timeout_seconds": 60,
+    "output_bytes": 262144
+  },
+  "own_window": {
+    "authorised": false,
+    "reason": "not-authorised",
+    "status": "unavailable"
+  },
+  "report": {
+    "api_revision": 6,
+    "application_active": false,
+    "build_id": "dreamblast-0b91b37b72c4af65c475a7ce71a14637ba7a5a1b9ecd8e5f0aaf8cc8f1f1aa43",
+    "dispatched_events": 3,
+    "draw_count": 40,
+    "executable_sha256": "d925014c33f59899feef1a3c754e6e053cded722473731a5ba9830d790e4a17b",
+    "exit_code": 0,
+    "failures": [],
+    "image_bytes": 1552,
+    "image_sha256": "33108bf5d4f32ec16fe8f90b62152f21c981fa1285f117196b84960a51afc64d",
+    "mode": "positive",
+    "observations": [
+      {
+        "busy": 0,
+        "name": "tick-progress",
+        "pixel": 2016,
+        "reason": "none",
+        "retired": 75208,
+        "sampled": 65535,
+        "status": "passed",
+        "tick": 18
+      },
+      {
+        "busy": 0,
+        "name": "released",
+        "pixel": 2016,
+        "reason": "none",
+        "retired": 13528,
+        "sampled": 65535,
+        "status": "passed",
+        "tick": 3
+      },
+      {
+        "busy": 0,
+        "name": "responder-press",
+        "pixel": 63488,
+        "reason": "none",
+        "retired": 17642,
+        "sampled": 65531,
+        "status": "passed",
+        "tick": 4
+      },
+      {
+        "busy": 0,
+        "name": "responder-release",
+        "pixel": 2016,
+        "reason": "none",
+        "retired": 25864,
+        "sampled": 65535,
+        "status": "passed",
+        "tick": 6
+      },
+      {
+        "busy": 0,
+        "name": "cached-draw",
+        "pixel": 2016,
+        "reason": "none",
+        "retired": 75208,
+        "sampled": 65535,
+        "status": "passed",
+        "tick": 18
+      },
+      {
+        "busy": 0,
+        "name": "reset",
+        "pixel": 2016,
+        "reason": "none",
+        "retired": 5304,
+        "sampled": 65535,
+        "status": "passed",
+        "tick": 1
+      },
+      {
+        "busy": 0,
+        "name": "own-window-events",
+        "pixel": 0,
+        "reason": "not-authorised",
+        "retired": 0,
+        "sampled": 0,
+        "status": "unavailable",
+        "tick": 0
+      }
+    ],
+    "own_window": {
+      "authorised": false,
+      "reason": "not-authorised",
+      "status": "unavailable"
+    },
+    "pid": 12453,
+    "preflight": [],
+    "queued_events": 0,
+    "reset_count": 1,
+    "responder_calls": 3,
+    "run_id": "d619b0392d6f4cf4bdb833425f9d8cc8",
+    "schema": 1,
+    "status": "passed",
+    "ticks": [
+      [
+        1,
+        65535,
+        5304
+      ],
+      [
+        2,
+        65535,
+        9416
+      ],
+      [
+        3,
+        65535,
+        13528
+      ],
+      [
+        4,
+        65531,
+        17642
+      ],
+      [
+        5,
+        65531,
+        21754
+      ],
+      [
+        6,
+        65535,
+        25864
+      ],
+      [
+        7,
+        65535,
+        29976
+      ],
+      [
+        8,
+        65535,
+        34088
+      ],
+      [
+        9,
+        65535,
+        38201
+      ],
+      [
+        10,
+        65535,
+        42312
+      ],
+      [
+        11,
+        65535,
+        46424
+      ],
+      [
+        12,
+        65535,
+        50536
+      ],
+      [
+        13,
+        65535,
+        54648
+      ],
+      [
+        14,
+        65535,
+        58761
+      ],
+      [
+        15,
+        65535,
+        62872
+      ],
+      [
+        16,
+        65535,
+        66984
+      ],
+      [
+        17,
+        65535,
+        71096
+      ],
+      [
+        18,
+        65535,
+        75208
+      ],
+      [
+        1,
+        65535,
+        5304
+      ]
+    ],
+    "window_key": false,
+    "window_visible": true
+  },
+  "run_id": "d619b0392d6f4cf4bdb833425f9d8cc8",
+  "schema": 2,
+  "stages": [
+    {
+      "category": "PASS",
+      "duration_seconds": 0.024,
+      "exit_code": 0,
+      "name": "install_current_sdk"
+    },
+    {
+      "category": "PASS",
+      "duration_seconds": 0.542,
+      "exit_code": 0,
+      "name": "native_configure"
+    },
+    {
+      "category": "PASS",
+      "duration_seconds": 1.612,
+      "exit_code": 0,
+      "name": "native_build"
+    },
+    {
+      "background_requested": true,
+      "category": "PASS",
+      "duration_seconds": 0.688,
+      "exit_code": 0,
+      "launch_method": "direct-executable",
+      "launched_executable_sha256": "d925014c33f59899feef1a3c754e6e053cded722473731a5ba9830d790e4a17b",
+      "name": "native-positive",
+      "output_bytes": 0,
+      "output_tail": "",
+      "owned_executable_observed": true,
+      "pid": 12453,
+      "process_group": 12453,
+      "semantic_result": "passed"
+    }
+  ],
+  "status": "passed"
+}

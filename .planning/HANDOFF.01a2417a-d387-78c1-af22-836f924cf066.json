@@ -1,0 +1,90 @@
+{
+  "version": "1.0",
+  "timestamp": "2026-12-05T03:59:48.646Z",
+  "session_id": "01a2417a-d387-78c1-af22-836f924cf066",
+  "role": null,
+  "role_id": null,
+  "phase": 18,
+  "phase_name": "Real C, Debt and Closeout",
+  "phase_dir": ".planning/phases/18-real-c-debt-and-closeout",
+  "plan": 7,
+  "task": 1,
+  "total_tasks": 2,
+  "status": "paused",
+  "completed_tasks": [
+    {
+      "id": 1,
+      "name": "Produce and preserve background paced native evidence",
+      "status": "in_progress",
+      "progress": "Implemented direct executable launch with process attribution and cleanup. The current positive started the exact bundle executable but AppKit aborted during RegisterApplication before guest observations. Controls correctly remained gated."
+    }
+  ],
+  "remaining_tasks": [
+    {
+      "id": 1,
+      "name": "Complete background paced native evidence",
+      "status": "blocked",
+      "remaining": "Resolve the AppKit startup refusal on the current host or select a qualified host route. Rerun positive first; run controls only if it passes; then qualify exact frozen artifacts."
+    },
+    {
+      "id": 2,
+      "name": "Close evidence handoff and check retained evidence and cleanup",
+      "status": "not_started"
+    }
+  ],
+  "blockers": [
+    {
+      "description": "The direct native positive aborts in AppKit NSApplication.sharedApplication/RegisterApplication before guest observations. LaunchServices is running; the evidence does not establish that the daemon is down.",
+      "type": "technical",
+      "workaround": "A targeted privileged LaunchServices restart is optional host remediation, not an emulator-core prerequisite, and is not proven to fix the failure. Another Mac is a separate qualification route. Preserve the positive-first gate."
+    }
+  ],
+  "async_jobs": [],
+  "human_actions_pending": [],
+  "decisions": [
+    {
+      "decision": "Use direct executable launch for the paced native positive, bypassing open/NSWorkspace app lookup.",
+      "rationale": "The owner selected this route. It still reaches AppKit registration and currently aborts before guest code.",
+      "phase": "18"
+    },
+    {
+      "decision": "Keep local development and qualification unsigned; defer signing and notarization until distribution work.",
+      "rationale": "The owner clarified signing is not a current concern; historical ad hoc signing did not resolve the launch failure.",
+      "phase": "18"
+    },
+    {
+      "decision": "Do not treat admin access, Spotlight changes, or a system-service restart as prerequisites for emulator-core work.",
+      "rationale": "The emulator core does not use Spotlight. Admin permission was only needed to signal the protected macOS LaunchServices service, which is an optional host diagnostic.",
+      "phase": "18"
+    }
+  ],
+  "uncommitted_files": [
+    " M .planning/STATE.md",
+    " M .planning/config.json",
+    " M .planning/phases/18-real-c-debt-and-closeout/18-07-PLAN.md",
+    " M .planning/phases/18-real-c-debt-and-closeout/18-07-SUMMARY.md",
+    " M .planning/phases/18-real-c-debt-and-closeout/18-CLOSEOUT.md",
+    " M .planning/phases/18-real-c-debt-and-closeout/18-EVIDENCE/SHA256SUMS",
+    " M .planning/phases/18-real-c-debt-and-closeout/18-EVIDENCE/launchservices-host-diagnostic.json",
+    " M .planning/phases/18-real-c-debt-and-closeout/18-EVIDENCE/native-controls.json",
+    " M .planning/phases/18-real-c-debt-and-closeout/18-EVIDENCE/native-positive.json",
+    " M AGENTS.md",
+    " M docs/compiled-guest.md",
+    " M docs/verification.md",
+    " M tests/test_paced_host.py",
+    " M tools/check_paced_host.py",
+    " M tools/macos/paced/CMakeLists.txt",
+    " M tools/qualify_paced.py",
+    "?? .planning/HANDOFF.01a2417a-d387-78c1-af22-836f924cf066.json",
+    "?? .planning/phases/18-real-c-debt-and-closeout/.continue-here.md",
+    "?? .planning/phases/18-real-c-debt-and-closeout/18-EVIDENCE/launchservices-registration-api.json",
+    "?? .planning/phases/18-real-c-debt-and-closeout/18-EVIDENCE/launchservices-restart-refusal.json",
+    "?? .planning/phases/18-real-c-debt-and-closeout/18-EVIDENCE/native-controls-launchservices-refusal.json",
+    "?? .planning/phases/18-real-c-debt-and-closeout/18-EVIDENCE/native-positive-explicit-target-refusal.json",
+    "?? .planning/phases/18-real-c-debt-and-closeout/18-EVIDENCE/native-positive-launchservices-refusal.json",
+    "?? .planning/phases/18-real-c-debt-and-closeout/18-EVIDENCE/native-positive-metadata-refusal.json",
+    "?? .planning/phases/18-real-c-debt-and-closeout/18-EVIDENCE/native-positive-nsworkspace-refusal.json"
+  ],
+  "next_action": "On resume, read this handoff and .planning/STATE.md, then continue Phase 18 Plan 18-07 by evaluating a supported route for the AppKit startup refusal. Do not assume the daemon is down or request admin access for core emulator work. Preserve positive-first ordering; controls run only after a passing positive.",
+  "context_notes": "The owner invoked $gsd-autonomous, authorized repair/requalification, selected direct launch, then clarified that signing should wait until distribution. The owner questioned the admin request; we corrected the handoff to make a LaunchServices restart optional host repair, not an emulator requirement. No user action is pending. The owner then invoked $gsd-pause-work.\n\nThe current direct run is recorded in .planning/phases/18-real-c-debt-and-closeout/18-EVIDENCE/native-positive.json (run ID 3be659a354a542ecb7c94130a259f01c). The exact executable was observed in its own process group, then exited -6/SIGABRT in AppKit RegisterApplication before guest observations. native-controls.json is not-run; controls were gated after the failed positive. No paced qualification was produced.\n\nlaunchctl print showed LaunchServices running as PID 141 with an active endpoint. launchctl kickstart -k was refused by SIP; unprivileged launchctl kill SIGTERM was denied; sudo -n required a password. No service restart or system setting change succeeded. Spotlight is unrelated.\n\nFocused checks previously passed: paced host driver controls 48/48, qualifier controls 34/34, host check 15 passed, public evidence contract passed with three refusal controls. After the final documentation/evidence edits, all evidence JSON parsed, SHA256SUMS verified, and git diff --check passed. No tests were rerun after those documentation-only edits. No task-owned processes remain; temporary /private/tmp diagnostic files were removed.\n\nThe current working tree contains uncommitted Plan 18-07 implementation/docs/evidence changes plus an unrelated pre-existing .planning/config.json modification. Preserve .planning/config.json untouched. Existing summary placeholder scan found only descriptive uses of the word placeholder, not incomplete summary content.\n\nThe pause workflow session-record command auto-counted the existing 18-07-SUMMARY.md as a completed plan even though its acceptance failed. `STATE.md` was corrected back to 35 completed plans; keep Plan 18-07 blocked until the native positive and closeout acceptance actually pass."
+}

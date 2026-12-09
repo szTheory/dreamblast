@@ -1,0 +1,630 @@
+{
+ "schema": 1,
+ "api": {
+  "revision": 7,
+  "header_sha256": "d1bdc2911e9797ab1274696109a41c5aab436ed5f7166a74b27fe17ef1218306",
+  "measured_with": "shasum -a 256 include/dreamblast/dreamblast.h on 2026-12-05 over the revision 7 header"
+ },
+ "baseline": {
+  "rows": 154,
+  "scene_words": 30018,
+  "program_words": 53384,
+  "diagnostic_words": 14865,
+  "rows_sha256": "ef0d91050046904abf7d602da87034a846d9efeeafd3eaaf7277d44b32a48e78",
+  "measured_with": "tools/vectors.py decode_rows and row_profile_coverage over the src/db_cpu.c row table before any float row exists; the same three counts are asserted by the system probe and the serial capture suites"
+ },
+ "stages": {
+  "tracer": {
+   "rows": 4,
+   "words": 784,
+   "cumulative_rows": 158,
+   "cumulative_scene_words": 30802,
+   "cumulative_program_words": 54168,
+   "cumulative_diagnostic_words": 14865
+  },
+  "moves": {
+   "rows": 7,
+   "words": 1282,
+   "cumulative_rows": 165,
+   "cumulative_scene_words": 32084,
+   "cumulative_program_words": 55450,
+   "cumulative_diagnostic_words": 14865
+  },
+  "transfers": {
+   "rows": 9,
+   "words": 624,
+   "cumulative_rows": 174,
+   "cumulative_scene_words": 32708,
+   "cumulative_program_words": 56074,
+   "cumulative_diagnostic_words": 14865
+  }
+ },
+ "rows": [
+  {
+   "stage": "tracer",
+   "label": "lds-fpscr",
+   "mask": "0xF0FF",
+   "match": "0x406A",
+   "n_role": "gpr_source",
+   "m_role": "fixed",
+   "asm": "LDS R{n},FPSCR",
+   "profiles": [
+    "DB_ROW_SCENE",
+    "DB_ROW_PROGRAM"
+   ],
+   "op": "DB_OP_FPU",
+   "words": 16
+  },
+  {
+   "stage": "tracer",
+   "label": "fmov-s-load",
+   "mask": "0xF00F",
+   "match": "0xF008",
+   "n_role": "fpr_dest",
+   "m_role": "gpr_address",
+   "asm": "FMOV.S @R{m},FR{n}",
+   "profiles": [
+    "DB_ROW_SCENE",
+    "DB_ROW_PROGRAM"
+   ],
+   "op": "DB_OP_FPU",
+   "words": 256
+  },
+  {
+   "stage": "tracer",
+   "label": "fmov-s-store",
+   "mask": "0xF00F",
+   "match": "0xF00A",
+   "n_role": "gpr_address",
+   "m_role": "fpr_source",
+   "asm": "FMOV.S FR{m},@R{n}",
+   "profiles": [
+    "DB_ROW_SCENE",
+    "DB_ROW_PROGRAM"
+   ],
+   "op": "DB_OP_FPU",
+   "words": 256
+  },
+  {
+   "stage": "tracer",
+   "label": "fadd",
+   "mask": "0xF00F",
+   "match": "0xF000",
+   "n_role": "fpr_dest_and_left",
+   "m_role": "fpr_right",
+   "asm": "FADD FR{m},FR{n}",
+   "profiles": [
+    "DB_ROW_SCENE",
+    "DB_ROW_PROGRAM"
+   ],
+   "op": "DB_OP_FPU",
+   "words": 256
+  },
+  {
+   "stage": "moves",
+   "label": "fmov",
+   "mask": "0xF00F",
+   "match": "0xF00C",
+   "n_role": "fpr_dest",
+   "m_role": "fpr_source",
+   "asm": "FMOV FR{m},FR{n}",
+   "profiles": [
+    "DB_ROW_SCENE",
+    "DB_ROW_PROGRAM"
+   ],
+   "op": "DB_OP_FPU",
+   "words": 256
+  },
+  {
+   "stage": "moves",
+   "label": "fmov-s-load-postinc",
+   "mask": "0xF00F",
+   "match": "0xF009",
+   "n_role": "fpr_dest",
+   "m_role": "gpr_address",
+   "asm": "FMOV.S @R{m}+,FR{n}",
+   "profiles": [
+    "DB_ROW_SCENE",
+    "DB_ROW_PROGRAM"
+   ],
+   "op": "DB_OP_FPU",
+   "words": 256
+  },
+  {
+   "stage": "moves",
+   "label": "fmov-s-store-predec",
+   "mask": "0xF00F",
+   "match": "0xF00B",
+   "n_role": "gpr_address",
+   "m_role": "fpr_source",
+   "asm": "FMOV.S FR{m},@-R{n}",
+   "profiles": [
+    "DB_ROW_SCENE",
+    "DB_ROW_PROGRAM"
+   ],
+   "op": "DB_OP_FPU",
+   "words": 256
+  },
+  {
+   "stage": "moves",
+   "label": "fmov-s-load-indexed",
+   "mask": "0xF00F",
+   "match": "0xF006",
+   "n_role": "fpr_dest",
+   "m_role": "gpr_index",
+   "asm": "FMOV.S @(R0,R{m}),FR{n}",
+   "profiles": [
+    "DB_ROW_SCENE",
+    "DB_ROW_PROGRAM"
+   ],
+   "op": "DB_OP_FPU",
+   "words": 256
+  },
+  {
+   "stage": "moves",
+   "label": "fmov-s-store-indexed",
+   "mask": "0xF00F",
+   "match": "0xF007",
+   "n_role": "gpr_index",
+   "m_role": "fpr_source",
+   "asm": "FMOV.S FR{m},@(R0,R{n})",
+   "profiles": [
+    "DB_ROW_SCENE",
+    "DB_ROW_PROGRAM"
+   ],
+   "op": "DB_OP_FPU",
+   "words": 256
+  },
+  {
+   "stage": "moves",
+   "label": "frchg",
+   "mask": "0xFFFF",
+   "match": "0xFBFD",
+   "n_role": "fixed",
+   "m_role": "fixed",
+   "asm": "FRCHG",
+   "profiles": [
+    "DB_ROW_SCENE",
+    "DB_ROW_PROGRAM"
+   ],
+   "op": "DB_OP_FPU",
+   "words": 1
+  },
+  {
+   "stage": "moves",
+   "label": "fschg",
+   "mask": "0xFFFF",
+   "match": "0xF3FD",
+   "n_role": "fixed",
+   "m_role": "fixed",
+   "asm": "FSCHG",
+   "profiles": [
+    "DB_ROW_SCENE",
+    "DB_ROW_PROGRAM"
+   ],
+   "op": "DB_OP_FPU",
+   "words": 1
+  },
+  {
+   "stage": "transfers",
+   "label": "lds-fpul",
+   "mask": "0xF0FF",
+   "match": "0x405A",
+   "n_role": "gpr_source",
+   "m_role": "fixed",
+   "asm": "LDS R{n},FPUL",
+   "profiles": [
+    "DB_ROW_SCENE",
+    "DB_ROW_PROGRAM"
+   ],
+   "op": "DB_OP_FPU",
+   "words": 16
+  },
+  {
+   "stage": "transfers",
+   "label": "lds-l-fpul",
+   "mask": "0xF0FF",
+   "match": "0x4056",
+   "n_role": "gpr_address",
+   "m_role": "fixed",
+   "asm": "LDS.L @R{n}+,FPUL",
+   "profiles": [
+    "DB_ROW_SCENE",
+    "DB_ROW_PROGRAM"
+   ],
+   "op": "DB_OP_FPU",
+   "words": 16
+  },
+  {
+   "stage": "transfers",
+   "label": "sts-fpul",
+   "mask": "0xF0FF",
+   "match": "0x005A",
+   "n_role": "gpr_dest",
+   "m_role": "fixed",
+   "asm": "STS FPUL,R{n}",
+   "profiles": [
+    "DB_ROW_SCENE",
+    "DB_ROW_PROGRAM"
+   ],
+   "op": "DB_OP_FPU",
+   "words": 16
+  },
+  {
+   "stage": "transfers",
+   "label": "sts-l-fpul",
+   "mask": "0xF0FF",
+   "match": "0x4052",
+   "n_role": "gpr_address",
+   "m_role": "fixed",
+   "asm": "STS.L FPUL,@-R{n}",
+   "profiles": [
+    "DB_ROW_SCENE",
+    "DB_ROW_PROGRAM"
+   ],
+   "op": "DB_OP_FPU",
+   "words": 16
+  },
+  {
+   "stage": "transfers",
+   "label": "lds-l-fpscr",
+   "mask": "0xF0FF",
+   "match": "0x4066",
+   "n_role": "gpr_address",
+   "m_role": "fixed",
+   "asm": "LDS.L @R{n}+,FPSCR",
+   "profiles": [
+    "DB_ROW_SCENE",
+    "DB_ROW_PROGRAM"
+   ],
+   "op": "DB_OP_FPU",
+   "words": 16
+  },
+  {
+   "stage": "transfers",
+   "label": "sts-fpscr",
+   "mask": "0xF0FF",
+   "match": "0x006A",
+   "n_role": "gpr_dest",
+   "m_role": "fixed",
+   "asm": "STS FPSCR,R{n}",
+   "profiles": [
+    "DB_ROW_SCENE",
+    "DB_ROW_PROGRAM"
+   ],
+   "op": "DB_OP_FPU",
+   "words": 16
+  },
+  {
+   "stage": "transfers",
+   "label": "sts-l-fpscr",
+   "mask": "0xF0FF",
+   "match": "0x4062",
+   "n_role": "gpr_address",
+   "m_role": "fixed",
+   "asm": "STS.L FPSCR,@-R{n}",
+   "profiles": [
+    "DB_ROW_SCENE",
+    "DB_ROW_PROGRAM"
+   ],
+   "op": "DB_OP_FPU",
+   "words": 16
+  },
+  {
+   "stage": "transfers",
+   "label": "fsub",
+   "mask": "0xF00F",
+   "match": "0xF001",
+   "n_role": "fpr_dest_and_left",
+   "m_role": "fpr_right",
+   "asm": "FSUB FR{m},FR{n}",
+   "profiles": [
+    "DB_ROW_SCENE",
+    "DB_ROW_PROGRAM"
+   ],
+   "op": "DB_OP_FPU",
+   "words": 256
+  },
+  {
+   "stage": "transfers",
+   "label": "fmul",
+   "mask": "0xF00F",
+   "match": "0xF002",
+   "n_role": "fpr_dest_and_left",
+   "m_role": "fpr_right",
+   "asm": "FMUL FR{m},FR{n}",
+   "profiles": [
+    "DB_ROW_SCENE",
+    "DB_ROW_PROGRAM"
+   ],
+   "op": "DB_OP_FPU",
+   "words": 256
+  }
+ ],
+ "words": [
+  {
+   "asm": "LDS R1,FPSCR",
+   "row": "lds-fpscr",
+   "word": "0x416A",
+   "n": 1,
+   "m": 0,
+   "n_reg": "R1",
+   "m_reg": null
+  },
+  {
+   "asm": "FMOV.S @R2,FR0",
+   "row": "fmov-s-load",
+   "word": "0xF028",
+   "n": 0,
+   "m": 2,
+   "n_reg": "FR0",
+   "m_reg": "R2"
+  },
+  {
+   "asm": "FMOV.S @R3,FR1",
+   "row": "fmov-s-load",
+   "word": "0xF138",
+   "n": 1,
+   "m": 3,
+   "n_reg": "FR1",
+   "m_reg": "R3"
+  },
+  {
+   "asm": "FADD FR1,FR0",
+   "row": "fadd",
+   "word": "0xF010",
+   "n": 0,
+   "m": 1,
+   "n_reg": "FR0",
+   "m_reg": "FR1",
+   "writes": "FR0"
+  },
+  {
+   "asm": "FMOV.S FR0,@R4",
+   "row": "fmov-s-store",
+   "word": "0xF40A",
+   "n": 4,
+   "m": 0,
+   "n_reg": "R4",
+   "m_reg": "FR0"
+  },
+  {
+   "asm": "FADD FR0,FR1",
+   "row": "fadd",
+   "word": "0xF100",
+   "n": 1,
+   "m": 0,
+   "n_reg": "FR1",
+   "m_reg": "FR0",
+   "writes": "FR1",
+   "swapped_control_for": "0xF010"
+  }
+ ],
+ "anchors": [
+  {
+   "lane": "timer",
+   "id": "vector-offset",
+   "sha256": "3d39788dade3cd1b4bff0f1e4dd8d7e365afa4ccf973770cca80525dd58b6f9f"
+  },
+  {
+   "lane": "timer",
+   "id": "imask-compare",
+   "sha256": "8c642dc7178b8a175e3752d54195ba8be288d8ba0df033d2360a283ad0d95473"
+  },
+  {
+   "lane": "timer",
+   "id": "divisor-4-to-16",
+   "sha256": "94bca029394a67eb75a443e3bcbd8cf1284f1906c4aa566e06fec10214bf68fa"
+  },
+  {
+   "lane": "timer",
+   "id": "no-reload",
+   "sha256": "62e3a742b34ccb033678ee6d423cabdec2e86b01a6532b973d6059ec25574217"
+  },
+  {
+   "lane": "timer",
+   "id": "spc-off-by-two",
+   "sha256": "16563b80760b9c8ac88a7413e47f7f18c83eb4c5e26e2311ea83473334574c01"
+  },
+  {
+   "lane": "timer",
+   "id": "no-bank-swap-on-entry",
+   "sha256": "c7e6ce8a143ae353b1931a061f5d4a69df76ed6d6c2943eb51f0e9662102533e"
+  },
+  {
+   "lane": "timer",
+   "id": "no-bank-swap-on-rte",
+   "sha256": "c913beb8b906d261a3894ffa316b0542d302179d223e64e62b1e84f445204a05"
+  },
+  {
+   "lane": "timer",
+   "id": "accept-in-delay-slot",
+   "sha256": "6d2a34c3e99bb5621965072ec69f2bac01b52b4ed02f1cdd049d69ce29e0c41c"
+  },
+  {
+   "lane": "timer",
+   "id": "unf-set-blocks-fire",
+   "sha256": "56708ccdfc46964010e7d898c2a7ddccd9c08ed31799b96ce1d90b1bc586d539"
+  },
+  {
+   "lane": "timer",
+   "id": "tcnt-write-resync-dropped",
+   "sha256": "16c544d24e35180b02b0f06d4ce0f63242c07ace76f1aba05a24df409d23b3df"
+  },
+  {
+   "lane": "paced",
+   "id": "and-or-operator",
+   "sha256": "56b29c31ed462603ec1aedeec8b6dd29acf7117f9b169a9869011368cbbb8f2d"
+  },
+  {
+   "lane": "paced",
+   "id": "and-sign-extended-immediate",
+   "sha256": "56b29c31ed462603ec1aedeec8b6dd29acf7117f9b169a9869011368cbbb8f2d"
+  },
+  {
+   "lane": "paced",
+   "id": "and-decode-mask-widened",
+   "sha256": "b87a0737dbfa7dddb5330ac993bca290f8a20a335742292fc4121527895f203e"
+  },
+  {
+   "lane": "paced",
+   "id": "and-scene-gate-removed",
+   "sha256": "b87a0737dbfa7dddb5330ac993bca290f8a20a335742292fc4121527895f203e"
+  },
+  {
+   "lane": "paced",
+   "id": "shld-direction",
+   "sha256": "017c8db854453ca71e3e7d4d78fdc6940f19f9eec18e679caad5e1d61d831807"
+  },
+  {
+   "lane": "paced",
+   "id": "shld-count-mask",
+   "sha256": "af3237b455a0117aee667f23cd79b7b6cfbd9278d93bb84968199c57daa14073"
+  },
+  {
+   "lane": "paced",
+   "id": "shld-negative-count",
+   "sha256": "34721357c25f98400b605546e33ca65e84fe2286dca82c52d8fabda8ec8a0d31"
+  },
+  {
+   "lane": "paced",
+   "id": "shld-sign-test-inverted",
+   "sha256": "f4055da46cb41fba8e6c4da8fdafdc454de6a51a6a86af3f5af0a948993b92b0"
+  },
+  {
+   "lane": "paced",
+   "id": "shld-decode-mask-widened",
+   "sha256": "b2c5724ba18686be825255324fb93b6c9cce39c935e8a57ba763197370eafdc8"
+  },
+  {
+   "lane": "paced",
+   "id": "shld-scene-gate-removed",
+   "sha256": "b2c5724ba18686be825255324fb93b6c9cce39c935e8a57ba763197370eafdc8"
+  },
+  {
+   "lane": "paced",
+   "id": "and-clobbers-r4",
+   "sha256": "56b29c31ed462603ec1aedeec8b6dd29acf7117f9b169a9869011368cbbb8f2d"
+  },
+  {
+   "lane": "paced",
+   "id": "and-clobbers-r12",
+   "sha256": "56b29c31ed462603ec1aedeec8b6dd29acf7117f9b169a9869011368cbbb8f2d"
+  },
+  {
+   "lane": "paced",
+   "id": "and-clobbers-r15",
+   "sha256": "56b29c31ed462603ec1aedeec8b6dd29acf7117f9b169a9869011368cbbb8f2d"
+  },
+  {
+   "lane": "paced",
+   "id": "and-clobbers-sr",
+   "sha256": "56b29c31ed462603ec1aedeec8b6dd29acf7117f9b169a9869011368cbbb8f2d"
+  },
+  {
+   "lane": "paced",
+   "id": "and-clobbers-vbr",
+   "sha256": "56b29c31ed462603ec1aedeec8b6dd29acf7117f9b169a9869011368cbbb8f2d"
+  },
+  {
+   "lane": "paced",
+   "id": "and-writes-the-rn-field",
+   "sha256": "56b29c31ed462603ec1aedeec8b6dd29acf7117f9b169a9869011368cbbb8f2d"
+  },
+  {
+   "lane": "paced",
+   "id": "shld-clobbers-r4",
+   "sha256": "017c8db854453ca71e3e7d4d78fdc6940f19f9eec18e679caad5e1d61d831807"
+  },
+  {
+   "lane": "paced",
+   "id": "shld-right-clobbers-r4",
+   "sha256": "f821fd407a98505d196793907716dc08efff45119ab2756e3ba074f851acdf7a"
+  },
+  {
+   "lane": "paced",
+   "id": "shld-clobbers-r15",
+   "sha256": "017c8db854453ca71e3e7d4d78fdc6940f19f9eec18e679caad5e1d61d831807"
+  },
+  {
+   "lane": "paced",
+   "id": "shld-clobbers-vbr",
+   "sha256": "017c8db854453ca71e3e7d4d78fdc6940f19f9eec18e679caad5e1d61d831807"
+  },
+  {
+   "lane": "paced",
+   "id": "and-clears-t",
+   "sha256": "56b29c31ed462603ec1aedeec8b6dd29acf7117f9b169a9869011368cbbb8f2d"
+  },
+  {
+   "lane": "paced",
+   "id": "shld-sets-t",
+   "sha256": "017c8db854453ca71e3e7d4d78fdc6940f19f9eec18e679caad5e1d61d831807"
+  },
+  {
+   "lane": "paced",
+   "id": "shld-clears-t",
+   "sha256": "017c8db854453ca71e3e7d4d78fdc6940f19f9eec18e679caad5e1d61d831807"
+  },
+  {
+   "lane": "paced",
+   "id": "and-in-slot-clobbers-r0",
+   "sha256": "56b29c31ed462603ec1aedeec8b6dd29acf7117f9b169a9869011368cbbb8f2d"
+  },
+  {
+   "lane": "paced",
+   "id": "shld-in-slot-ignored",
+   "sha256": "017c8db854453ca71e3e7d4d78fdc6940f19f9eec18e679caad5e1d61d831807"
+  },
+  {
+   "lane": "serial",
+   "id": "boot-pr-wrong",
+   "sha256": "3bc023d96a4dff57cc5256c95d81add4730bf35a5daac0f6d4d8ae905b581b95"
+  },
+  {
+   "lane": "serial",
+   "id": "sentinel-ignores-pending",
+   "sha256": "b699ecf31f37c437f308349b548ae2e630d7b8fddf0fc26cf82badc036d601a5"
+  },
+  {
+   "lane": "serial",
+   "id": "sentinel-constant-wrong",
+   "sha256": "84ddd9858acb5f1e2cf048d0083a0c9c8517f6c4cbdb646a06add9a47b794581"
+  },
+  {
+   "lane": "serial",
+   "id": "ccr-alias-rule-dropped",
+   "sha256": "f4767d2f1c8dfea7f62e8ba927630bca05be6522315ec8a539b759879f46bcb4"
+  },
+  {
+   "lane": "serial",
+   "id": "ccr-value-widened",
+   "sha256": "f4767d2f1c8dfea7f62e8ba927630bca05be6522315ec8a539b759879f46bcb4"
+  },
+  {
+   "lane": "serial",
+   "id": "transmit-enable-gate-dropped",
+   "sha256": "c0db36b4db0078cc34184b4afb6fd538178fa477feff2388601d6ccb986cb59e"
+  },
+  {
+   "lane": "serial",
+   "id": "fifo-reset-gate-dropped",
+   "sha256": "c0db36b4db0078cc34184b4afb6fd538178fa477feff2388601d6ccb986cb59e"
+  },
+  {
+   "lane": "serial",
+   "id": "full-buffer-drops-byte",
+   "sha256": "d84b4f6ce60e749bf83359ce6817c2910e88fb37bb64c68ba941968d6a522b7e"
+  },
+  {
+   "lane": "serial",
+   "id": "drain-keeps-bytes",
+   "sha256": "8aec5e895120f30509dab7b388f04b73bb1de831178e85d72f5bde414d0593ae"
+  },
+  {
+   "lane": "serial",
+   "id": "alias-range-end-moved-down",
+   "sha256": "95ed148e26c05c8a56df5bc1e873645df9af6413a2557732d96b696296173c25"
+  }
+ ]
+}

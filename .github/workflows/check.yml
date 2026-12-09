@@ -1,0 +1,62 @@
+name: Dreamblast diagnostic checks
+"on":
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      run_checks:
+        description: Run the approved two-profile diagnostic check
+        required: true
+        default: false
+        type: boolean
+      run_native_host:
+        description: Run the optional macOS AppKit and Audio Queue qualification
+        required: true
+        default: false
+        type: boolean
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  required-fast:
+    if: ${{ github.event_name != 'workflow_dispatch' || inputs.run_checks }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: gcc-release
+            compiler: gcc
+            build_type: Release
+            sanitizers: "OFF"
+          - name: clang-sanitizers
+            compiler: clang
+            build_type: Debug
+            sanitizers: "ON"
+    env:
+      DREAMBLAST_BUILD_DIR: build-${{ matrix.name }}
+      DREAMBLAST_CI_REPORT: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Canonical diagnostic verification
+        run: sh scripts/check.sh -DDREAMBLAST_TIER=portable -DCMAKE_C_COMPILER=${{ matrix.compiler }} -DCMAKE_BUILD_TYPE=${{ matrix.build_type }} -DDREAMBLAST_SANITIZERS=${{ matrix.sanitizers }}
+  native-host:
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.run_native_host && vars.DREAMBLAST_NATIVE_CI_ENABLED == 'true' }}
+    runs-on: macos-15
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # Requires CMake and Python, foreground AppKit/LaunchServices, and real Audio Queue callback support; runner label does not guarantee these.
+      - name: Native AppKit and Audio Queue qualification
+        run: python3 -I tools/check_host.py --stage all --build-dir build

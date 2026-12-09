@@ -1,0 +1,10 @@
+{
+  "command": "python3 -I tests/test_scene_qualification.py SceneQualificationGuardTests.test_native_ci_is_separately_manual_gated_and_has_no_publication_route",
+  "exitCode": 1,
+  "output": "test_native_ci_is_separately_manual_gated_and_has_no_publication_route (__main__.SceneQualificationGuardTests) ... FAIL\n\n======================================================================\nFAIL: test_native_ci_is_separately_manual_gated_and_has_no_publication_route (__main__.SceneQualificationGuardTests)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/Users/<user>/projects/dreamblast/tests/test_scene_qualification.py\", line 343, in test_native_ci_is_separately_manual_gated_and_has_no_publication_route\n    self.assertIsNotNone(native_match, \"native host must be an isolated opt-in job\")\nAssertionError: unexpectedly None : native host must be an isolated opt-in job\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (failures=1)\n",
+  "targetTest": "test_native_ci_is_separately_manual_gated_and_has_no_publication_route",
+  "targetFile": "tests/test_scene_qualification.py",
+  "expected": "The policy test should fail because the existing workflow has no isolated native-host job.",
+  "actual": "The named test assertion reports that no native-host job was found.",
+  "semanticAssessment": "The named unittest executed and failed on the planned missing-job assertion; this is a genuine workflow-policy gap, not a test discovery or setup failure."
+}

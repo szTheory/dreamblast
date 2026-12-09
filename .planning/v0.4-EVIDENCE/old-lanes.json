@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "decision": "background-only",
+  "status": "not authorised",
+  "owner_answer": "Background only",
+  "answered_on": "2026-11-25",
+  "own_window": "unavailable (not-authorised); never counted as passed",
+  "results": [],
+  "note": "The old 484-byte and 216-byte native lanes and tools/qualify_compiled.py were not re-run on the current Core; their retained records stay stale against it."
+}

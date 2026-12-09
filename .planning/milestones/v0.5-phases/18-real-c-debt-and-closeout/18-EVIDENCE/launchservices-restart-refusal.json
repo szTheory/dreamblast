@@ -1,0 +1,21 @@
+{
+  "action": "restart_launchservices_daemon",
+  "code_signing_used": false,
+  "command": "launchctl kickstart -k system/com.apple.coreservices.launchservicesd",
+  "exit_code": 150,
+  "launchservices_daemon_state_after_attempt": "running",
+  "next_action": "Optional host repair only: if the owner chooses to attempt a targeted LaunchServices restart, run sudo launchctl kill SIGTERM system/com.apple.coreservices.launchservicesd in Terminal. This is not required to build or test the emulator core.",
+  "result": "Operation not permitted while System Integrity Protection is engaged",
+  "schema": 1,
+  "spotlight_changed": false,
+  "system_settings_changed": false,
+  "unprivileged_signal_attempt": {
+    "command": "launchctl kill SIGTERM system/com.apple.coreservices.launchservicesd",
+    "result": "Not privileged to signal service",
+    "daemon_state_before_and_after": "running; PID 141"
+  },
+  "noninteractive_admin_attempt": {
+    "command": "sudo -n launchctl kill SIGTERM system/com.apple.coreservices.launchservicesd",
+    "result": "sudo: a password is required"
+  }
+}

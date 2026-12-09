@@ -1,0 +1,28 @@
+{
+  "contract": "1.0.0",
+  "flavor": "core",
+  "milestone": "v0.8",
+  "phases": [
+    {
+      "number": "25",
+      "name": "Bounded ELF32 Parser and Flatten",
+      "status": "not_started"
+    },
+    {
+      "number": "26",
+      "name": "ELF Boot Profile, Stub Ledger and Consumer Lane",
+      "status": "not_started"
+    },
+    {
+      "number": "27",
+      "name": "Breadth, Debt and Exact-Artifact Closeout",
+      "status": "not_started"
+    }
+  ],
+  "next": {
+    "command": "/gsd-discuss-phase",
+    "label": "Discuss Phase 25",
+    "reason": "v0.8 roadmap approved — start the first phase"
+  },
+  "updated_at": "2026-12-09T14:42:00.000Z"
+}

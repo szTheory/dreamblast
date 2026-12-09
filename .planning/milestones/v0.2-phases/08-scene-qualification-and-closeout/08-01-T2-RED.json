@@ -1,0 +1,10 @@
+{
+  "command": "python3 -I tests/test_scene_qualification.py SceneQualificationGuardTests.test_missing_native_telemetry_is_refused",
+  "exitCode": 1,
+  "output": "test_missing_native_telemetry_is_refused (__main__.SceneQualificationGuardTests) ... FAIL\n\n======================================================================\nFAIL: test_missing_native_telemetry_is_refused (__main__.SceneQualificationGuardTests)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/Users/<user>/projects/dreamblast/tests/test_scene_qualification.py\", line 107, in test_missing_native_telemetry_is_refused\n    self.assertTrue(any(\"native telemetry\" in error for error in errors), errors)\nAssertionError: False is not true : ['canonical check source manifest digest differs', 'fixed replay metadata identity is invalid']\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (failures=1)\n",
+  "targetTest": "test_missing_native_telemetry_is_refused",
+  "targetFile": "tests/test_scene_qualification.py",
+  "expected": "A record missing the actual app monotonic interval, work counters and peak RSS is refused with a native telemetry error.",
+  "actual": "The validator accepts the missing native telemetry and reports only unrelated canonical-source and replay-metadata fixture errors.",
+  "semanticAssessment": "The named unittest target executed and failed on its explicit refusal assertion for the planned missing-telemetry behavior."
+}

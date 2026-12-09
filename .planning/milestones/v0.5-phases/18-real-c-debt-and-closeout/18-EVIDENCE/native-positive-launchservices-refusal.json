@@ -1,0 +1,84 @@
+{
+  "action": "verify-positive",
+  "detail": "LaunchServices stage NATIVE_LAUNCH exit=1; The application <workspace>/build-phase14/native/runs/881c8896de0940179f97e8e43676acd9/host-build/dreamblast-paced-selftest.app cannot be opened for an unexpected reason, error=Error Domain=NSOSStatusErrorDomain Code=-10827 \"kLSNoExecutableErr: The executable is missing\" UserInfo={_LSLine=4277, _LSFunction=_LSOpenStuffCallLocal, _LSFile=LSOpenCore.mm, _LSErrorMessage=kLSNoExecutableErr}\n",
+  "durations_seconds": {
+    "build": 2.218,
+    "total": 2.393
+  },
+  "failure_category": "NATIVE_LAUNCH",
+  "identity": {
+    "check_run_id": "bb898504f3b94b23a8fdd8c8b91b5920",
+    "check_sha256": "1c1d249c1af76bd3cbcba169106fb410e61181e16a3e4017e8be063d6b5d6c79",
+    "core_archive_sha256": "89f0618ce0cb9ba0852337e7185afd136be0c32d3f7157d979bacd21cc95726e",
+    "core_identity": "dreamblast-0b91b37b72c4af65c475a7ce71a14637ba7a5a1b9ecd8e5f0aaf8cc8f1f1aa43",
+    "core_source_files": {
+      "CMakeLists.txt": "7ea78c48bccef07846ca83d160a99ae05bedd2caaa336e099754bd86077b4316",
+      "cmake/DreamblastConfig.cmake.in": "22b0a0d56411b7df7c83f3b5615e7cbad1d6fc326bc66dd6277c310a8cdbe4c7",
+      "include/dreamblast/dreamblast.h": "0d1af195cf2fd8c757d532c2ebbda74a915c46efdce4273e7ca1edc49eb62db8",
+      "src/db_cpu.c": "c232fd3599fa910e3eaedf919ff5db77b68f2319d534aa36ef3aa3c5e0fb47c4",
+      "src/db_internal.h": "6f8221900762a26b83a59e44c313253c23e18d748cf84eba3a29190c56849cc9",
+      "src/dreamblast.c": "396fcb14e6ea9c2d0bd89993add87ef3d5987f070f010969e49302b48a115f54"
+    },
+    "core_source_sha256": "043687c0cac377309a4aa6f32b7260e47372e4ba48631c88fcb791b965a3e248",
+    "host_executable_sha256": "184ddea32aa2a0da36d953a3ea7d173ecd07af7a2cc8eefff73fb16e00e5be7b",
+    "host_source_files": {
+      "tests/fixtures/sh4/compiled_paced.json": "050afebfd4b5e1716bbfb8f40ae5b45c1bd01075e7ad0b854c05ec9995852518",
+      "tools/check_paced_host.py": "a97d84586d47c396b91a9bedfdb2ac6d1365093e95f396f294abc9c141d0515d",
+      "tools/macos/SceneHost.h": "ca240db18a0719a612dfdd29d8856b5209e04ed0eb79949e313a9c7a2bd2594c",
+      "tools/macos/SceneHost.m": "c94683d50f05281de2ffe5389be010a59ae8368c2a60d847b0fd0eaea10317b9",
+      "tools/macos/paced/CMakeLists.txt": "6f05127764fc51b06fcaefc6591f66418e351da94232f6fa021a140e41cc076b",
+      "tools/macos/paced/paced_selftest.m": "cd62074afd9a6c9f4402f87b0a2102655e639fbff4611e13b48bbbfcbf2e50cd",
+      "tools/paced_guest.py": "b205cecd62aec11e3f48313b04ff54ce8b258e42188bff58e9327026b5e0a080"
+    },
+    "host_source_sha256": "3ff24f09a0a704f00a8652178fd10ca83147894edf1d23d1b5a5125ae3364847",
+    "image_bytes": 1552,
+    "image_sha256": "33108bf5d4f32ec16fe8f90b62152f21c981fa1285f117196b84960a51afc64d",
+    "installed_package_sha256": "b5626db8f608d2017df2f1e7b3bd4a71c44990d7fe701ba68e902dfe7640bad2",
+    "manifest_sha256": "36b8fe9eea5da17055a400eadf24e57cde817f967a7852061affe94e389cd197",
+    "sdk_archive_sha256": "2a77c3f5c5d28d0e2dc57a27ce25236b398f94717ff94d0e1539ebf67678766d",
+    "selftest_executable_sha256": "d925014c33f59899feef1a3c754e6e053cded722473731a5ba9830d790e4a17b"
+  },
+  "limits": {
+    "child_timeout_seconds": 60,
+    "output_bytes": 262144
+  },
+  "own_window": {
+    "authorised": false,
+    "reason": "not-authorised",
+    "status": "unavailable"
+  },
+  "run_id": "881c8896de0940179f97e8e43676acd9",
+  "schema": 1,
+  "stages": [
+    {
+      "category": "PASS",
+      "duration_seconds": 0.023,
+      "exit_code": 0,
+      "name": "install_current_sdk"
+    },
+    {
+      "category": "PASS",
+      "duration_seconds": 0.528,
+      "exit_code": 0,
+      "name": "native_configure"
+    },
+    {
+      "category": "PASS",
+      "duration_seconds": 1.453,
+      "exit_code": 0,
+      "name": "native_build"
+    },
+    {
+      "category": "NATIVE_LAUNCH",
+      "detail": "H exit=1; The application <workspace>/build-phase14/native/runs/881c8896de0940179f97e8e43676acd9/host-build/dreamblast-paced-selftest.app cannot be opened for an unexpected reason, error=Error Domain=NSOSStatusErrorDomain Code=-10827 \"kLSNoExecutableErr: The executable is missing\" UserInfo={_LSLine=4277, _LSFunction=_LSOpenStuffCallLocal, _LSFile=LSOpenCore.mm, _LSErrorMessage=kLSNoExecutableErr}\n",
+      "exit_code": 1,
+      "expected_exit_code": 0,
+      "launched_executable_sha256": "d925014c33f59899feef1a3c754e6e053cded722473731a5ba9830d790e4a17b",
+      "launcher_pid": 43162,
+      "name": "native-positive",
+      "output_bytes": 409,
+      "pid": 43162
+    }
+  ],
+  "status": "failed"
+}

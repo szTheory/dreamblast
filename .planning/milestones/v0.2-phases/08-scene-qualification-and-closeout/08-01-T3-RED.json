@@ -1,0 +1,10 @@
+{
+  "command": "python3 -I tests/test_scene_qualification.py SceneQualificationGuardTests.test_required_gui_free_suites_are_registered_once_with_timeouts",
+  "exitCode": 1,
+  "output": "test_required_gui_free_suites_are_registered_once_with_timeouts (__main__.SceneQualificationGuardTests) ... FAIL\n\n======================================================================\nFAIL: test_required_gui_free_suites_are_registered_once_with_timeouts (__main__.SceneQualificationGuardTests)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/Users/<user>/projects/dreamblast/tests/test_scene_qualification.py\", line 232, in test_required_gui_free_suites_are_registered_once_with_timeouts\n    self.assertEqual(set(required), expected)\nAssertionError: Items in the second set but not the first:\n'scene_qualification_contract'\n'host_driver_contract'\n\n----------------------------------------------------------------------\nRan 1 test in 0.002s\n\nFAILED (failures=1)",
+  "targetTest": "test_required_gui_free_suites_are_registered_once_with_timeouts",
+  "targetFile": "tests/test_scene_qualification.py",
+  "expected": "The canonical required inventory contains all original twelve suites and the two newly planned GUI-free contract suites, with bounded CTest registration.",
+  "actual": "The assertion failed because required-suites.json still contains only the original twelve suite names.",
+  "semanticAssessment": "The named unittest target ran and reported the missing suite names before their CMake or required-inventory implementation."
+}

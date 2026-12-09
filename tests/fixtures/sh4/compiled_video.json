@@ -1,0 +1,146 @@
+{
+  "schema": 1,
+  "fixture_id": "dreamblast-original-compiled-video-v1",
+  "profile": "dreamcast-direct-load-video",
+  "source_sha256": {
+    "tests/fixtures/sh4/compiled_video.c": "4e2db027b3d41065f7aa6173733daef10a64a11c7711462f6201d97cfdee8f84",
+    "tests/fixtures/sh4/compiled_video.ld": "bd3f751eb12e928fa73fd1864af5db8e0d3723ca25b896adcd419b9b250cf8b9",
+    "tests/consumer/video.c": "6bc8c357406875401dcd2f23ed7d8555fcd65a5127bd3d03dc69c6caac9f0edd"
+  },
+  "image": {
+    "bytes": 1552,
+    "sha256": "2ad3706db764ad670279232fa7c92640f240b5578fe7366aee2c7318c08bd100",
+    "load": 2348875776,
+    "entry": 2348875776,
+    "bss_start": 2348941312,
+    "bss_end": 2348941312,
+    "vector": 2348877312,
+    "handler": 2348875924,
+    "sr_word": 2348876104
+  },
+  "oracle": {
+    "count": 2349006848,
+    "marker": 2349006852,
+    "slot_ptr": 2349006856,
+    "slots": 2349006864,
+    "slot_span": 127,
+    "bar_y": 104,
+    "bar_x": 32,
+    "tile_w": 32,
+    "tile_h": 32,
+    "tiles": 8,
+    "green": 2016,
+    "red": 63488,
+    "frames": 3,
+    "intevt": 800
+  },
+  "trampoline": [
+    53249,
+    16427,
+    9,
+    9
+  ],
+  "distances": {
+    "tstr_store_index": 37,
+    "tstr_to_marker": 1,
+    "vector_to_handler": 3,
+    "handler_to_tcnt_load": 1,
+    "tcnt_load_to_store": 5
+  },
+  "entry_stores": [
+    [
+      4,
+      2690613316,
+      8388613
+    ],
+    [
+      4,
+      2690613320,
+      9
+    ],
+    [
+      4,
+      2690613328,
+      0
+    ],
+    [
+      4,
+      2690613340,
+      1293471
+    ],
+    [
+      4,
+      2349006848,
+      0
+    ],
+    [
+      4,
+      2349006852,
+      0
+    ],
+    [
+      4,
+      2349006856,
+      2349006864
+    ],
+    [
+      4,
+      2690607408,
+      8
+    ],
+    [
+      4,
+      2690607360,
+      24
+    ],
+    [
+      4,
+      2690613452,
+      1376516
+    ],
+    [
+      4,
+      2690613464,
+      34341721
+    ],
+    [
+      4,
+      4292345864,
+      4294967295
+    ],
+    [
+      4,
+      4292345868,
+      4294967295
+    ],
+    [
+      2,
+      4292345872,
+      0
+    ],
+    [
+      1,
+      4292345860,
+      1
+    ],
+    [
+      4,
+      2349006852,
+      1
+    ]
+  ],
+  "rights": {
+    "code": "original-local-authorized",
+    "assets": "none",
+    "runtime": "none-linked",
+    "generated_binary": "original-local-authorized",
+    "redistribution": "not-authorized-pending-owner-decision"
+  },
+  "reference": "R01UH0456EJ0702",
+  "timing": {
+    "divisor": 16,
+    "band_low": 3303300,
+    "band_high": 3370034
+  },
+  "frame_sha256": "7d814205f17f86f8fccf7875a1b9802e96ceee9f984cc1b44d82e1cb86ffcd34"
+}

@@ -1,0 +1,2538 @@
+{
+  "schema": 1,
+  "sources": {
+    "A": {
+      "document": "Renesas SH7750/SH7750S/SH7750R Group Hardware Manual",
+      "number": "R01UH0456EJ0702",
+      "revision": "Rev. 7.02",
+      "role": "primary"
+    },
+    "B": {
+      "document": "STMicroelectronics/Hitachi SH-4 CPU Core Architecture",
+      "number": "ADCS 7182230F",
+      "revision": "preliminary data 2002",
+      "role": "second reader only; non-authoritative mirror"
+    }
+  },
+  "kinds": {
+    "M": "manual statement",
+    "S": "declared simplification or model choice, not a hardware claim",
+    "D": "derived by arithmetic or adjacency from M and S entries"
+  },
+  "literals": [
+    {
+      "id": "ldc-sr",
+      "form": "LDC Rm,SR",
+      "value": "0100mmmm00001110",
+      "kind": "M",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "7 Instruction Set",
+        "table": "Table 7.8",
+        "page": "223-224"
+      },
+      "second_source": {
+        "document": "ADCS 7182230F",
+        "section": null,
+        "table": null,
+        "page": "340-347"
+      },
+      "xs": true,
+      "mask": "F0FF",
+      "match": "400E"
+    },
+    {
+      "id": "ldc-vbr",
+      "form": "LDC Rm,VBR",
+      "value": "0100mmmm00101110",
+      "kind": "M",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "7 Instruction Set",
+        "table": "Table 7.8",
+        "page": "223-224"
+      },
+      "second_source": {
+        "document": "ADCS 7182230F",
+        "section": null,
+        "table": null,
+        "page": "340-347"
+      },
+      "xs": true,
+      "mask": "F0FF",
+      "match": "402E"
+    },
+    {
+      "id": "ldc-ssr",
+      "form": "LDC Rm,SSR",
+      "value": "0100mmmm00111110",
+      "kind": "M",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "7 Instruction Set",
+        "table": "Table 7.8",
+        "page": "223-224"
+      },
+      "second_source": {
+        "document": "ADCS 7182230F",
+        "section": null,
+        "table": null,
+        "page": "340-347"
+      },
+      "xs": true,
+      "mask": "F0FF",
+      "match": "403E"
+    },
+    {
+      "id": "ldc-spc",
+      "form": "LDC Rm,SPC",
+      "value": "0100mmmm01001110",
+      "kind": "M",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "7 Instruction Set",
+        "table": "Table 7.8",
+        "page": "223-224"
+      },
+      "second_source": {
+        "document": "ADCS 7182230F",
+        "section": null,
+        "table": null,
+        "page": "340-347"
+      },
+      "xs": true,
+      "mask": "F0FF",
+      "match": "404E"
+    },
+    {
+      "id": "ldc-l-sr",
+      "form": "LDC.L @Rm+,SR",
+      "value": "0100mmmm00000111",
+      "kind": "M",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "7 Instruction Set",
+        "table": "Table 7.8",
+        "page": "223-224"
+      },
+      "second_source": {
+        "document": "ADCS 7182230F",
+        "section": null,
+        "table": null,
+        "page": "340-347"
+      },
+      "xs": true,
+      "mask": "F0FF",
+      "match": "4007"
+    },
+    {
+      "id": "ldc-l-vbr",
+      "form": "LDC.L @Rm+,VBR",
+      "value": "0100mmmm00100111",
+      "kind": "M",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "7 Instruction Set",
+        "table": "Table 7.8",
+        "page": "223-224"
+      },
+      "second_source": {
+        "document": "ADCS 7182230F",
+        "section": null,
+        "table": null,
+        "page": "340-347"
+      },
+      "xs": true,
+      "mask": "F0FF",
+      "match": "4027"
+    },
+    {
+      "id": "ldc-l-ssr",
+      "form": "LDC.L @Rm+,SSR",
+      "value": "0100mmmm00110111",
+      "kind": "M",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "7 Instruction Set",
+        "table": "Table 7.8",
+        "page": "223-224"
+      },
+      "second_source": {
+        "document": "ADCS 7182230F",
+        "section": null,
+        "table": null,
+        "page": "340-347"
+      },
+      "xs": true,
+      "mask": "F0FF",
+      "match": "4037"
+    },
+    {
+      "id": "ldc-l-spc",
+      "form": "LDC.L @Rm+,SPC",
+      "value": "0100mmmm01000111",
+      "kind": "M",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "7 Instruction Set",
+        "table": "Table 7.8",
+        "page": "223-224"
+      },
+      "second_source": {
+        "document": "ADCS 7182230F",
+        "section": null,
+        "table": null,
+        "page": "340-347"
+      },
+      "xs": true,
+      "mask": "F0FF",
+      "match": "4047"
+    },
+    {
+      "id": "stc-sr",
+      "form": "STC SR,Rn",
+      "value": "0000nnnn00000010",
+      "kind": "M",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "7 Instruction Set",
+        "table": "Table 7.8",
+        "page": "223-224"
+      },
+      "xs": true,
+      "mask": "F0FF",
+      "match": "0002"
+    },
+    {
+      "id": "stc-vbr",
+      "form": "STC VBR,Rn",
+      "value": "0000nnnn00100010",
+      "kind": "M",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "7 Instruction Set",
+        "table": "Table 7.8",
+        "page": "223-224"
+      },
+      "xs": true,
+      "mask": "F0FF",
+      "match": "0022"
+    },
+    {
+      "id": "stc-ssr",
+      "form": "STC SSR,Rn",
+      "value": "0000nnnn00110010",
+      "kind": "M",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "7 Instruction Set",
+        "table": "Table 7.8",
+        "page": "223-224"
+      },
+      "xs": true,
+      "mask": "F0FF",
+      "match": "0032"
+    },
+    {
+      "id": "stc-spc",
+      "form": "STC SPC,Rn",
+      "value": "0000nnnn01000010",
+      "kind": "M",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "7 Instruction Set",
+        "table": "Table 7.8",
+        "page": "223-224"
+      },
+      "xs": true,
+      "mask": "F0FF",
+      "match": "0042"
+    },
+    {
+      "id": "stc-sgr",
+      "form": "STC SGR,Rn",
+      "value": "0000nnnn00111010",
+      "kind": "M",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "7 Instruction Set",
+        "table": "Table 7.8",
+        "page": "223-224"
+      },
+      "xs": true,
+      "mask": "F0FF",
+      "match": "003A"
+    },
+    {
+      "id": "stc-l-sr",
+      "form": "STC.L SR,@-Rn",
+      "value": "0100nnnn00000011",
+      "kind": "M",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "7 Instruction Set",
+        "table": "Table 7.8",
+        "page": "223-224"
+      },
+      "xs": true,
+      "mask": "F0FF",
+      "match": "4003"
+    },
+    {
+      "id": "stc-l-vbr",
+      "form": "STC.L VBR,@-Rn",
+      "value": "0100nnnn00100011",
+      "kind": "M",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "7 Instruction Set",
+        "table": "Table 7.8",
+        "page": "223-224"
+      },
+      "xs": true,
+      "mask": "F0FF",
+      "match": "4023"
+    },
+    {
+      "id": "stc-l-ssr",
+      "form": "STC.L SSR,@-Rn",
+      "value": "0100nnnn00110011",
+      "kind": "M",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "7 Instruction Set",
+        "table": "Table 7.8",
+        "page": "223-224"
+      },
+      "xs": true,
+      "mask": "F0FF",
+      "match": "4033"
+    },
+    {
+      "id": "stc-l-spc",
+      "form": "STC.L SPC,@-Rn",
+      "value": "0100nnnn01000011",
+      "kind": "M",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "7 Instruction Set",
+        "table": "Table 7.8",
+        "page": "223-224"
+      },
+      "xs": true,
+      "mask": "F0FF",
+      "match": "4043"
+    },
+    {
+      "id": "stc-l-sgr",
+      "form": "STC.L SGR,@-Rn",
+      "value": "0100nnnn00110010",
+      "kind": "M",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "7 Instruction Set",
+        "table": "Table 7.8",
+        "page": "223-224"
+      },
+      "xs": true,
+      "mask": "F0FF",
+      "match": "4032"
+    },
+    {
+      "id": "rte",
+      "form": "RTE (delayed branch; SSR to SR, SPC to PC)",
+      "value": "0000000000101011",
+      "kind": "M",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "7 Instruction Set",
+        "table": "Table 7.8",
+        "page": "223-224"
+      },
+      "second_source": {
+        "document": "ADCS 7182230F",
+        "section": null,
+        "table": null,
+        "page": "425-426"
+      },
+      "xs": true,
+      "mask": "FFFF",
+      "match": "002B"
+    },
+    {
+      "id": "trapa",
+      "form": "TRAPA #imm",
+      "value": "11000011iiiiiiii",
+      "kind": "M",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "7 Instruction Set",
+        "table": "Table 7.8",
+        "page": "223-224"
+      },
+      "second_source": {
+        "document": "ADCS 7182230F",
+        "section": null,
+        "table": null,
+        "page": "475"
+      },
+      "xs": true,
+      "mask": "FF00",
+      "match": "C300"
+    },
+    {
+      "id": "mov-l-postinc",
+      "form": "MOV.L @Rm+,Rn",
+      "value": "0110nnnnmmmm0110",
+      "kind": "M",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "7 Instruction Set",
+        "table": "Table 7.3",
+        "page": "216"
+      },
+      "second_source": {
+        "document": "ADCS 7182230F",
+        "section": null,
+        "table": null,
+        "page": "387"
+      },
+      "xs": true,
+      "mask": "F00F",
+      "match": "6006"
+    },
+    {
+      "id": "ldc-sgr",
+      "form": "LDC Rm,SGR (refused by model decision)",
+      "value": "0100mmmm00111010",
+      "kind": "S",
+      "source": {
+        "document": "Dreamblast model decision, stated in this entry",
+        "section": "SGR loads are not decoded",
+        "table": null,
+        "page": "absent from Table 7.8 pp.223-224; sh-elf-as 2.47 accepts 0x413A, so the assembler is not evidence"
+      },
+      "xs": false,
+      "mask": "F0FF",
+      "match": "403A",
+      "fact": "refused: DB_STOP_UNSUPPORTED_OPCODE, scene token GBR-DBR-BANK"
+    },
+    {
+      "id": "ldc-l-sgr",
+      "form": "LDC.L @Rm+,SGR (refused by model decision)",
+      "value": "0100mmmm00110110",
+      "kind": "S",
+      "source": {
+        "document": "Dreamblast model decision, stated in this entry",
+        "section": "SGR loads are not decoded",
+        "table": null,
+        "page": "absent from Table 7.8 pp.223-224; sh-elf-as 2.47 accepts 0x4136, so the assembler is not evidence"
+      },
+      "xs": false,
+      "mask": "F0FF",
+      "match": "4036",
+      "fact": "refused: DB_STOP_UNSUPPORTED_OPCODE, scene token GBR-DBR-BANK"
+    },
+    {
+      "id": "sr-bit-md",
+      "fact": "SR bit 30 MD (privilege mode); other bits reserved, always read as 0 and written with 0",
+      "kind": "M",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "2.2.4",
+        "table": null,
+        "page": "62"
+      },
+      "value": "0x40000000",
+      "xs": false
+    },
+    {
+      "id": "sr-bit-rb",
+      "fact": "SR bit 29 RB (register bank); other bits reserved, always read as 0 and written with 0",
+      "kind": "M",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "2.2.4",
+        "table": null,
+        "page": "62"
+      },
+      "value": "0x20000000",
+      "xs": false
+    },
+    {
+      "id": "sr-bit-bl",
+      "fact": "SR bit 28 BL (exception/interrupt block); other bits reserved, always read as 0 and written with 0",
+      "kind": "M",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "2.2.4",
+        "table": null,
+        "page": "62"
+      },
+      "value": "0x10000000",
+      "xs": false
+    },
+    {
+      "id": "sr-bit-fd",
+      "fact": "SR bit 15 FD; other bits reserved, always read as 0 and written with 0",
+      "kind": "M",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "2.2.4",
+        "table": null,
+        "page": "62"
+      },
+      "value": "0x00008000",
+      "xs": false
+    },
+    {
+      "id": "sr-bit-m",
+      "fact": "SR bit 9 M; other bits reserved, always read as 0 and written with 0",
+      "kind": "M",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "2.2.4",
+        "table": null,
+        "page": "62"
+      },
+      "value": "0x00000200",
+      "xs": false
+    },
+    {
+      "id": "sr-bit-q",
+      "fact": "SR bit 8 Q; other bits reserved, always read as 0 and written with 0",
+      "kind": "M",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "2.2.4",
+        "table": null,
+        "page": "62"
+      },
+      "value": "0x00000100",
+      "xs": false
+    },
+    {
+      "id": "sr-imask",
+      "fact": "SR bits 7-4 IMASK; other bits reserved, always read as 0 and written with 0",
+      "kind": "M",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "2.2.4",
+        "table": null,
+        "page": "62"
+      },
+      "value": "0x000000F0",
+      "xs": false
+    },
+    {
+      "id": "sr-bit-s",
+      "fact": "SR bit 1 S; other bits reserved, always read as 0 and written with 0",
+      "kind": "M",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "2.2.4",
+        "table": null,
+        "page": "62"
+      },
+      "value": "0x00000002",
+      "xs": false
+    },
+    {
+      "id": "sr-bit-t",
+      "fact": "SR bit 0 T; other bits reserved, always read as 0 and written with 0",
+      "kind": "M",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "2.2.4",
+        "table": null,
+        "page": "62"
+      },
+      "value": "0x00000001",
+      "xs": false
+    },
+    {
+      "id": "sr-mask",
+      "fact": "Sum of the nine SR bit values above: 0x40000000+0x20000000+0x10000000+0x8000+0x200+0x100+0xF0+0x2+0x1",
+      "kind": "D",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "2.2.4",
+        "table": null,
+        "page": "62"
+      },
+      "value": "0x700083F3",
+      "derivation": "arithmetic over sr-bit-* entries",
+      "xs": false
+    },
+    {
+      "id": "sr-reset-value",
+      "fact": "Power-on/manual-reset SR is MD=1 RB=1 BL=1 FD=0 IMASK=1111; VBR resets to 0; SSR/SPC/SGR are undefined",
+      "kind": "M",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "2.2.4",
+        "table": "Table 2.1",
+        "page": "63-64"
+      },
+      "value": "0x700000F0",
+      "xs": false
+    },
+    {
+      "id": "expevt-trapa",
+      "fact": "TRAPA is a completion-type exception: priority 4, vector (VBR), offset H'100, EXPEVT code H'160",
+      "kind": "M",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "5",
+        "table": "Table 5.2",
+        "page": "152"
+      },
+      "value": "0x00000160",
+      "second_source": {
+        "document": "ADCS 7182230F",
+        "section": null,
+        "table": null,
+        "page": "130"
+      },
+      "xs": false
+    },
+    {
+      "id": "vector-general-offset",
+      "fact": "General exception vector offset from VBR",
+      "kind": "M",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "5",
+        "table": "Table 5.2",
+        "page": "152"
+      },
+      "value": "0x00000100",
+      "xs": false
+    },
+    {
+      "id": "trapa-entry",
+      "fact": "TRAPA: PC+2 -> SPC; SR -> SSR; R15 -> SGR; imm<<2 -> TRA; H'160 -> EXPEVT; SR.MD=1, SR.RB=1, SR.BL=1; VBR+H'100 -> PC",
+      "kind": "M",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "5.6.3(8)",
+        "table": null,
+        "page": "171"
+      },
+      "second_source": {
+        "document": "ADCS 7182230F",
+        "section": null,
+        "table": null,
+        "page": "130"
+      },
+      "xs": false
+    },
+    {
+      "id": "tra-from-imm",
+      "fact": "TRA receives the TRAPA immediate shifted left two bits (bits 9:2)",
+      "kind": "M",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "5.6.3(8)",
+        "table": "Figure 5.1",
+        "page": "171; 150"
+      },
+      "xs": false
+    },
+    {
+      "id": "p4-tra",
+      "fact": "TRA register address, 32-bit access",
+      "kind": "M",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "5",
+        "table": "Table 5.1",
+        "page": "149"
+      },
+      "value": "0xFF000020",
+      "xs": false
+    },
+    {
+      "id": "p4-expevt",
+      "fact": "EXPEVT register address, 32-bit access",
+      "kind": "M",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "5",
+        "table": "Table 5.1",
+        "page": "149"
+      },
+      "value": "0xFF000024",
+      "xs": false
+    },
+    {
+      "id": "p4-intevt",
+      "fact": "INTEVT register address, 32-bit access",
+      "kind": "M",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "5",
+        "table": "Table 5.1",
+        "page": "149"
+      },
+      "value": "0xFF000028",
+      "xs": false
+    },
+    {
+      "id": "p4-area7-alias",
+      "fact": "The same registers are also addressed in area 7 as H'1F0000xx; the alias is not modelled",
+      "kind": "M",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "5",
+        "table": "Table 5.1",
+        "page": "149"
+      },
+      "value": "0x1F0000xx",
+      "xs": false
+    },
+    {
+      "id": "exception-register-reserved-bits",
+      "fact": "EXPEVT/INTEVT hold a 12-bit code and TRA holds imm in bits 9:2; reserved bits read 0 and should only be written with 0",
+      "kind": "M",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "5",
+        "table": "Figure 5.1",
+        "page": "150"
+      },
+      "xs": false
+    },
+    {
+      "id": "rte-restore",
+      "fact": "RTE restores SPC to PC and SSR to SR; the SGR contents are not written back to R15",
+      "kind": "M",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "5.3.1 and 5.5.4",
+        "table": null,
+        "page": "151"
+      },
+      "xs": false
+    },
+    {
+      "id": "rte-slot-sr",
+      "fact": "In the RTE delay slot the MD bit is used before modification for instruction access and after modification for data access; S, T, M, Q, FD, BL and RB after modification are used; STC and STC.L SR access all SR bits after modification",
+      "kind": "M",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "7.1 (introduction text)",
+        "table": null,
+        "page": "210"
+      },
+      "second_source": {
+        "document": "ADCS 7182230F",
+        "section": null,
+        "table": null,
+        "page": "425-426"
+      },
+      "xs": false
+    },
+    {
+      "id": "completion-spc-rule",
+      "fact": "A completion-type exception saves the address of the instruction after the exception instruction in SPC",
+      "kind": "M",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "5.7 note 3",
+        "table": null,
+        "page": "182"
+      },
+      "xs": false
+    },
+    {
+      "id": "delayed-branch-spc-rule",
+      "fact": "A completion-type exception raised in a delayed branch saves the branch destination in SPC",
+      "kind": "M",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "5.7 note 3b",
+        "table": null,
+        "page": "182"
+      },
+      "xs": false
+    },
+    {
+      "id": "bl-exception-manual-reset",
+      "fact": "An exception while BL=1 is a manual reset (EXPEVT H'20) with SPC/SSR undefined; interrupts are held pending while BL=1",
+      "kind": "M",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "5.7 note 2",
+        "table": null,
+        "page": "182"
+      },
+      "xs": false
+    },
+    {
+      "id": "rte-slot-exception-undefined",
+      "fact": "An exception must not be generated in an RTE delay slot; the operation is undefined",
+      "kind": "M",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "5.7 note 4",
+        "table": null,
+        "page": "183"
+      },
+      "xs": false
+    },
+    {
+      "id": "slot-illegal-sources",
+      "fact": "Slot-illegal instruction exception (code H'1A0) sources include TRAPA, LDC Rm,SR, LDC.L @Rm+,SR, RTE and the branch/PC-relative forms in a delay slot",
+      "kind": "M",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "5.6.3(10)",
+        "table": null,
+        "page": "173"
+      },
+      "value": "0x000001A0",
+      "xs": false
+    },
+    {
+      "id": "vector-slot-restriction",
+      "fact": "No BT/BF/BT/S/BF/S/BRA/BSR may be placed at VBR+H'100, +H'400 or +H'600",
+      "kind": "M",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "5.8",
+        "table": null,
+        "page": "183"
+      },
+      "xs": false
+    },
+    {
+      "id": "mov-l-postinc-m-eq-n",
+      "fact": "MOV.L @Rm+,Rn with m == n: the loaded value is the result and Rm is not incremented",
+      "kind": "M",
+      "source": {
+        "document": "ADCS 7182230F",
+        "section": null,
+        "table": null,
+        "page": "387"
+      },
+      "xs": false
+    },
+    {
+      "id": "ldc-l-increment-order",
+      "fact": "LDC.L @Rm+,SR increments Rm before SR is written",
+      "kind": "M",
+      "source": {
+        "document": "ADCS 7182230F",
+        "section": null,
+        "table": null,
+        "page": "347"
+      },
+      "xs": false
+    },
+    {
+      "id": "sgr-stc-only",
+      "fact": "SGR has STC and STC.L rows only; no LDC or LDC.L SGR row exists in the SH7750 instruction tables",
+      "kind": "M",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "7 Instruction Set",
+        "table": "Table 7.8",
+        "page": "223-224"
+      },
+      "second_source": {
+        "document": "ADCS 7182230F",
+        "section": null,
+        "table": "Table 44",
+        "page": null
+      },
+      "xs": false
+    },
+    {
+      "id": "trapa-errata-unmodelled",
+      "fact": "TRAPA usage-note errata (cache, ITLB, FPU-register corruption) need caches or ITLB enabled; none is modelled",
+      "kind": "M",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "7.4.1",
+        "table": null,
+        "page": "227"
+      },
+      "xs": false
+    },
+    {
+      "id": "initial-sr",
+      "fact": "Initial direct-load SR: MD=1 RB=0 BL=0 IMASK=0xF (declared, not the reset value, which has BL=1)",
+      "kind": "S",
+      "source": {
+        "document": "Dreamblast model decision, stated in this entry",
+        "section": "initial direct-load state",
+        "table": null,
+        "page": "declared initial direct-load state"
+      },
+      "value": "0x400000F0",
+      "xs": false
+    },
+    {
+      "id": "initial-expevt",
+      "fact": "EXPEVT is 0 after db_load/db_reset (the manual leaves it undefined)",
+      "kind": "S",
+      "source": {
+        "document": "Dreamblast model decision, stated in this entry",
+        "section": "initial direct-load state",
+        "table": null,
+        "page": "declared initial direct-load state"
+      },
+      "value": "0x00000000",
+      "xs": false
+    },
+    {
+      "id": "initial-intevt",
+      "fact": "INTEVT is 0 after db_load/db_reset (the manual leaves it undefined)",
+      "kind": "S",
+      "source": {
+        "document": "Dreamblast model decision, stated in this entry",
+        "section": "initial direct-load state",
+        "table": null,
+        "page": "declared initial direct-load state"
+      },
+      "value": "0x00000000",
+      "xs": false
+    },
+    {
+      "id": "initial-tra",
+      "fact": "TRA is 0 after db_load/db_reset (the manual leaves it undefined)",
+      "kind": "S",
+      "source": {
+        "document": "Dreamblast model decision, stated in this entry",
+        "section": "initial direct-load state",
+        "table": null,
+        "page": "declared initial direct-load state"
+      },
+      "value": "0x00000000",
+      "xs": false
+    },
+    {
+      "id": "initial-ssr",
+      "fact": "SSR is 0 after db_load/db_reset (the manual leaves it undefined)",
+      "kind": "S",
+      "source": {
+        "document": "Dreamblast model decision, stated in this entry",
+        "section": "initial direct-load state",
+        "table": null,
+        "page": "declared initial direct-load state"
+      },
+      "value": "0x00000000",
+      "xs": false
+    },
+    {
+      "id": "initial-spc",
+      "fact": "SPC is 0 after db_load/db_reset (the manual leaves it undefined)",
+      "kind": "S",
+      "source": {
+        "document": "Dreamblast model decision, stated in this entry",
+        "section": "initial direct-load state",
+        "table": null,
+        "page": "declared initial direct-load state"
+      },
+      "value": "0x00000000",
+      "xs": false
+    },
+    {
+      "id": "initial-sgr",
+      "fact": "SGR is 0 after db_load/db_reset (the manual leaves it undefined)",
+      "kind": "S",
+      "source": {
+        "document": "Dreamblast model decision, stated in this entry",
+        "section": "initial direct-load state",
+        "table": null,
+        "page": "declared initial direct-load state"
+      },
+      "value": "0x00000000",
+      "xs": false
+    },
+    {
+      "id": "initial-vbr",
+      "fact": "VBR is 0 after db_load/db_reset (the manual leaves it undefined)",
+      "kind": "S",
+      "source": {
+        "document": "Dreamblast model decision, stated in this entry",
+        "section": "initial direct-load state",
+        "table": null,
+        "page": "declared initial direct-load state"
+      },
+      "value": "0x00000000",
+      "xs": false
+    },
+    {
+      "id": "initial-inactive-bank",
+      "fact": "the inactive R0-R7 bank is 0 after db_load/db_reset (the manual leaves it undefined)",
+      "kind": "S",
+      "source": {
+        "document": "Dreamblast model decision, stated in this entry",
+        "section": "initial direct-load state",
+        "table": null,
+        "page": "declared initial direct-load state"
+      },
+      "value": "0x00000000",
+      "xs": false
+    },
+    {
+      "id": "ssr-ldc-operation",
+      "fact": "The operation lines of LDC Rm,SSR and LDC.L @Rm+,SSR are SSR=R[m] and SSR=Read_Long(R[m]) with no mask, while the SR forms carry R[m]&0x700083F3; what SSR reserved bits read back as on hardware is not documented there",
+      "kind": "M",
+      "source": {
+        "document": "Renesas SH-4 Software Manual REJ09B0318-0600 Rev. 6.00",
+        "section": "9.50",
+        "table": null,
+        "page": "313-314"
+      },
+      "value": "SSR=R[m]",
+      "xs": false
+    },
+    {
+      "id": "ssr-load-stored-unmasked",
+      "fact": "A source word of 0xFFFFFFFF loaded into SSR by LDC or LDC.L is stored unchanged and STC reads it back as 0xFFFFFFFF; this follows the two operation lines above and says nothing about hardware reserved-bit readback",
+      "kind": "D",
+      "source": {
+        "document": "Renesas SH-4 Software Manual REJ09B0318-0600 Rev. 6.00",
+        "section": "9.50",
+        "table": null,
+        "page": "313-314"
+      },
+      "value": "0xFFFFFFFF",
+      "derivation": "SSR=R[m] and SSR=Read_Long(R[m]) applied to the source word 0xFFFFFFFF",
+      "xs": false
+    },
+    {
+      "id": "ldc-sr-md0-refused",
+      "fact": "LDC Rm,SR (and LDC.L @Rm+,SR) whose value has MD=0 stops before any mutation",
+      "kind": "S",
+      "source": {
+        "document": "Dreamblast model decision, stated in this entry",
+        "section": "privilege checks",
+        "table": null,
+        "page": "user mode and privilege checks are unmodelled"
+      },
+      "stop": "DB_STOP_UNSUPPORTED_OPCODE",
+      "token": "user-mode",
+      "xs": false
+    },
+    {
+      "id": "rte-ssr-md0-refused",
+      "fact": "RTE with SSR.MD == 0 stops before any mutation",
+      "kind": "S",
+      "source": {
+        "document": "Dreamblast model decision, stated in this entry",
+        "section": "privilege checks",
+        "table": null,
+        "page": "closes the LDC SSR then RTE bypass"
+      },
+      "stop": "DB_STOP_UNSUPPORTED_OPCODE",
+      "token": "user-mode",
+      "xs": false
+    },
+    {
+      "id": "trapa-bl1-refused",
+      "fact": "TRAPA with BL=1 stops before any mutation: manual reset transition not modelled",
+      "kind": "S",
+      "source": {
+        "document": "Dreamblast model decision, stated in this entry",
+        "section": "exception with BL=1",
+        "table": null,
+        "page": "documented limit"
+      },
+      "stop": "DB_STOP_UNSUPPORTED_OPCODE",
+      "token": "exception-reset-state",
+      "xs": false
+    },
+    {
+      "id": "slot-illegal-not-converted",
+      "fact": "TRAPA, LDC Rm,SR, LDC.L @Rm+,SR and RTE in a delay slot stop in the scene profile without entering exception 0x1A0",
+      "kind": "S",
+      "source": {
+        "document": "Dreamblast model decision, stated in this entry",
+        "section": "slot-illegal exception",
+        "table": null,
+        "page": "no architectural conversion in v0.4"
+      },
+      "stop": "DB_STOP_ILLEGAL_SLOT",
+      "token": "slot-illegal-exception",
+      "xs": false
+    },
+    {
+      "id": "p4-stored-as-written",
+      "fact": "EXPEVT, INTEVT and TRA store 32-bit values exactly as written, including reserved bits (documented simplification of Figure 5.1)",
+      "kind": "S",
+      "source": {
+        "document": "Dreamblast model decision, stated in this entry",
+        "section": "P4 event registers",
+        "table": null,
+        "page": "declared simplification"
+      },
+      "xs": false
+    },
+    {
+      "id": "unsupported-refusal-convention",
+      "fact": "Every UNSUPPORTED_OPCODE refusal keeps pc and retired, reports fault_address 0 and the refused word as opcode; P4 LOAD and STORE faults report the access address",
+      "kind": "S",
+      "source": {
+        "document": "Dreamblast model decision, stated in this entry",
+        "section": "existing Core convention",
+        "table": null,
+        "page": "final decode arm"
+      },
+      "xs": false
+    },
+    {
+      "id": "scene-unsupported-tokens",
+      "fact": "The scene profile unsupported string gains: interrupts, TMU, other-P4, SLEEP, user-mode, slot-illegal-exception, exception-reset-state, GBR-DBR-BANK",
+      "kind": "S",
+      "source": {
+        "document": "Dreamblast model decision, stated in this entry",
+        "section": "profile unsupported tokens",
+        "table": null,
+        "page": "strings may gain tokens"
+      },
+      "xs": false
+    },
+    {
+      "id": "tracer-sr-initial",
+      "fact": "STC SR before any LDC SR",
+      "kind": "D",
+      "source": {
+        "document": "Dreamblast model decision, stated in this entry",
+        "section": "initial direct-load state",
+        "table": null,
+        "page": "declared initial direct-load state"
+      },
+      "value": "0x400000F0",
+      "derivation": "initial-sr",
+      "xs": false
+    },
+    {
+      "id": "tracer-vbr-readback",
+      "fact": "STC VBR after LDC R8,VBR equals the R8 value (VBR = entry 0x8C010000 + 0x200)",
+      "kind": "D",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "7 Instruction Set",
+        "table": "Table 7.8",
+        "page": "223-224"
+      },
+      "value": "0x8C010200",
+      "derivation": "ldc-vbr, stc-vbr",
+      "xs": false
+    },
+    {
+      "id": "tracer-after-r0",
+      "fact": "Bank-0 R0 marker survives the trap and RTE: the handler runs in bank 1",
+      "kind": "D",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "5.6.3(8)",
+        "table": null,
+        "page": "171"
+      },
+      "value": "0x00000011",
+      "derivation": "trapa-entry (RB set swaps R0-R7), rte-restore",
+      "xs": false
+    },
+    {
+      "id": "tracer-after-r1",
+      "fact": "RTE slot STC SR,R1 writes bank-0 R1 with the SR restored from SSR",
+      "kind": "D",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "7.1 (introduction text)",
+        "table": null,
+        "page": "210"
+      },
+      "value": "0x400000F0",
+      "derivation": "rte-slot-sr: swap and SR restore happen at RTE time",
+      "xs": false
+    },
+    {
+      "id": "tracer-after-r15",
+      "fact": "R15 after RTE is the handler value (0x8CFFFFFC-8), not restored from SGR",
+      "kind": "D",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "5.3.1 and 5.5.4",
+        "table": null,
+        "page": "151"
+      },
+      "value": "0x8CFFFFF4",
+      "derivation": "rte-restore",
+      "xs": false
+    },
+    {
+      "id": "tracer-after2-r15",
+      "fact": "R15 after the second RTE",
+      "kind": "D",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "5.6.3(8)",
+        "table": null,
+        "page": "171"
+      },
+      "value": "0x8CFFFFEC",
+      "derivation": "tracer-after-r15 and one more ADD #-8",
+      "xs": false
+    },
+    {
+      "id": "tracer-sentinel",
+      "fact": "Completion sentinel stored last",
+      "kind": "D",
+      "source": {
+        "document": "Dreamblast test constant, stated in this entry",
+        "section": "suite",
+        "table": null,
+        "page": "sentinel"
+      },
+      "value": "0xD0C0FFEE",
+      "derivation": "declared test constant",
+      "xs": false
+    },
+    {
+      "id": "tracer-entry-r1",
+      "fact": "Handler entry R1 on the first trap is the zeroed bank 1",
+      "kind": "D",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "5.6.3(8)",
+        "table": null,
+        "page": "171"
+      },
+      "value": "0x00000000",
+      "derivation": "initial-inactive-bank",
+      "xs": false
+    },
+    {
+      "id": "tracer-handler-r0",
+      "fact": "Handler R0 is bank 1, zeroed",
+      "kind": "D",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "5.6.3(8)",
+        "table": null,
+        "page": "171"
+      },
+      "value": "0x00000000",
+      "derivation": "initial-inactive-bank",
+      "xs": false
+    },
+    {
+      "id": "tracer-handler-sr",
+      "fact": "Handler SR: MD, RB and BL set over 0x400000F0",
+      "kind": "D",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "5.6.3(8)",
+        "table": null,
+        "page": "171"
+      },
+      "value": "0x700000F0",
+      "derivation": "initial-sr + sr-bit-rb + sr-bit-bl",
+      "xs": false
+    },
+    {
+      "id": "tracer-spc",
+      "fact": "SPC = TRAPA address 0x8C01001C + 2",
+      "kind": "D",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "5.6.3(8)",
+        "table": null,
+        "page": "171"
+      },
+      "value": "0x8C01001E",
+      "derivation": "completion-spc-rule",
+      "xs": false
+    },
+    {
+      "id": "tracer-ssr",
+      "fact": "SSR = SR at TRAPA (T=0)",
+      "kind": "D",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "5.6.3(8)",
+        "table": null,
+        "page": "171"
+      },
+      "value": "0x400000F0",
+      "derivation": "trapa-entry",
+      "xs": false
+    },
+    {
+      "id": "tracer-sgr",
+      "fact": "SGR = R15 at TRAPA = direct-load stack",
+      "kind": "D",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "5.6.3(8)",
+        "table": null,
+        "page": "171"
+      },
+      "value": "0x8CFFFFFC",
+      "derivation": "trapa-entry; stack 0x8CFFFFFC from the profile",
+      "xs": false
+    },
+    {
+      "id": "tracer-tra",
+      "fact": "TRA for TRAPA #0x15",
+      "kind": "D",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "5.6.3(8)",
+        "table": null,
+        "page": "171"
+      },
+      "value": "0x00000054",
+      "derivation": "tra-from-imm: 0x15 << 2",
+      "xs": false
+    },
+    {
+      "id": "tracer-expevt",
+      "fact": "EXPEVT after TRAPA",
+      "kind": "D",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "5",
+        "table": "Table 5.2",
+        "page": "152"
+      },
+      "value": "0x00000160",
+      "derivation": "expevt-trapa",
+      "xs": false
+    },
+    {
+      "id": "tracer-intevt",
+      "fact": "INTEVT never written: declared initial value",
+      "kind": "D",
+      "source": {
+        "document": "Dreamblast model decision, stated in this entry",
+        "section": "initial direct-load state",
+        "table": null,
+        "page": "declared initial direct-load state"
+      },
+      "value": "0x00000000",
+      "derivation": "initial-intevt",
+      "xs": false
+    },
+    {
+      "id": "tracer-entry-r1-2",
+      "fact": "Second trap entry R1 is the value handler 1 left in bank 1, so the RTE slot did not write bank 1",
+      "kind": "D",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "7.1 (introduction text)",
+        "table": null,
+        "page": "210"
+      },
+      "value": "0x700000F0",
+      "derivation": "tracer-handler-sr; rte-slot-sr",
+      "xs": false
+    },
+    {
+      "id": "tracer-spc-2",
+      "fact": "SPC = second TRAPA address 0x8C010026 + 2",
+      "kind": "D",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "5.6.3(8)",
+        "table": null,
+        "page": "171"
+      },
+      "value": "0x8C010028",
+      "derivation": "completion-spc-rule",
+      "xs": false
+    },
+    {
+      "id": "tracer-sgr-2",
+      "fact": "SGR = R15 after handler 1 ADD #-8",
+      "kind": "D",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "5.6.3(8)",
+        "table": null,
+        "page": "171"
+      },
+      "value": "0x8CFFFFF4",
+      "derivation": "trapa-entry",
+      "xs": false
+    },
+    {
+      "id": "tracer-tra-2",
+      "fact": "TRA for TRAPA #0x2A",
+      "kind": "D",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "5.6.3(8)",
+        "table": null,
+        "page": "171"
+      },
+      "value": "0x000000A8",
+      "derivation": "tra-from-imm: 0x2A << 2",
+      "xs": false
+    },
+    {
+      "id": "tracer-handler-vector",
+      "fact": "First handler word address: VBR 0x8C010200 + 0x100",
+      "kind": "D",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "5.6.3(8)",
+        "table": null,
+        "page": "171"
+      },
+      "value": "0x8C010300",
+      "derivation": "vector-general-offset",
+      "xs": false
+    },
+    {
+      "id": "tflag-sr-t1",
+      "fact": "SR written with 0x400000F1 (MD, IMASK=F, T=1) reads back 0x400000F1: every set bit lies inside sr-mask and T is bit 0",
+      "kind": "D",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "2.2.4",
+        "table": null,
+        "page": "62"
+      },
+      "value": "0x400000F1",
+      "derivation": "sr-mask contains 0x400000F1; sr-bit-t is bit 0",
+      "xs": false
+    },
+    {
+      "id": "tflag-sr-t0",
+      "fact": "After TST #0xFF,R0 with R0 nonzero clears T, STC SR of that SR reads 0x400000F0: only bit 0 differs from tflag-sr-t1",
+      "kind": "D",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "2.2.4",
+        "table": null,
+        "page": "62"
+      },
+      "value": "0x400000F0",
+      "derivation": "tflag-sr-t1 with sr-bit-t cleared",
+      "xs": false
+    },
+    {
+      "id": "tflag-entry-sr-t1",
+      "fact": "Handler SR of a TRAPA taken with SR = 0x400000F1: MD, RB and BL are set and T is carried over, because the exception entry operation writes no other SR bit",
+      "kind": "D",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "5.6.3(8)",
+        "table": null,
+        "page": "171"
+      },
+      "value": "0x700000F1",
+      "derivation": "trapa-entry: tflag-sr-t1 with sr-bit-rb and sr-bit-bl set; TRAPA_exception() lists no write to T",
+      "xs": false
+    },
+    {
+      "id": "tflag-tra-2a",
+      "fact": "TRA for TRAPA #0x2A",
+      "kind": "D",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "5.6.3(8)",
+        "table": "Figure 5.1",
+        "page": "171; 150"
+      },
+      "value": "0x000000A8",
+      "derivation": "tra-from-imm: 0x2A << 2",
+      "xs": false
+    },
+    {
+      "id": "tflag-tra-80",
+      "fact": "TRA for TRAPA #0x80: the immediate is 8-bit unsigned (TRA bits 9:2), so bit 7 is not sign-extended",
+      "kind": "D",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "5.6.3(8)",
+        "table": "Figure 5.1",
+        "page": "171; 150"
+      },
+      "value": "0x00000200",
+      "derivation": "tra-from-imm: 0x80 << 2",
+      "xs": false
+    },
+    {
+      "id": "tflag-tra-ff",
+      "fact": "TRA for TRAPA #0xFF: all eight immediate bits reach TRA bits 9:2",
+      "kind": "D",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "5.6.3(8)",
+        "table": "Figure 5.1",
+        "page": "171; 150"
+      },
+      "value": "0x000003FC",
+      "derivation": "tra-from-imm: 0xFF << 2",
+      "xs": false
+    },
+    {
+      "id": "nb-ldc-gbr",
+      "form": "LDC Rm,GBR",
+      "value": "0100mmmm00011110",
+      "kind": "D",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "7 Instruction Set",
+        "table": "Table 7.8",
+        "page": "223-224"
+      },
+      "xs": false,
+      "mask": "F0FF",
+      "match": "401E",
+      "fact": "neighbour of a Table 7.8 row: undecoded by the Core, stops UNSUPPORTED_OPCODE with nothing retired"
+    },
+    {
+      "id": "nb-ldc-undef-5e",
+      "form": "undefined 4m5E",
+      "value": "0100mmmm01011110",
+      "kind": "D",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "7 Instruction Set",
+        "table": "Table 7.8",
+        "page": "223-224"
+      },
+      "xs": false,
+      "mask": "F0FF",
+      "match": "405E",
+      "fact": "neighbour of a Table 7.8 row: undecoded by the Core, stops UNSUPPORTED_OPCODE with nothing retired"
+    },
+    {
+      "id": "nb-ldc-undef-6e",
+      "form": "undefined 4m6E",
+      "value": "0100mmmm01101110",
+      "kind": "D",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "7 Instruction Set",
+        "table": "Table 7.8",
+        "page": "223-224"
+      },
+      "xs": false,
+      "mask": "F0FF",
+      "match": "406E",
+      "fact": "neighbour of a Table 7.8 row: undecoded by the Core, stops UNSUPPORTED_OPCODE with nothing retired"
+    },
+    {
+      "id": "nb-ldc-undef-7e",
+      "form": "undefined 4m7E",
+      "value": "0100mmmm01111110",
+      "kind": "D",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "7 Instruction Set",
+        "table": "Table 7.8",
+        "page": "223-224"
+      },
+      "xs": false,
+      "mask": "F0FF",
+      "match": "407E",
+      "fact": "neighbour of a Table 7.8 row: undecoded by the Core, stops UNSUPPORTED_OPCODE with nothing retired"
+    },
+    {
+      "id": "nb-ldc-rn-bank",
+      "form": "LDC Rm,Rn_BANK (4m8E..4mFE)",
+      "value": "0100mmmm1nnn1110",
+      "kind": "D",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "7 Instruction Set",
+        "table": "Table 7.8",
+        "page": "223-224"
+      },
+      "xs": false,
+      "mask": "F08F",
+      "match": "408E",
+      "fact": "neighbour of a Table 7.8 row: undecoded by the Core, stops UNSUPPORTED_OPCODE with nothing retired"
+    },
+    {
+      "id": "nb-ldc-dbr",
+      "form": "LDC Rm,DBR",
+      "value": "0100mmmm11111010",
+      "kind": "D",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "7 Instruction Set",
+        "table": "Table 7.8",
+        "page": "223-224"
+      },
+      "xs": false,
+      "mask": "F0FF",
+      "match": "40FA",
+      "fact": "neighbour of a Table 7.8 row: undecoded by the Core, stops UNSUPPORTED_OPCODE with nothing retired"
+    },
+    {
+      "id": "nb-lds-mach",
+      "form": "LDS Rm,MACH",
+      "value": "0100mmmm00001010",
+      "kind": "D",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "7 Instruction Set",
+        "table": "Table 7.8",
+        "page": "223-224"
+      },
+      "xs": false,
+      "mask": "F0FF",
+      "match": "400A",
+      "fact": "neighbour of a Table 7.8 row: undecoded by the Core, stops UNSUPPORTED_OPCODE with nothing retired"
+    },
+    {
+      "id": "nb-lds-macl",
+      "form": "LDS Rm,MACL",
+      "value": "0100mmmm00011010",
+      "kind": "D",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "7 Instruction Set",
+        "table": "Table 7.8",
+        "page": "223-224"
+      },
+      "xs": false,
+      "mask": "F0FF",
+      "match": "401A",
+      "fact": "neighbour of a Table 7.8 row: undecoded by the Core, stops UNSUPPORTED_OPCODE with nothing retired"
+    },
+    {
+      "id": "nb-lds-pr",
+      "form": "LDS Rm,PR",
+      "value": "0100mmmm00101010",
+      "kind": "D",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "7 Instruction Set",
+        "table": "Table 7.8",
+        "page": "223-224"
+      },
+      "xs": false,
+      "mask": "F0FF",
+      "match": "402A",
+      "fact": "neighbour of a Table 7.8 row: undecoded by the Core, stops UNSUPPORTED_OPCODE with nothing retired"
+    },
+    {
+      "id": "nb-lds-fpscr",
+      "form": "LDS Rm,FPSCR",
+      "value": "0100mmmm01101010",
+      "kind": "D",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "7 Instruction Set",
+        "table": "Table 7.8",
+        "page": "223-224"
+      },
+      "xs": false,
+      "mask": "F0FF",
+      "match": "406A",
+      "fact": "neighbour of a Table 7.8 row: undecoded by the Core, stops UNSUPPORTED_OPCODE with nothing retired"
+    },
+    {
+      "id": "nb-ldc-l-gbr",
+      "form": "LDC.L @Rm+,GBR",
+      "value": "0100mmmm00010111",
+      "kind": "D",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "7 Instruction Set",
+        "table": "Table 7.8",
+        "page": "223-224"
+      },
+      "xs": false,
+      "mask": "F0FF",
+      "match": "4017",
+      "fact": "neighbour of a Table 7.8 row: undecoded by the Core, stops UNSUPPORTED_OPCODE with nothing retired"
+    },
+    {
+      "id": "nb-ldc-l-undef-57",
+      "form": "undefined 4m57",
+      "value": "0100mmmm01010111",
+      "kind": "D",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "7 Instruction Set",
+        "table": "Table 7.8",
+        "page": "223-224"
+      },
+      "xs": false,
+      "mask": "F0FF",
+      "match": "4057",
+      "fact": "neighbour of a Table 7.8 row: undecoded by the Core, stops UNSUPPORTED_OPCODE with nothing retired"
+    },
+    {
+      "id": "nb-ldc-l-undef-67",
+      "form": "undefined 4m67",
+      "value": "0100mmmm01100111",
+      "kind": "D",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "7 Instruction Set",
+        "table": "Table 7.8",
+        "page": "223-224"
+      },
+      "xs": false,
+      "mask": "F0FF",
+      "match": "4067",
+      "fact": "neighbour of a Table 7.8 row: undecoded by the Core, stops UNSUPPORTED_OPCODE with nothing retired"
+    },
+    {
+      "id": "nb-ldc-l-undef-77",
+      "form": "undefined 4m77",
+      "value": "0100mmmm01110111",
+      "kind": "D",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "7 Instruction Set",
+        "table": "Table 7.8",
+        "page": "223-224"
+      },
+      "xs": false,
+      "mask": "F0FF",
+      "match": "4077",
+      "fact": "neighbour of a Table 7.8 row: undecoded by the Core, stops UNSUPPORTED_OPCODE with nothing retired"
+    },
+    {
+      "id": "nb-ldc-l-rn-bank",
+      "form": "LDC.L @Rm+,Rn_BANK (4m87..4mF7)",
+      "value": "0100mmmm1nnn0111",
+      "kind": "D",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "7 Instruction Set",
+        "table": "Table 7.8",
+        "page": "223-224"
+      },
+      "xs": false,
+      "mask": "F08F",
+      "match": "4087",
+      "fact": "neighbour of a Table 7.8 row: undecoded by the Core, stops UNSUPPORTED_OPCODE with nothing retired"
+    },
+    {
+      "id": "nb-ldc-l-dbr",
+      "form": "LDC.L @Rm+,DBR",
+      "value": "0100mmmm11110110",
+      "kind": "D",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "7 Instruction Set",
+        "table": "Table 7.8",
+        "page": "223-224"
+      },
+      "xs": false,
+      "mask": "F0FF",
+      "match": "40F6",
+      "fact": "neighbour of a Table 7.8 row: undecoded by the Core, stops UNSUPPORTED_OPCODE with nothing retired"
+    },
+    {
+      "id": "nb-lds-l-mach",
+      "form": "LDS.L @Rm+,MACH",
+      "value": "0100mmmm00000110",
+      "kind": "D",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "7 Instruction Set",
+        "table": "Table 7.8",
+        "page": "223-224"
+      },
+      "xs": false,
+      "mask": "F0FF",
+      "match": "4006",
+      "fact": "neighbour of a Table 7.8 row: undecoded by the Core, stops UNSUPPORTED_OPCODE with nothing retired"
+    },
+    {
+      "id": "nb-lds-l-macl",
+      "form": "LDS.L @Rm+,MACL",
+      "value": "0100mmmm00010110",
+      "kind": "D",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "7 Instruction Set",
+        "table": "Table 7.8",
+        "page": "223-224"
+      },
+      "xs": false,
+      "mask": "F0FF",
+      "match": "4016",
+      "fact": "neighbour of a Table 7.8 row: undecoded by the Core, stops UNSUPPORTED_OPCODE with nothing retired"
+    },
+    {
+      "id": "nb-lds-l-pr",
+      "form": "LDS.L @Rm+,PR",
+      "value": "0100mmmm00100110",
+      "kind": "D",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "7 Instruction Set",
+        "table": "Table 7.8",
+        "page": "223-224"
+      },
+      "xs": false,
+      "mask": "F0FF",
+      "match": "4026",
+      "fact": "neighbour of a Table 7.8 row: undecoded by the Core, stops UNSUPPORTED_OPCODE with nothing retired"
+    },
+    {
+      "id": "nb-stc-gbr",
+      "form": "STC GBR,Rn",
+      "value": "0000nnnn00010010",
+      "kind": "D",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "7 Instruction Set",
+        "table": "Table 7.8",
+        "page": "223-224"
+      },
+      "xs": false,
+      "mask": "F0FF",
+      "match": "0012",
+      "fact": "neighbour of a Table 7.8 row: undecoded by the Core, stops UNSUPPORTED_OPCODE with nothing retired"
+    },
+    {
+      "id": "nb-stc-undef-52",
+      "form": "undefined 0n52",
+      "value": "0000nnnn01010010",
+      "kind": "D",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "7 Instruction Set",
+        "table": "Table 7.8",
+        "page": "223-224"
+      },
+      "xs": false,
+      "mask": "F0FF",
+      "match": "0052",
+      "fact": "neighbour of a Table 7.8 row: undecoded by the Core, stops UNSUPPORTED_OPCODE with nothing retired"
+    },
+    {
+      "id": "nb-stc-undef-62",
+      "form": "undefined 0n62",
+      "value": "0000nnnn01100010",
+      "kind": "D",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "7 Instruction Set",
+        "table": "Table 7.8",
+        "page": "223-224"
+      },
+      "xs": false,
+      "mask": "F0FF",
+      "match": "0062",
+      "fact": "neighbour of a Table 7.8 row: undecoded by the Core, stops UNSUPPORTED_OPCODE with nothing retired"
+    },
+    {
+      "id": "nb-stc-undef-72",
+      "form": "undefined 0n72",
+      "value": "0000nnnn01110010",
+      "kind": "D",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "7 Instruction Set",
+        "table": "Table 7.8",
+        "page": "223-224"
+      },
+      "xs": false,
+      "mask": "F0FF",
+      "match": "0072",
+      "fact": "neighbour of a Table 7.8 row: undecoded by the Core, stops UNSUPPORTED_OPCODE with nothing retired"
+    },
+    {
+      "id": "nb-stc-rm-bank",
+      "form": "STC Rm_BANK,Rn (0n82..0nF2)",
+      "value": "0000nnnn1mmm0010",
+      "kind": "D",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "7 Instruction Set",
+        "table": "Table 7.8",
+        "page": "223-224"
+      },
+      "xs": false,
+      "mask": "F08F",
+      "match": "0082",
+      "fact": "neighbour of a Table 7.8 row: undecoded by the Core, stops UNSUPPORTED_OPCODE with nothing retired"
+    },
+    {
+      "id": "nb-stc-dbr",
+      "form": "STC DBR,Rn",
+      "value": "0000nnnn11111010",
+      "kind": "D",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "7 Instruction Set",
+        "table": "Table 7.8",
+        "page": "223-224"
+      },
+      "xs": false,
+      "mask": "F0FF",
+      "match": "00FA",
+      "fact": "neighbour of a Table 7.8 row: undecoded by the Core, stops UNSUPPORTED_OPCODE with nothing retired"
+    },
+    {
+      "id": "nb-sts-mach",
+      "form": "STS MACH,Rn",
+      "value": "0000nnnn00001010",
+      "kind": "D",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "7 Instruction Set",
+        "table": "Table 7.8",
+        "page": "223-224"
+      },
+      "xs": false,
+      "mask": "F0FF",
+      "match": "000A",
+      "fact": "neighbour of a Table 7.8 row: undecoded by the Core, stops UNSUPPORTED_OPCODE with nothing retired"
+    },
+    {
+      "id": "nb-sts-macl",
+      "form": "STS MACL,Rn",
+      "value": "0000nnnn00011010",
+      "kind": "D",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "7 Instruction Set",
+        "table": "Table 7.8",
+        "page": "223-224"
+      },
+      "xs": false,
+      "mask": "F0FF",
+      "match": "001A",
+      "fact": "neighbour of a Table 7.8 row: undecoded by the Core, stops UNSUPPORTED_OPCODE with nothing retired"
+    },
+    {
+      "id": "nb-sts-pr",
+      "form": "STS PR,Rn",
+      "value": "0000nnnn00101010",
+      "kind": "D",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "7 Instruction Set",
+        "table": "Table 7.8",
+        "page": "223-224"
+      },
+      "xs": false,
+      "mask": "F0FF",
+      "match": "002A",
+      "fact": "neighbour of a Table 7.8 row: undecoded by the Core, stops UNSUPPORTED_OPCODE with nothing retired"
+    },
+    {
+      "id": "nb-stc-l-gbr",
+      "form": "STC.L GBR,@-Rn",
+      "value": "0100nnnn00010011",
+      "kind": "D",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "7 Instruction Set",
+        "table": "Table 7.8",
+        "page": "223-224"
+      },
+      "xs": false,
+      "mask": "F0FF",
+      "match": "4013",
+      "fact": "neighbour of a Table 7.8 row: undecoded by the Core, stops UNSUPPORTED_OPCODE with nothing retired"
+    },
+    {
+      "id": "nb-stc-l-undef-53",
+      "form": "undefined 4n53",
+      "value": "0100nnnn01010011",
+      "kind": "D",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "7 Instruction Set",
+        "table": "Table 7.8",
+        "page": "223-224"
+      },
+      "xs": false,
+      "mask": "F0FF",
+      "match": "4053",
+      "fact": "neighbour of a Table 7.8 row: undecoded by the Core, stops UNSUPPORTED_OPCODE with nothing retired"
+    },
+    {
+      "id": "nb-stc-l-undef-63",
+      "form": "undefined 4n63",
+      "value": "0100nnnn01100011",
+      "kind": "D",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "7 Instruction Set",
+        "table": "Table 7.8",
+        "page": "223-224"
+      },
+      "xs": false,
+      "mask": "F0FF",
+      "match": "4063",
+      "fact": "neighbour of a Table 7.8 row: undecoded by the Core, stops UNSUPPORTED_OPCODE with nothing retired"
+    },
+    {
+      "id": "nb-stc-l-undef-73",
+      "form": "undefined 4n73",
+      "value": "0100nnnn01110011",
+      "kind": "D",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "7 Instruction Set",
+        "table": "Table 7.8",
+        "page": "223-224"
+      },
+      "xs": false,
+      "mask": "F0FF",
+      "match": "4073",
+      "fact": "neighbour of a Table 7.8 row: undecoded by the Core, stops UNSUPPORTED_OPCODE with nothing retired"
+    },
+    {
+      "id": "nb-stc-l-rm-bank",
+      "form": "STC.L Rm_BANK,@-Rn (4n83..4nF3)",
+      "value": "0100nnnn1mmm0011",
+      "kind": "D",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "7 Instruction Set",
+        "table": "Table 7.8",
+        "page": "223-224"
+      },
+      "xs": false,
+      "mask": "F08F",
+      "match": "4083",
+      "fact": "neighbour of a Table 7.8 row: undecoded by the Core, stops UNSUPPORTED_OPCODE with nothing retired"
+    },
+    {
+      "id": "nb-stc-l-dbr",
+      "form": "STC.L DBR,@-Rn",
+      "value": "0100nnnn11110010",
+      "kind": "D",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "7 Instruction Set",
+        "table": "Table 7.8",
+        "page": "223-224"
+      },
+      "xs": false,
+      "mask": "F0FF",
+      "match": "40F2",
+      "fact": "neighbour of a Table 7.8 row: undecoded by the Core, stops UNSUPPORTED_OPCODE with nothing retired"
+    },
+    {
+      "id": "nb-sts-l-mach",
+      "form": "STS.L MACH,@-Rn",
+      "value": "0100nnnn00000010",
+      "kind": "D",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "7 Instruction Set",
+        "table": "Table 7.8",
+        "page": "223-224"
+      },
+      "xs": false,
+      "mask": "F0FF",
+      "match": "4002",
+      "fact": "neighbour of a Table 7.8 row: undecoded by the Core, stops UNSUPPORTED_OPCODE with nothing retired"
+    },
+    {
+      "id": "nb-sts-l-macl",
+      "form": "STS.L MACL,@-Rn",
+      "value": "0100nnnn00010010",
+      "kind": "D",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "7 Instruction Set",
+        "table": "Table 7.8",
+        "page": "223-224"
+      },
+      "xs": false,
+      "mask": "F0FF",
+      "match": "4012",
+      "fact": "neighbour of a Table 7.8 row: undecoded by the Core, stops UNSUPPORTED_OPCODE with nothing retired"
+    },
+    {
+      "id": "nb-sts-l-pr",
+      "form": "STS.L PR,@-Rn",
+      "value": "0100nnnn00100010",
+      "kind": "D",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "7 Instruction Set",
+        "table": "Table 7.8",
+        "page": "223-224"
+      },
+      "xs": false,
+      "mask": "F0FF",
+      "match": "4022",
+      "fact": "neighbour of a Table 7.8 row: undecoded by the Core, stops UNSUPPORTED_OPCODE with nothing retired"
+    },
+    {
+      "id": "nb-stc-l-undef-42",
+      "form": "undefined 4n42 (one below STC.L SPC)",
+      "value": "0100nnnn01000010",
+      "kind": "D",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "7 Instruction Set",
+        "table": "Table 7.8",
+        "page": "223-224"
+      },
+      "xs": false,
+      "mask": "F0FF",
+      "match": "4042",
+      "fact": "neighbour of a Table 7.8 row: undecoded by the Core, stops UNSUPPORTED_OPCODE with nothing retired"
+    },
+    {
+      "id": "nb-rts",
+      "form": "RTS",
+      "value": "0000000000001011",
+      "kind": "D",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "7 Instruction Set",
+        "table": "Table 7.8",
+        "page": "223-224"
+      },
+      "xs": false,
+      "mask": "FFFF",
+      "match": "000B",
+      "fact": "neighbour of a Table 7.8 row: undecoded by the Core, stops UNSUPPORTED_OPCODE with nothing retired"
+    },
+    {
+      "id": "nb-sleep",
+      "form": "SLEEP",
+      "value": "0000000000011011",
+      "kind": "D",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "7 Instruction Set",
+        "table": "Table 7.8",
+        "page": "223-224"
+      },
+      "xs": false,
+      "mask": "FFFF",
+      "match": "001B",
+      "fact": "neighbour of a Table 7.8 row: undecoded by the Core, stops UNSUPPORTED_OPCODE with nothing retired"
+    },
+    {
+      "id": "nb-ldtlb",
+      "form": "LDTLB",
+      "value": "0000000000111000",
+      "kind": "D",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "7 Instruction Set",
+        "table": "Table 7.8",
+        "page": "223-224"
+      },
+      "xs": false,
+      "mask": "FFFF",
+      "match": "0038",
+      "fact": "neighbour of a Table 7.8 row: undecoded by the Core, stops UNSUPPORTED_OPCODE with nothing retired"
+    },
+    {
+      "id": "nb-clrmac",
+      "form": "CLRMAC",
+      "value": "0000000000101000",
+      "kind": "D",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "7 Instruction Set",
+        "table": "Table 7.8",
+        "page": "223-224"
+      },
+      "xs": false,
+      "mask": "FFFF",
+      "match": "0028",
+      "fact": "neighbour of a Table 7.8 row: undecoded by the Core, stops UNSUPPORTED_OPCODE with nothing retired"
+    },
+    {
+      "id": "nb-trapa-c2",
+      "form": "C2ii (MOV.L R0,@(disp,GBR))",
+      "value": "11000010iiiiiiii",
+      "kind": "D",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "7 Instruction Set",
+        "table": "Table 7.8",
+        "page": "223-224"
+      },
+      "xs": false,
+      "mask": "FF00",
+      "match": "C200",
+      "fact": "neighbour of a Table 7.8 row: undecoded by the Core, stops UNSUPPORTED_OPCODE with nothing retired"
+    },
+    {
+      "id": "nb-trapa-c4",
+      "form": "C4ii (MOV.B @(disp,GBR),R0)",
+      "value": "11000100iiiiiiii",
+      "kind": "D",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "7 Instruction Set",
+        "table": "Table 7.8",
+        "page": "223-224"
+      },
+      "xs": false,
+      "mask": "FF00",
+      "match": "C400",
+      "fact": "neighbour of a Table 7.8 row: undecoded by the Core, stops UNSUPPORTED_OPCODE with nothing retired"
+    },
+    {
+      "id": "nb-mova",
+      "form": "C7ii (MOVA @(disp,PC),R0)",
+      "value": "11000111iiiiiiii",
+      "kind": "D",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "7 Instruction Set",
+        "table": "Table 7.8",
+        "page": "223-224"
+      },
+      "xs": false,
+      "mask": "FF00",
+      "match": "C700",
+      "fact": "neighbour of a Table 7.8 row: undecoded by the Core, stops UNSUPPORTED_OPCODE with nothing retired"
+    },
+    {
+      "id": "nb-6nm4",
+      "form": "MOV.B @Rm+,Rn",
+      "value": "0110nnnnmmmm0100",
+      "kind": "D",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "7 Instruction Set",
+        "table": "Table 7.8",
+        "page": "223-224"
+      },
+      "xs": false,
+      "mask": "F00F",
+      "match": "6004",
+      "fact": "neighbour of a Table 7.8 row: undecoded by the Core, stops UNSUPPORTED_OPCODE with nothing retired"
+    },
+    {
+      "id": "nb-6nm5",
+      "form": "MOV.W @Rm+,Rn",
+      "value": "0110nnnnmmmm0101",
+      "kind": "D",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "7 Instruction Set",
+        "table": "Table 7.8",
+        "page": "223-224"
+      },
+      "xs": false,
+      "mask": "F00F",
+      "match": "6005",
+      "fact": "neighbour of a Table 7.8 row: undecoded by the Core, stops UNSUPPORTED_OPCODE with nothing retired"
+    },
+    {
+      "id": "nb-6nm7",
+      "form": "NOT Rm,Rn",
+      "value": "0110nnnnmmmm0111",
+      "kind": "D",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "7 Instruction Set",
+        "table": "Table 7.8",
+        "page": "223-224"
+      },
+      "xs": false,
+      "mask": "F00F",
+      "match": "6007",
+      "fact": "neighbour of a Table 7.8 row: undecoded by the Core, stops UNSUPPORTED_OPCODE with nothing retired"
+    },
+    {
+      "id": "nb-6nm8",
+      "form": "SWAP.B Rm,Rn",
+      "value": "0110nnnnmmmm1000",
+      "kind": "D",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "7 Instruction Set",
+        "table": "Table 7.8",
+        "page": "223-224"
+      },
+      "xs": false,
+      "mask": "F00F",
+      "match": "6008",
+      "fact": "neighbour of a Table 7.8 row: undecoded by the Core, stops UNSUPPORTED_OPCODE with nothing retired"
+    },
+    {
+      "id": "nb-6nm9",
+      "form": "SWAP.W Rm,Rn",
+      "value": "0110nnnnmmmm1001",
+      "kind": "D",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "7 Instruction Set",
+        "table": "Table 7.8",
+        "page": "223-224"
+      },
+      "xs": false,
+      "mask": "F00F",
+      "match": "6009",
+      "fact": "neighbour of a Table 7.8 row: undecoded by the Core, stops UNSUPPORTED_OPCODE with nothing retired"
+    },
+    {
+      "id": "nb-6nma",
+      "form": "NEGC Rm,Rn",
+      "value": "0110nnnnmmmm1010",
+      "kind": "D",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "7 Instruction Set",
+        "table": "Table 7.8",
+        "page": "223-224"
+      },
+      "xs": false,
+      "mask": "F00F",
+      "match": "600A",
+      "fact": "neighbour of a Table 7.8 row: undecoded by the Core, stops UNSUPPORTED_OPCODE with nothing retired"
+    },
+    {
+      "id": "nb-6nmb",
+      "form": "NEG Rm,Rn",
+      "value": "0110nnnnmmmm1011",
+      "kind": "D",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "7 Instruction Set",
+        "table": "Table 7.8",
+        "page": "223-224"
+      },
+      "xs": false,
+      "mask": "F00F",
+      "match": "600B",
+      "fact": "neighbour of a Table 7.8 row: undecoded by the Core, stops UNSUPPORTED_OPCODE with nothing retired"
+    },
+    {
+      "id": "nb-6nme",
+      "form": "EXTS.B Rm,Rn (undecoded today)",
+      "value": "0110nnnnmmmm1110",
+      "kind": "D",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "7 Instruction Set",
+        "table": "Table 7.8",
+        "page": "223-224"
+      },
+      "xs": false,
+      "mask": "F00F",
+      "match": "600E",
+      "fact": "neighbour of a Table 7.8 row: undecoded by the Core, stops UNSUPPORTED_OPCODE with nothing retired"
+    },
+    {
+      "id": "nb-6nmf",
+      "form": "EXTS.W Rm,Rn (undecoded today)",
+      "value": "0110nnnnmmmm1111",
+      "kind": "D",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "7 Instruction Set",
+        "table": "Table 7.8",
+        "page": "223-224"
+      },
+      "xs": false,
+      "mask": "F00F",
+      "match": "600F",
+      "fact": "neighbour of a Table 7.8 row: undecoded by the Core, stops UNSUPPORTED_OPCODE with nothing retired"
+    },
+    {
+      "id": "nb-p4-ff00001c",
+      "fact": "P4 address just below TRA: keeps the prior LOAD_FAULT/STORE_FAULT in both profiles",
+      "kind": "D",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "5",
+        "table": "Table 5.1",
+        "page": "149"
+      },
+      "value": "0xFF00001C",
+      "xs": false
+    },
+    {
+      "id": "nb-p4-ff00002c",
+      "fact": "P4 address just above INTEVT: keeps the prior LOAD_FAULT/STORE_FAULT in both profiles",
+      "kind": "D",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "5",
+        "table": "Table 5.1",
+        "page": "149"
+      },
+      "value": "0xFF00002C",
+      "xs": false
+    },
+    {
+      "id": "nb-p4-ff000000",
+      "fact": "P4 window base: keeps the prior LOAD_FAULT/STORE_FAULT in both profiles",
+      "kind": "D",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "5",
+        "table": "Table 5.1",
+        "page": "149"
+      },
+      "value": "0xFF000000",
+      "xs": false
+    },
+    {
+      "id": "nb-p4-ff000030",
+      "fact": "P4 address two registers above INTEVT: keeps the prior LOAD_FAULT/STORE_FAULT in both profiles",
+      "kind": "D",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "5",
+        "table": "Table 5.1",
+        "page": "149"
+      },
+      "value": "0xFF000030",
+      "xs": false
+    },
+    {
+      "id": "nb-p4-ffffffff",
+      "fact": "top of the address space: keeps the prior LOAD_FAULT/STORE_FAULT in both profiles",
+      "kind": "D",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "5",
+        "table": "Table 5.1",
+        "page": "149"
+      },
+      "value": "0xFFFFFFFF",
+      "xs": false
+    },
+    {
+      "id": "nb-p4-area7-alias",
+      "fact": "area-7 alias of EXPEVT: keeps the prior LOAD_FAULT/STORE_FAULT in both profiles",
+      "kind": "D",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "5",
+        "table": "Table 5.1",
+        "page": "149"
+      },
+      "value": "0x1F000024",
+      "xs": false
+    },
+    {
+      "id": "nb-p4-narrow-access",
+      "fact": "Byte or word access to TRA/EXPEVT/INTEVT and unaligned 32-bit access keep the prior LOAD_FAULT/STORE_FAULT",
+      "kind": "D",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "5",
+        "table": "Table 5.1",
+        "page": "149"
+      },
+      "xs": false
+    }
+  ],
+  "neighbour_exclusions": [
+    {
+      "family": "0x6nm0",
+      "profiles": [
+        "diagnostic",
+        "scene"
+      ],
+      "arm": "MOV.B @Rm,Rn: load arm ((op & 0xf00f) in 0x6000..0x6002)"
+    },
+    {
+      "family": "0x6nm1",
+      "profiles": [
+        "diagnostic",
+        "scene"
+      ],
+      "arm": "MOV.W @Rm,Rn: load arm"
+    },
+    {
+      "family": "0x6nm2",
+      "profiles": [
+        "diagnostic",
+        "scene"
+      ],
+      "arm": "MOV.L @Rm,Rn: load arm"
+    },
+    {
+      "family": "0x6nm3",
+      "profiles": [
+        "diagnostic",
+        "scene"
+      ],
+      "arm": "MOV Rm,Rn: register move arm"
+    },
+    {
+      "family": "0x6nmC",
+      "profiles": [
+        "diagnostic",
+        "scene"
+      ],
+      "arm": "EXTU.B Rm,Rn: zero-extend arm"
+    },
+    {
+      "family": "0x6nmD",
+      "profiles": [
+        "diagnostic",
+        "scene"
+      ],
+      "arm": "EXTU.W Rm,Rn: zero-extend arm"
+    },
+    {
+      "family": "0x4m2B",
+      "profiles": [
+        "diagnostic",
+        "scene"
+      ],
+      "arm": "JMP @Rm: delayed-branch arm (is_jmp, not scene gated)"
+    },
+    {
+      "family": "0x0009",
+      "profiles": [
+        "diagnostic",
+        "scene"
+      ],
+      "arm": "NOP: final arm, no-op path"
+    },
+    {
+      "family": "0xC8ii",
+      "profiles": [
+        "scene"
+      ],
+      "arm": "TST #imm,R0: scene-gated arm"
+    },
+    {
+      "family": "0x4n10",
+      "profiles": [
+        "scene"
+      ],
+      "arm": "DT Rn: scene-gated arm"
+    },
+    {
+      "family": "0x2nm6",
+      "profiles": [
+        "scene"
+      ],
+      "arm": "MOV.L Rm,@-Rn: scene-gated predecrement store arm"
+    },
+    {
+      "family": "0x2nm8",
+      "profiles": [
+        "scene"
+      ],
+      "arm": "TST Rm,Rn: scene-gated arm"
+    }
+  ],
+  "independence_limit": "Author-derived from the manual: the same author read sources A and B and wrote the expected values and the Core, so these literals are not an independent oracle and no hardware or third-party emulator result was consulted. Where a second reader is cited it agrees; the SGR-load refusal is a decision, not third-party evidence, because sh-elf-as accepts those encodings.",
+  "red_run": {
+    "recorded_against": "unmodified Core: src/dreamblast.c and include/ identical to commit f7c0729",
+    "core_source_sha256": "96cd7fb0dc56c28d54f30a7130045aed0b19ffaa42434051eaf3d6274e88bd1d",
+    "command": "cc -std=c17 -Wall -Wextra -Wpedantic -Werror -Iinclude -Ibuild-v04/generated/Release tests/test_system_state.c src/dreamblast.c -o build-v04/red-system-state && build-v04/red-system-state",
+    "exit_code": 1,
+    "stop": "DB_STOP_UNSUPPORTED_OPCODE",
+    "retired": 1,
+    "pc": "0x8C010002",
+    "opcode": "0x482E",
+    "first_failing_check": "tracer reason=stop:DB_STOP_UNSUPPORTED_OPCODE pc=0x8C010002 opcode=0x482E (the first failing check of the suite at recording time; its source line is not stable)"
+  }
+}

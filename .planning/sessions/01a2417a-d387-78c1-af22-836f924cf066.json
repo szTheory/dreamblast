@@ -1,0 +1,8 @@
+{
+  "session_id": "01a2417a-d387-78c1-af22-836f924cf066",
+  "role": null,
+  "role_id": null,
+  "stopped_at": "Paused at Phase 18 / Plan 18-07: direct AppKit launch aborts before guest observations; privileged host restart remains optional.",
+  "last_session": "2026-12-05T03:58:05.072Z",
+  "resume_file": null
+}

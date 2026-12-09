@@ -1,0 +1,83 @@
+{
+  "claims": [
+    "The original timer-paced C guest passes the installed and relocated SDK consumers in the Release and sanitizer configurations, with pixel-exact frames, drawing only inside the interrupt handler, wrap and reset replay.",
+    "Six SDK controls fail with named reasons in both configurations: wrong pixel, unsupported instruction and no tick, for the installed and the relocated consumer.",
+    "The native host shows the guest in the background: one completed tick per host update, tiles drawn through the production cached bitmap in the colour the observed input implies, responder-level press and release, and a reset that replays the initial trace, with no operating-system event queued.",
+    "Three native controls fail with named reasons: WRONG_EXPECTED_PIXEL, MISSING_OUTPUT and SUPPRESSED_INPUT."
+  ],
+  "configurations": [
+    {
+      "archive_sha256": "2b36524bf0622a5dab8964eaa494d0fc59d89bc462f63057de733fa2233f8a75",
+      "build_identity": "dreamblast-388e722a760023bac5a488d673383a3fc4de923dff55f72bd05c586db26fa7d8",
+      "check_sha256": "b8cf7614001766416f27f273dca5ca0c3e6441cb91f8d3aaeb36b70ff744dd0b",
+      "configuration": "Release",
+      "junit_sha256": "6387c6b9e53039c9c221cca28e5beefb278cbec2951f3d5ab0ffc0e6229c3437",
+      "run_id": "b31904f89ade46e2b516e4da030b2f42",
+      "total_seconds": 25.57448441698216
+    },
+    {
+      "archive_sha256": "d67f4508c9d0f0d19af04a5ddb0d20cc6a4d7803198e9dfc3365a2aaa6b369fc",
+      "build_identity": "dreamblast-a7f40b8feb8ca173c7ea88588e4b3ea68ca54d7318ff7bc44e3cf96b3ba30155",
+      "check_sha256": "4e184ab89a6464f1d8b0acae9bb9c11be84af7738087f574cf0285a63d8723ab",
+      "configuration": "Debug",
+      "junit_sha256": "9f5ae05d2ad323bc6365d0688cc4f1ec5aeb8fc3bd2c40768fcad0b39eb258c4",
+      "run_id": "3be8aff169c844989afd13c095d7b708",
+      "total_seconds": 36.1482116660336
+    }
+  ],
+  "limits": [
+    "Only macOS arm64 was exercised.",
+    "Time is a synthetic retired-instruction model.",
+    "Expectations are author-derived; no second independent author, hardware or third-party result exists."
+  ],
+  "native": {
+    "controls": {
+      "archive_relationship": "identical-except-BSD-symbol-index-timestamp",
+      "record": "build-phase14/native/runs/913321fa3c7845468e4c8f07319e452b/record.json",
+      "record_sha256": "102a19b9fdce40472c9d02d68303d58134f9b89a9454c874dfb1df3d22f3a6ef",
+      "run_id": "913321fa3c7845468e4c8f07319e452b"
+    },
+    "positive": {
+      "archive_relationship": "identical-except-BSD-symbol-index-timestamp",
+      "record": "build-phase14/native/runs/60f737e2b1c241e39d107b9dd52571a1/record.json",
+      "record_sha256": "97f67a4f8fa98fdcafb0ee4db6a8cb1aa4151a0b80f7efa5f72f378a81be46f2",
+      "run_id": "60f737e2b1c241e39d107b9dd52571a1"
+    }
+  },
+  "own_window": "unavailable",
+  "own_window_note": "no own-window run was authorised",
+  "paced_guest": {
+    "controls_sha256": {
+      "Debug": "5c42681f94322a8942aa8ef8d9950c243ea13f3172c716a947c0418ddd8284f9",
+      "Release": "bf9e3c552d47233843da69e091e60c8211fee57c36e93047006b9ab9f09351cd"
+    },
+    "image_bytes": 1552,
+    "image_sha256": "33108bf5d4f32ec16fe8f90b62152f21c981fa1285f117196b84960a51afc64d",
+    "manifest_sha256": "cb0b75dce649353b05ba66d99c6496a5fe0dc63a9853abd9dac92864ce980094",
+    "observations": [
+      "installed",
+      "installed-no-tick",
+      "installed-unsupported",
+      "installed-wrong-pixel",
+      "relocated",
+      "relocated-no-tick",
+      "relocated-unsupported",
+      "relocated-wrong-pixel"
+    ]
+  },
+  "schema": 1,
+  "scope": "local-paced-journey",
+  "status": "passed",
+  "tier": "full",
+  "unqualified": [
+    "Hardware timing and cycle accuracy",
+    "Holly, ASIC and VBlank routing",
+    "KOS and runtime libraries",
+    "Retail software",
+    "FPU",
+    "Physical output, audibility and window capture",
+    "SH7091 equivalence",
+    "Hosted CI",
+    "Own-window operating-system key events (unavailable unless the owner authorises a bounded foreground run)"
+  ]
+}

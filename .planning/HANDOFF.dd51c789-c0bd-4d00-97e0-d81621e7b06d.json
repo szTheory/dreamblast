@@ -1,0 +1,35 @@
+{
+  "version": "1.0",
+  "timestamp": "2026-12-03T17:01:05.092Z",
+  "session_id": "dd51c789-c0bd-4d00-97e0-d81621e7b06d",
+  "role": null,
+  "role_id": null,
+  "phase": "16",
+  "phase_name": "First Outside Program",
+  "phase_dir": ".planning/phases/16-first-outside-program",
+  "plan": 11,
+  "task": 0,
+  "total_tasks": 0,
+  "status": "paused",
+  "completed_tasks": [
+    {"id": 1, "name": "Phase 15 (7 plans) verified, reviewed, secured, merged into main", "status": "done"},
+    {"id": 2, "name": "Phase 16 plans 16-01 to 16-10 (admission tool, gate, independent readers, revision 6, profile and exit, 15 forms, alias/serial/drain, real run, portable proof and mutation lane)", "status": "done", "commit": "77ba725"}
+  ],
+  "remaining_tasks": [
+    {"id": 3, "name": "Execute 16-11 (consumers, docs, closing record, final Release, sanitizer and vector checks)", "status": "not_started"},
+    {"id": 4, "name": "Phase 16 verify gates: code review (scope from git diff against main), fixes, verifier, secure-phase, phase.complete, transition, fast-forward main", "status": "not_started"},
+    {"id": 5, "name": "Phase 17 (Integer Breadth) and Phase 18 (Real C, Debt and Closeout) full cycles, then milestone audit, complete and cleanup", "status": "not_started"}
+  ],
+  "blockers": [],
+  "async_jobs": [],
+  "human_actions_pending": [
+    {"action": "Optionally overturn orchestrator decision A-12 or the Phase 15 SSR load decision (15-DECISION-SSR.md)", "context": "Both are recorded and reversible; owner chose the fresh-reader re-check for A-12", "blocking": false}
+  ],
+  "decisions": [
+    {"decision": "SSR loads store the source unmasked (manual operation text); Core changed with literals written first", "rationale": "Vector lane finding; independent manual reading confirmed", "phase": "15"},
+    {"decision": "Phase 16 amendments A-01..A-12 in 16-CONTEXT.md (scene flag kept, program flag added; revision 6 after the gate; SCBRR2 accepts exactly 26)", "rationale": "Plan checks and owner choice of fresh-reader re-check", "phase": "16"}
+  ],
+  "uncommitted_files": [],
+  "next_action": "Run /clear then /gsd-autonomous --from 16 (it resumes at plan 16-11 on branch gsd/phase-16-first-outside-program; main is at the end of Phase 15)",
+  "context_notes": "Core is 1,770 lines (limit 2,517, Phase 16 decision point 1,919). Always set DREAMBLAST_BUILD_DIR=build-p16* for checks (a bare check.sh builds into build/). Release then sanitizer serially, background. Never run toolchain bootstrap, native lanes or guest rebuilds. Code review scope: build from git diff, the resolver misses summaries. Executors cannot flip a gate verdict without independent agreement; the permission system blocks it. Rerun once on the known Finder or killpg flakes."
+}

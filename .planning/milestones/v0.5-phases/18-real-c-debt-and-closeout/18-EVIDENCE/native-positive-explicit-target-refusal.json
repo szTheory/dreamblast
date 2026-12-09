@@ -1,0 +1,59 @@
+{
+  "action": "verify-positive",
+  "bundle_validation": {
+    "architecture": "arm64",
+    "declared_executable_mode": "0755",
+    "declared_executable_present": true,
+    "info_plist_declared_executable": "dreamblast-paced-selftest"
+  },
+  "detail": "LaunchServices stage NATIVE_LAUNCH exit=1; The application cannot be opened for an unexpected reason, error=Error Domain=NSOSStatusErrorDomain Code=-10827 \"kLSNoExecutableErr: The executable is missing\" UserInfo={_LSLine=4277, _LSFunction=_LSOpenStuffCallLocal, _LSFile=LSOpenCore.mm, _LSErrorMessage=kLSNoExecutableErr}\n",
+  "durations_seconds": {
+    "build": 2.527,
+    "total": 2.746
+  },
+  "failure_category": "NATIVE_LAUNCH",
+  "identity": {
+    "check_sha256": "1c1d249c1af76bd3cbcba169106fb410e61181e16a3e4017e8be063d6b5d6c79",
+    "core_identity": "dreamblast-0b91b37b72c4af65c475a7ce71a14637ba7a5a1b9ecd8e5f0aaf8cc8f1f1aa43",
+    "host_source_sha256": "38b97d5ffe30c48ea817d79fe3296a213da748852bfbc75296cd3beb8755039a",
+    "image_bytes": 1552,
+    "image_sha256": "33108bf5d4f32ec16fe8f90b62152f21c981fa1285f117196b84960a51afc64d",
+    "selftest_executable_sha256": "d925014c33f59899feef1a3c754e6e053cded722473731a5ba9830d790e4a17b"
+  },
+  "launch_method": "background open(1) with the app bundle path as the target",
+  "own_window": {
+    "authorised": false,
+    "reason": "not-authorised",
+    "status": "unavailable"
+  },
+  "raw_run_record_sha256": "b8ba5be838e7fe05fc29f157a0329415190fc3756f0aa45a53e22a03f2728911",
+  "run_id": "7ced33eeff334e8a9b8222f58065da77",
+  "schema": 1,
+  "stages": [
+    {
+      "category": "PASS",
+      "duration_seconds": 0.022,
+      "exit_code": 0,
+      "name": "install_current_sdk"
+    },
+    {
+      "category": "PASS",
+      "duration_seconds": 0.658,
+      "exit_code": 0,
+      "name": "native_configure"
+    },
+    {
+      "category": "PASS",
+      "duration_seconds": 1.631,
+      "exit_code": 0,
+      "name": "native_build"
+    },
+    {
+      "category": "NATIVE_LAUNCH",
+      "exit_code": 1,
+      "expected_exit_code": 0,
+      "name": "native-positive"
+    }
+  ],
+  "status": "failed"
+}

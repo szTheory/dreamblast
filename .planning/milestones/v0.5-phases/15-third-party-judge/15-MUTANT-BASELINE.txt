@@ -1,0 +1,70 @@
+MUTANT vector-offset killed by group tracer
+FIRST-FAILURE vector-offset FAIL group=tracer reason=stop:DB_STOP_UNSUPPORTED_OPCODE pc=0x8C010200 opcode=0x0000 fault=0x00000000
+MUTANT imask-compare killed by group accept-matrix
+FIRST-FAILURE imask-compare FAIL group=accept-matrix row=matrix-0 tests/test_timer_state.c:2698: ob-&gt;last.stop == DB_STOP_BUDGET &amp;&amp; ob-&gt;mb[15] == SUITE_SENTINEL
+MUTANT divisor-4-to-16 killed by group tracer
+FIRST-FAILURE divisor-4-to-16 FAIL group=tracer reason=no-entry ipra=0x8000 imask=7 bl=0 tcr=0x0020 fault=0x00000000
+MUTANT no-reload killed by group period
+FIRST-FAILURE no-reload FAIL group=period row= tests/test_timer_state.c:2698: ob-&gt;last.stop == DB_STOP_BUDGET &amp;&amp; ob-&gt;mb[15] == SUITE_SENTINEL
+MUTANT spc-off-by-two killed by group tracer
+FIRST-FAILURE spc-off-by-two FAIL group=tracer reason=mismatch:period observed=0x00000000 fault=0x00000000
+MUTANT no-bank-swap-on-entry killed by group tracer
+FIRST-FAILURE no-bank-swap-on-entry FAIL group=tracer reason=excess-entries observed=3 expected=2 fault=0x00000000
+MUTANT no-bank-swap-on-rte killed by group tracer
+FIRST-FAILURE no-bank-swap-on-rte FAIL group=tracer reason=excess-entries observed=3 expected=2 fault=0x00000000
+MUTANT accept-in-delay-slot killed by group slot
+FIRST-FAILURE accept-in-delay-slot FAIL group=slot row=entries tests/test_timer_state.c:2662: mb[fields[i].index] == fields[i].value
+MUTANT unf-set-blocks-fire killed by group coalesce
+FIRST-FAILURE unf-set-blocks-fire FAIL group=coalesce row=coalesce-1 tests/test_timer_state.c:2698: ob-&gt;last.stop == DB_STOP_BUDGET &amp;&amp; ob-&gt;mb[15] == SUITE_SENTINEL
+MUTANT tcnt-write-resync-dropped killed by group resync
+FIRST-FAILURE tcnt-write-resync-dropped FAIL group=resync row=b1_pair_a tests/test_timer_state.c:2662: mb[fields[i].index] == fields[i].value
+MUTANT and-or-operator killed by group literals
+FIRST-FAILURE and-or-operator FAIL group=literals reason=register r0 observed=0xFFFFFFFF expected=0x00000000
+MUTANT and-sign-extended-immediate killed by group literals
+FIRST-FAILURE and-sign-extended-immediate FAIL group=literals reason=register r0 observed=0xA5C3F0E1 expected=0x000000E1
+MUTANT and-decode-mask-widened killed by group neighbours
+FIRST-FAILURE and-decode-mask-widened FAIL group=neighbours tests/test_paced_state.c:251: first.stop == DB_STOP_UNSUPPORTED_OPCODE
+MUTANT and-scene-gate-removed killed by group diagnostic
+FIRST-FAILURE and-scene-gate-removed FAIL group=diagnostic tests/test_paced_state.c:251: first.stop == DB_STOP_UNSUPPORTED_OPCODE
+MUTANT shld-direction killed by group literals
+FIRST-FAILURE shld-direction FAIL group=literals reason=register r0 observed=0x00000000 expected=0x000000E0
+MUTANT shld-count-mask killed by group literals
+FIRST-FAILURE shld-count-mask FAIL group=literals reason=register r0 observed=0x00018000 expected=0x80000000
+MUTANT shld-negative-count killed by group literals
+FIRST-FAILURE shld-negative-count FAIL group=literals reason=register r0 observed=0x00000004 expected=0x10000002
+MUTANT shld-sign-test-inverted killed by group literals
+FIRST-FAILURE shld-sign-test-inverted FAIL group=literals reason=register r0 observed=0x00000000 expected=0x000000E0
+MUTANT shld-decode-mask-widened killed by group neighbours
+FIRST-FAILURE shld-decode-mask-widened FAIL group=neighbours tests/test_paced_state.c:251: first.stop == DB_STOP_UNSUPPORTED_OPCODE
+MUTANT shld-scene-gate-removed killed by group diagnostic
+FIRST-FAILURE shld-scene-gate-removed FAIL group=diagnostic tests/test_paced_state.c:251: first.stop == DB_STOP_UNSUPPORTED_OPCODE
+MUTANT and-clobbers-r4 killed by group literals
+FIRST-FAILURE and-clobbers-r4 FAIL group=literals reason=register r4 observed=0xDEADBEEF expected=0xFFFFFF94
+MUTANT and-clobbers-r12 killed by group literals
+FIRST-FAILURE and-clobbers-r12 FAIL group=literals reason=register r12 observed=0xDEADBEEF expected=0xFFFFFF9C
+MUTANT and-clobbers-r15 killed by group literals
+FIRST-FAILURE and-clobbers-r15 FAIL group=literals reason=stop:DB_STOP_STORE_FAULT pc=0x8C01002C opcode=0x4F03
+MUTANT and-clobbers-sr killed by group literals
+FIRST-FAILURE and-clobbers-sr FAIL group=literals tests/test_paced_state.c:221: stored_word(bytes, 3U) == (SR_INITIAL | t)
+MUTANT and-clobbers-vbr killed by group literals
+FIRST-FAILURE and-clobbers-vbr FAIL group=literals tests/test_paced_state.c:220: stored_word(bytes, 2U) == UINT32_C(0)
+MUTANT and-writes-the-rn-field killed by group literals
+FIRST-FAILURE and-writes-the-rn-field FAIL group=literals reason=register r9 observed=0x00000000 expected=0xFFFFFF99
+MUTANT shld-clobbers-r4 killed by group literals
+FIRST-FAILURE shld-clobbers-r4 FAIL group=literals reason=register r4 observed=0xDEADBEEF expected=0xFFFFFF94
+MUTANT shld-right-clobbers-r4 killed by group literals
+FIRST-FAILURE shld-right-clobbers-r4 FAIL group=literals reason=register r4 observed=0xDEADBEEF expected=0xFFFFFF94
+MUTANT shld-clobbers-r15 killed by group literals
+FIRST-FAILURE shld-clobbers-r15 FAIL group=literals reason=stop:DB_STOP_STORE_FAULT pc=0x8C01002C opcode=0x4F03
+MUTANT shld-clobbers-vbr killed by group literals
+FIRST-FAILURE shld-clobbers-vbr FAIL group=literals tests/test_paced_state.c:220: stored_word(bytes, 2U) == UINT32_C(0)
+MUTANT and-clears-t killed by group literals
+FIRST-FAILURE and-clears-t FAIL group=literals tests/test_paced_state.c:339: state.t == row-&gt;t_before
+MUTANT shld-sets-t killed by group literals
+FIRST-FAILURE shld-sets-t FAIL group=literals tests/test_paced_state.c:339: state.t == row-&gt;t_before
+MUTANT shld-clears-t killed by group literals
+FIRST-FAILURE shld-clears-t FAIL group=literals tests/test_paced_state.c:339: state.t == row-&gt;t_before
+MUTANT and-in-slot-clobbers-r0 killed by group slot
+FIRST-FAILURE and-in-slot-clobbers-r0 FAIL group=slot reason=register r0 observed=0x00000000 expected=0x00000005
+MUTANT shld-in-slot-ignored killed by group slot
+FIRST-FAILURE shld-in-slot-ignored FAIL group=slot reason=register r0 observed=0x00000055 expected=0x00000AA0

@@ -1,0 +1,199 @@
+{
+  "elements": [
+    {
+      "id": "E1",
+      "text": "Guest scene image canvas with keyboard controls",
+      "elements": [
+        "media",
+        "interactive-control"
+      ]
+    },
+    {
+      "id": "E2",
+      "text": "Reset button",
+      "elements": [
+        "interactive-control"
+      ]
+    },
+    {
+      "id": "E3",
+      "text": "Scene and audio status label text",
+      "elements": [
+        "static-content"
+      ]
+    },
+    {
+      "id": "E4",
+      "text": "Keyboard map text",
+      "elements": [
+        "static-content"
+      ]
+    },
+    {
+      "id": "E5",
+      "text": "Native window title text and close resize controls",
+      "elements": [
+        "static-content",
+        "interactive-control"
+      ]
+    }
+  ],
+  "report": {
+    "items": [
+      {
+        "requirement_id": "E1",
+        "category": "empty",
+        "status": "resolved",
+        "verification": "explicit",
+        "resolution": "Before a valid snapshot and after reset, the canvas has no guest image and status says No guest frame with a waiting or failure reason.",
+        "reason": null,
+        "probe": "What is shown when there is no data — zero items, an unfilled form, or absent media?"
+      },
+      {
+        "requirement_id": "E1",
+        "category": "loading",
+        "status": "resolved",
+        "verification": "explicit",
+        "resolution": "During initialization/reset, status says Starting scene… and no stale guest image is drawn.",
+        "reason": null,
+        "probe": "What is shown while data or content is still loading (skeleton, spinner, progressive reveal)?"
+      },
+      {
+        "requirement_id": "E1",
+        "category": "error",
+        "status": "resolved",
+        "verification": "explicit",
+        "resolution": "Guest/API/frame failure clears the stored image and shows its bounded error/recovery message; audio-only failure preserves valid video with explicit audio status.",
+        "reason": null,
+        "probe": "What is shown when the load or submit fails (message, retry affordance, partial fallback)?"
+      },
+      {
+        "requirement_id": "E1",
+        "category": "populated",
+        "status": "resolved",
+        "verification": "explicit",
+        "resolution": "The production canvas draws the complete guest frame centered at 4:3 with nearest sampling; independent checks verify black background and the green/red tile position and orientation.",
+        "reason": null,
+        "probe": "What does the normal populated (happy-path) state look like at a typical volume of content?"
+      },
+      {
+        "requirement_id": "E1",
+        "category": "long-text",
+        "status": "resolved",
+        "verification": "explicit",
+        "resolution": "The canvas accessibility label is the fixed complete text Dreamblast guest image, 320 by 240 pixels; no unbounded content is rendered in the canvas.",
+        "reason": null,
+        "probe": "What happens with unusually long text — truncation, wrapping, ellipsis, or reflow?"
+      },
+      {
+        "requirement_id": "E2",
+        "category": "loading",
+        "status": "resolved",
+        "verification": "explicit",
+        "resolution": "Reset is disabled during the synchronous restart transaction and re-enabled once another restart can be attempted; repeated activation cannot overlap restart ownership.",
+        "reason": null,
+        "probe": "What is shown while data or content is still loading (skeleton, spinner, progressive reveal)?"
+      },
+      {
+        "requirement_id": "E2",
+        "category": "error",
+        "status": "resolved",
+        "verification": "explicit",
+        "resolution": "Reset remains available to attempt recovery after an error; failure is visible and never leaves an old image labeled current.",
+        "reason": null,
+        "probe": "What is shown when the load or submit fails (message, retry affordance, partial fallback)?"
+      },
+      {
+        "requirement_id": "E2",
+        "category": "long-text",
+        "status": "resolved",
+        "verification": "explicit",
+        "resolution": "The standard button displays the complete fixed Reset label at minimum window size and native focus size.",
+        "reason": null,
+        "probe": "What happens with unusually long text — truncation, wrapping, ellipsis, or reflow?"
+      },
+      {
+        "requirement_id": "E3",
+        "category": "overflow",
+        "status": "resolved",
+        "verification": "explicit",
+        "resolution": "Every bounded status template with its longest selected operation name and signed numeric code fits the 480-point status row in full; resize/appearance checks do not hide category or recovery.",
+        "reason": null,
+        "probe": "What happens when content exceeds its container — scroll, clip, wrap, or truncate?"
+      },
+      {
+        "requirement_id": "E3",
+        "category": "long-text",
+        "status": "resolved",
+        "verification": "explicit",
+        "resolution": "Raw paths, fixture contents and arbitrary error strings are excluded; status uses the finite copy templates and bounded operation names/numeric codes.",
+        "reason": null,
+        "probe": "What happens with unusually long text — truncation, wrapping, ellipsis, or reflow?"
+      },
+      {
+        "requirement_id": "E4",
+        "category": "overflow",
+        "status": "resolved",
+        "verification": "explicit",
+        "resolution": "Hold Space: A · R: Reset and the Reset button fit without truncation at the minimum 512-point content width.",
+        "reason": null,
+        "probe": "What happens when content exceeds its container — scroll, clip, wrap, or truncate?"
+      },
+      {
+        "requirement_id": "E4",
+        "category": "long-text",
+        "status": "resolved",
+        "verification": "explicit",
+        "resolution": "The key map is fixed complete text, separately exposed to accessibility; no user-controlled text is appended.",
+        "reason": null,
+        "probe": "What happens with unusually long text — truncation, wrapping, ellipsis, or reflow?"
+      },
+      {
+        "requirement_id": "E5",
+        "category": "loading",
+        "status": "resolved",
+        "verification": "explicit",
+        "resolution": "The ordinary native title/close/resize controls remain present during startup; initialization/pumping is bounded and returns to the application event loop.",
+        "reason": null,
+        "probe": "What is shown while data or content is still loading (skeleton, spinner, progressive reveal)?"
+      },
+      {
+        "requirement_id": "E5",
+        "category": "error",
+        "status": "resolved",
+        "verification": "explicit",
+        "resolution": "Host failures preserve the standard close action and visible recovery status; close always follows the selected queue/storage shutdown order.",
+        "reason": null,
+        "probe": "What is shown when the load or submit fails (message, retry affordance, partial fallback)?"
+      },
+      {
+        "requirement_id": "E5",
+        "category": "overflow",
+        "status": "resolved",
+        "verification": "explicit",
+        "resolution": "Standard native titlebar behavior handles title width; all important status and recovery remain in the content strip at minimum size.",
+        "reason": null,
+        "probe": "What happens when content exceeds its container — scroll, clip, wrap, or truncate?"
+      },
+      {
+        "requirement_id": "E5",
+        "category": "long-text",
+        "status": "resolved",
+        "verification": "explicit",
+        "resolution": "The title is the fixed Dreamblast — Interactive Scene string, with no fixture path or arbitrary content.",
+        "reason": null,
+        "probe": "What happens with unusually long text — truncation, wrapping, ellipsis, or reflow?"
+      }
+    ],
+    "coverage": {
+      "applicable": 16,
+      "resolved": 16,
+      "unresolved": 0,
+      "unclassified": 0,
+      "byVerification": {
+        "explicit": 16,
+        "backstop": 0
+      }
+    }
+  }
+}

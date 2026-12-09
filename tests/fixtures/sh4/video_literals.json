@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "fixture_id": "dreamblast-video-literals-v1",
+  "label": "community-nominal, not measured",
+  "claim": "Agrees with community-grade sources sharing a reverse-engineering lineage plus the Renesas manual; no hardware measurement.",
+  "rows": [
+    {
+      "id": "timer-divisor-tpsc0",
+      "tag": "declared-simplification",
+      "fact": "TCNT0 decrements once per 16 retired instructions at TPSC 0",
+      "value": 16,
+      "source": "tests/fixtures/sh4/timer_literals.json, entry div-4-16-64, field tpsc0"
+    },
+    {
+      "id": "tmu-band-retired-per-frame",
+      "tag": "declared-simplification",
+      "label": "community-nominal, not measured",
+      "fact": "Each frame of the compiled video guest spans a number of retired instructions inside this band; the band is a pinned window around the model frame length, not a measurement",
+      "low": 3303300,
+      "high": 3370034,
+      "derivation": {
+        "pixel_clocks_per_frame": 450450,
+        "iclk_per_pixel_clock": [200, 27],
+        "model_frame_retired": 3336667,
+        "tolerance_percent": 1,
+        "model_frame_retired_rule": "ceil(450450 * 200 / 27) = 3336667",
+        "low": "floor(3336667 * 99 / 100) = 3303300",
+        "high": "ceil(3336667 * 101 / 100) = 3370034"
+      }
+    }
+  ]
+}

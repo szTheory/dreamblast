@@ -1,0 +1,5 @@
+/build*/
+/.planning/research/.cache/
+.DS_Store
+__pycache__/
+/dist/

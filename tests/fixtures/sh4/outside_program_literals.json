@@ -1,0 +1,165 @@
+{
+  "schema": 1,
+  "fixture_id": "dreamblast-sh4-outside-program-literals-v1",
+  "reference": {
+    "document": "R01UH0456EJ0702",
+    "title": "Renesas SH7750/SH7750S/SH7750R Group Hardware Manual",
+    "revision": "Rev. 7.02",
+    "role": "primary"
+  },
+  "kinds": {
+    "M": "source or manual statement, or a value copied from the admission record where the citation says so",
+    "S": "hand count under the declared instant-drain model, not a hardware claim; a failure means the declared model changed"
+  },
+  "entries": [
+    {
+      "id": "m-greeting-bytes",
+      "kind": "M",
+      "statement": "The 15 bytes the program stores to the transmit data register, in order: Hello, world! then carriage return and line feed.",
+      "value": "48656c6c6f2c20776f726c64210d0a",
+      "citation": [
+        "serial.s message string (public-domain example, recorded in the admission record)",
+        "second reader Part A row m-greeting-bytes, agreed with the first reader"
+      ]
+    },
+    {
+      "id": "m-greeting-length",
+      "kind": "M",
+      "statement": "Number of bytes stored to the transmit data register; the terminating zero is read but never stored.",
+      "value": 15,
+      "citation": [
+        "serial.s message string",
+        "second reader Part A row m-greeting-length, agreed with the first reader"
+      ]
+    },
+    {
+      "id": "m-bit-rate-register",
+      "kind": "M",
+      "statement": "The byte the program stores to the bit rate register SCBRR2 (0xFFE80004), from Pck/32 = 1562500, B = 57600, rounded dividend 1591300, quotient 27, minus 1. The printed formula for n = 0 gives N = 26.13 so N = 26. Re-derived by a third independent reader; the accepted set is exactly this one value.",
+      "value": 26,
+      "citation": [
+        "R01UH0456EJ0702 Rev. 7.02 section 16.2.8, pp.744 to 745: N = Pck / (64 x 2^(2n-1) x B) x 10^6 - 1, 0 <= N <= 255",
+        "serial.s constants 50000000/32 and 57600",
+        "second reader row m-bit-rate-register; third reader re-derivation"
+      ]
+    },
+    {
+      "id": "m-source-size",
+      "kind": "M",
+      "statement": "Size in bytes of the fetched source file. Record-derived: copied from the admission record, not a reader agreement.",
+      "value": 3365,
+      "citation": [
+        "tests/fixtures/sh4/outside_program.json (the admission record of the assembled program)"
+      ]
+    },
+    {
+      "id": "m-text-size",
+      "kind": "M",
+      "statement": "Size in bytes of the assembled text. Record-derived: copied from the admission record, not a reader agreement.",
+      "value": 448,
+      "citation": [
+        "tests/fixtures/sh4/outside_program.json (the admission record of the assembled program)"
+      ]
+    },
+    {
+      "id": "m-text-sha256",
+      "kind": "M",
+      "statement": "SHA-256 of the assembled text. Record-derived: copied from the admission record, not a reader agreement.",
+      "value": "1c91915db3fadcbe9030eaceb61e9d728c9ea22886b815af099b71c312a3c2d9",
+      "citation": [
+        "tests/fixtures/sh4/outside_program.json (the admission record of the assembled program)"
+      ]
+    },
+    {
+      "id": "s-exit-retired",
+      "kind": "S",
+      "statement": "Instructions retired when the program counter first equals 0xFFFFFFF0 with no branch pending (delay slot of the final return included, nothing at the sentinel).",
+      "value": 326,
+      "citation": [
+        "second reader Part A and Part B, agreed"
+      ],
+      "derivation": "5 + 13 + 5 + 94 + 3 + 189 + 2 + 12 + 3 = 326 under the instant-drain model.",
+      "second_reader": "agreed"
+    },
+    {
+      "id": "s-store-indices",
+      "kind": "S",
+      "statement": "1-based retired indices of the 15 stores to the transmit data register.",
+      "value": [
+        131,
+        143,
+        155,
+        167,
+        179,
+        191,
+        203,
+        215,
+        227,
+        239,
+        251,
+        263,
+        275,
+        287,
+        299
+      ],
+      "citation": [
+        "second reader Part A and Part B, agreed"
+      ],
+      "derivation": "131 + 12k for k = 0 to 14: 120 retired before the sender, 3 for its prologue, the store is the 8th instruction of each 12-instruction pass.",
+      "second_reader": "agreed"
+    },
+    {
+      "id": "s-visible-formula",
+      "kind": "S",
+      "statement": "Bytes visible to the host after r instructions have retired.",
+      "value": {
+        "below_131": {
+          "r_range": "0 <= r < 131",
+          "visible": 0
+        },
+        "stores": {
+          "r_range": "131 <= r < 299",
+          "visible": "1 + floor((r - 131) / 12)"
+        },
+        "from_299": {
+          "r_range": "r >= 299",
+          "visible": 15
+        }
+      },
+      "citation": [
+        "second reader Part A and Part B, agreed"
+      ],
+      "derivation": "A byte is visible as soon as its store retires; the count is the number of store indices at or below r.",
+      "second_reader": "agreed"
+    },
+    {
+      "id": "s-final-registers",
+      "kind": "S",
+      "statement": "Register values when the program counter first equals 0xFFFFFFF0.",
+      "value": {
+        "R0": "0x00000020",
+        "R1": "0x00000000",
+        "R2": "0xFFE8000C",
+        "R4": "0x8C010074",
+        "R14": "0x00000000",
+        "R15": "0x8CFFFFFC",
+        "T": 0,
+        "PC": "0xFFFFFFF0",
+        "PR": "0xFFFFFFF0"
+      },
+      "citation": [
+        "second reader Part A and Part B, nine register rows, agreed"
+      ],
+      "derivation": "Traced from the disassembly under the instant-drain model; each of the nine rows was derived separately and agreed.",
+      "second_reader": "agreed"
+    }
+  ],
+  "red_run": {
+    "recorded_against": "135786ec97cb403bc2abfa741753a28a93b195eb (last commit touching src or include; Core unchanged)",
+    "command": "db-outside-run --profile dreamcast-direct-load-scene --image build-outside-program/work/text.bin --size 448 --load 0x8c010000 --entry 0x8c010000 --budget 400",
+    "stop": "DB_STOP_UNSUPPORTED_OPCODE",
+    "pc": "0x8C010004",
+    "retired": 2
+  },
+  "independence_limit": "Both readers used the same assembled program, the same manual pages and the same model rules. The second reader worked from the disassembly and the manual before seeing the first reader's numbers. The bit rate register accepted-set row was re-derived by a third, fresh reader after the owner restated the accepted-set rule, following a recorded design disagreement. No vector, hardware trace or third-party emulator checked these values."
+}

@@ -1,0 +1,1360 @@
+{
+  "schema": 1,
+  "commit": "48975cb1a9569abb5a0cba587013ea54edf79100",
+  "rules": [
+    {
+      "name": "trapa-no-entry",
+      "fact": "TRAPA starts exception handling: it saves PC+2, SR and R15 in SPC, SSR and SGR, sets MD, RB and BL and continues at VBR plus H'100. Every vector of this form is excluded because the corpus does not record that entry.",
+      "citation": [
+        {
+          "document": "REJ09B0318-0600",
+          "revision": "Rev. 6.00",
+          "section": "9.100 TRAPA",
+          "page": "402"
+        },
+        {
+          "document": "R01UH0456EJ0702",
+          "revision": "Rev. 7.02",
+          "section": "5.6.3 (8)",
+          "page": "171"
+        }
+      ]
+    },
+    {
+      "name": "privileged-in-user",
+      "fact": "LDC, LDC.L, STC, STC.L (with SR, VBR, SSR, SPC, SGR, DBR or Rn_BANK), RTE, SLEEP and LDTLB are privileged instructions: decoded with SR.MD = 0 they raise a general illegal instruction exception, which the Core does not model, so those vectors are excluded.",
+      "citation": [
+        {
+          "document": "REJ09B0318-0600",
+          "revision": "Rev. 6.00",
+          "section": "5.6.2 (9) General Illegal Instruction Exception",
+          "page": "107"
+        },
+        {
+          "document": "REJ09B0318-0600",
+          "revision": "Rev. 6.00",
+          "section": "9.50 LDC",
+          "page": "312"
+        },
+        {
+          "document": "REJ09B0318-0600",
+          "revision": "Rev. 6.00",
+          "section": "9.92 STC",
+          "page": "384"
+        },
+        {
+          "document": "REJ09B0318-0600",
+          "revision": "Rev. 6.00",
+          "section": "9.79 RTE",
+          "page": "365"
+        },
+        {
+          "document": "REJ09B0318-0600",
+          "revision": "Rev. 6.00",
+          "section": "Table 7.8 System Control Instructions",
+          "page": "156"
+        }
+      ]
+    },
+    {
+      "name": "enters-user-mode",
+      "fact": "A write of SR whose MD bit is 0 (LDC Rm,SR, LDC.L @Rm+,SR, or RTE with SSR.MD = 0) switches to user mode, where R0 to R7 always name the first bank; the Core refuses that switch as a declared model choice, so these vectors are excluded.",
+      "citation": [
+        {
+          "document": "REJ09B0318-0600",
+          "revision": "Rev. 6.00",
+          "section": "2.2.2 General Registers",
+          "page": "9"
+        },
+        {
+          "document": "REJ09B0318-0600",
+          "revision": "Rev. 6.00",
+          "section": "2.2.4 Control Registers",
+          "page": "13"
+        },
+        {
+          "document": "REJ09B0318-0600",
+          "revision": "Rev. 6.00",
+          "section": "9.50 LDC",
+          "page": "312"
+        }
+      ]
+    },
+    {
+      "name": "rte-slot-old-bank",
+      "fact": "The delay slot of RTE runs with the SR restored from SSR, including its register bank. Vectors whose restore changes the effective bank (MD and RB) are excluded because the corpus runs the slot on the old bank.",
+      "citation": [
+        {
+          "document": "REJ09B0318-0600",
+          "revision": "Rev. 6.00",
+          "section": "9.79 RTE",
+          "page": "365"
+        },
+        {
+          "document": "R01UH0456EJ0702",
+          "revision": "Rev. 7.02",
+          "section": "7.1 Instruction Set (introduction)",
+          "page": "210"
+        }
+      ]
+    },
+    {
+      "name": "unaligned-fetch",
+      "fact": "An instruction fetch from other than a word boundary is an instruction address error. An odd initial PC, an odd JMP register or an odd RTE return address ends in that exception, which the Core reports as a fetch fault, so these vectors are excluded.",
+      "citation": [
+        {
+          "document": "REJ09B0318-0600",
+          "revision": "Rev. 6.00",
+          "section": "5.6.2 (7) Instruction Address Error",
+          "page": "105"
+        }
+      ]
+    },
+    {
+      "name": "address-in-user",
+      "fact": "For MOVCA.L and the operand-cache block operations, user-mode references to the SH-4 P-area outside the store-queue window can raise a data address error. The census reads SR.MD and the encoded Rn only; OCB addresses are block selectors and are not alignment-filtered.",
+      "citation": [
+        {
+          "document": "REJ09B0318-0600",
+          "revision": "Rev. 6.00",
+          "section": "3.3.1 Physical and Virtual Memory Space",
+          "page": "28"
+        },
+        {
+          "document": "REJ09B0318-0600",
+          "revision": "Rev. 6.00",
+          "section": "5.6.2 (6) Data Address Error",
+          "page": "104"
+        },
+        {
+          "document": "REJ09B0318-0600",
+          "revision": "Rev. 6.00",
+          "section": "9.61 MOVCA.L; §§9.70–9.72 OCBI/OCBP/OCBWB",
+          "page": "346, 355–357"
+        }
+      ]
+    },
+    {
+      "name": "unaligned-data",
+      "fact": "A word or longword data access from an address that is not a multiple of its width is a data address error, which the Core reports as a load or store fault, so these vectors are excluded.",
+      "citation": [
+        {
+          "document": "REJ09B0318-0600",
+          "revision": "Rev. 6.00",
+          "section": "5.6.2 (6) Data Address Error",
+          "page": "104"
+        }
+      ]
+    },
+    {
+      "name": "self-branch",
+      "fact": "A taken BF/S (T = 0) or BT/S (T = 1) whose destination is that branch (displacement field H'FE) is excluded. Both are delayed branches whose target is PC + 4 + disp x 2; the four-instruction vector window cannot show the full self-branch loop.",
+      "citation": [
+        {
+          "document": "REJ09B0318-0600",
+          "revision": "Rev. 6.00",
+          "section": "9.6 BF/S",
+          "page": "216"
+        },
+        {
+          "document": "REJ09B0318-0600",
+          "revision": "Rev. 6.00",
+          "section": "9.12 BT/S",
+          "page": "228"
+        },
+        {
+          "document": "REJ09B0318-0600",
+          "revision": "Rev. 6.00",
+          "section": "7 Table 7.7 Branch Instructions",
+          "page": "156"
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "name": "1110nnnniiiiiiii_sz0_pr0.json.bin",
+      "form": "mov-imm",
+      "total": 500,
+      "admitted": 500,
+      "excluded": {}
+    },
+    {
+      "name": "0111nnnniiiiiiii_sz0_pr0.json.bin",
+      "form": "add-imm",
+      "total": 500,
+      "admitted": 500,
+      "excluded": {}
+    },
+    {
+      "name": "0110nnnnmmmm0011_sz0_pr0.json.bin",
+      "form": "mov",
+      "total": 500,
+      "admitted": 500,
+      "excluded": {}
+    },
+    {
+      "name": "0011nnnnmmmm1100_sz0_pr0.json.bin",
+      "form": "add",
+      "total": 500,
+      "admitted": 500,
+      "excluded": {}
+    },
+    {
+      "name": "0010nnnnmmmm1000_sz0_pr0.json.bin",
+      "form": "tst",
+      "total": 500,
+      "admitted": 500,
+      "excluded": {}
+    },
+    {
+      "name": "11001000iiiiiiii_sz0_pr0.json.bin",
+      "form": "tst-imm",
+      "total": 500,
+      "admitted": 500,
+      "excluded": {}
+    },
+    {
+      "name": "11001001iiiiiiii_sz0_pr0.json.bin",
+      "form": "and-imm",
+      "total": 500,
+      "admitted": 500,
+      "excluded": {}
+    },
+    {
+      "name": "0100nnnnmmmm1101_sz0_pr0.json.bin",
+      "form": "shld",
+      "total": 500,
+      "admitted": 500,
+      "excluded": {}
+    },
+    {
+      "name": "0010nnnnmmmm0000_sz0_pr0.json.bin",
+      "form": "mov-b-store",
+      "total": 500,
+      "admitted": 500,
+      "excluded": {}
+    },
+    {
+      "name": "0010nnnnmmmm0001_sz0_pr0.json.bin",
+      "form": "mov-w-store",
+      "total": 500,
+      "admitted": 252,
+      "excluded": {
+        "unaligned-data": 248
+      }
+    },
+    {
+      "name": "0010nnnnmmmm0010_sz0_pr0.json.bin",
+      "form": "mov-l-store",
+      "total": 500,
+      "admitted": 122,
+      "excluded": {
+        "unaligned-data": 378
+      }
+    },
+    {
+      "name": "0001nnnnmmmmdddd_sz0_pr0.json.bin",
+      "form": "mov-l-store-disp",
+      "total": 500,
+      "admitted": 117,
+      "excluded": {
+        "unaligned-data": 383
+      }
+    },
+    {
+      "name": "0010nnnnmmmm0110_sz0_pr0.json.bin",
+      "form": "mov-l-store-predec",
+      "total": 500,
+      "admitted": 119,
+      "excluded": {
+        "unaligned-data": 381
+      }
+    },
+    {
+      "name": "0110nnnnmmmm0000_sz0_pr0.json.bin",
+      "form": "mov-b-load",
+      "total": 500,
+      "admitted": 500,
+      "excluded": {}
+    },
+    {
+      "name": "0110nnnnmmmm0001_sz0_pr0.json.bin",
+      "form": "mov-w-load",
+      "total": 500,
+      "admitted": 241,
+      "excluded": {
+        "unaligned-data": 259
+      }
+    },
+    {
+      "name": "0110nnnnmmmm0010_sz0_pr0.json.bin",
+      "form": "mov-l-load",
+      "total": 500,
+      "admitted": 128,
+      "excluded": {
+        "unaligned-data": 372
+      }
+    },
+    {
+      "name": "0110nnnnmmmm0110_sz0_pr0.json.bin",
+      "form": "mov-l-load-postinc",
+      "total": 500,
+      "admitted": 138,
+      "excluded": {
+        "unaligned-data": 362
+      }
+    },
+    {
+      "name": "0110nnnnmmmm1100_sz0_pr0.json.bin",
+      "form": "extu-b",
+      "total": 500,
+      "admitted": 500,
+      "excluded": {}
+    },
+    {
+      "name": "0110nnnnmmmm1101_sz0_pr0.json.bin",
+      "form": "extu-w",
+      "total": 500,
+      "admitted": 500,
+      "excluded": {}
+    },
+    {
+      "name": "1001nnnndddddddd_sz0_pr0.json.bin",
+      "form": "mov-w-pcrel",
+      "total": 500,
+      "admitted": 500,
+      "excluded": {}
+    },
+    {
+      "name": "1101nnnndddddddd_sz0_pr0.json.bin",
+      "form": "mov-l-pcrel",
+      "total": 500,
+      "admitted": 500,
+      "excluded": {}
+    },
+    {
+      "name": "0100nnnn00010000_sz0_pr0.json.bin",
+      "form": "dt",
+      "total": 500,
+      "admitted": 500,
+      "excluded": {}
+    },
+    {
+      "name": "10001011dddddddd_sz0_pr0.json.bin",
+      "form": "bf",
+      "total": 500,
+      "admitted": 500,
+      "excluded": {}
+    },
+    {
+      "name": "10001001dddddddd_sz0_pr0.json.bin",
+      "form": "bt",
+      "total": 500,
+      "admitted": 500,
+      "excluded": {}
+    },
+    {
+      "name": "10001111dddddddd_sz0_pr0.json.bin",
+      "form": "bf-s",
+      "total": 500,
+      "admitted": 498,
+      "excluded": {
+        "self-branch": 2
+      }
+    },
+    {
+      "name": "1010dddddddddddd_sz0_pr0.json.bin",
+      "form": "bra",
+      "total": 500,
+      "admitted": 500,
+      "excluded": {}
+    },
+    {
+      "name": "0100mmmm00101011_sz0_pr0.json.bin",
+      "form": "jmp",
+      "total": 500,
+      "admitted": 249,
+      "excluded": {
+        "unaligned-fetch": 251
+      }
+    },
+    {
+      "name": "0000000000001001_sz0_pr0.json.bin",
+      "form": "nop",
+      "total": 500,
+      "admitted": 500,
+      "excluded": {}
+    },
+    {
+      "name": "0100mmmm00001110_sz0_pr0.json.bin",
+      "form": "ldc-sr",
+      "total": 500,
+      "admitted": 111,
+      "excluded": {
+        "privileged-in-user": 260,
+        "enters-user-mode": 129
+      }
+    },
+    {
+      "name": "0100mmmm00101110_sz0_pr0.json.bin",
+      "form": "ldc-vbr",
+      "total": 500,
+      "admitted": 249,
+      "excluded": {
+        "privileged-in-user": 251
+      }
+    },
+    {
+      "name": "0100mmmm00111110_sz0_pr0.json.bin",
+      "form": "ldc-ssr",
+      "total": 500,
+      "admitted": 253,
+      "excluded": {
+        "privileged-in-user": 247
+      }
+    },
+    {
+      "name": "0100mmmm01001110_sz0_pr0.json.bin",
+      "form": "ldc-spc",
+      "total": 500,
+      "admitted": 243,
+      "excluded": {
+        "privileged-in-user": 257
+      }
+    },
+    {
+      "name": "0100mmmm00000111_sz0_pr0.json.bin",
+      "form": "ldc-l-sr",
+      "total": 500,
+      "admitted": 29,
+      "excluded": {
+        "privileged-in-user": 242,
+        "enters-user-mode": 127,
+        "unaligned-data": 102
+      }
+    },
+    {
+      "name": "0100mmmm00100111_sz0_pr0.json.bin",
+      "form": "ldc-l-vbr",
+      "total": 500,
+      "admitted": 69,
+      "excluded": {
+        "privileged-in-user": 261,
+        "unaligned-data": 170
+      }
+    },
+    {
+      "name": "0100mmmm00110111_sz0_pr0.json.bin",
+      "form": "ldc-l-ssr",
+      "total": 500,
+      "admitted": 48,
+      "excluded": {
+        "privileged-in-user": 259,
+        "unaligned-data": 193
+      }
+    },
+    {
+      "name": "0100mmmm01000111_sz0_pr0.json.bin",
+      "form": "ldc-l-spc",
+      "total": 500,
+      "admitted": 58,
+      "excluded": {
+        "privileged-in-user": 262,
+        "unaligned-data": 180
+      }
+    },
+    {
+      "name": "0000nnnn00000010_sz0_pr0.json.bin",
+      "form": "stc-sr",
+      "total": 500,
+      "admitted": 260,
+      "excluded": {
+        "privileged-in-user": 240
+      }
+    },
+    {
+      "name": "0000nnnn00100010_sz0_pr0.json.bin",
+      "form": "stc-vbr",
+      "total": 500,
+      "admitted": 242,
+      "excluded": {
+        "privileged-in-user": 258
+      }
+    },
+    {
+      "name": "0000nnnn00110010_sz0_pr0.json.bin",
+      "form": "stc-ssr",
+      "total": 500,
+      "admitted": 248,
+      "excluded": {
+        "privileged-in-user": 252
+      }
+    },
+    {
+      "name": "0000nnnn01000010_sz0_pr0.json.bin",
+      "form": "stc-spc",
+      "total": 500,
+      "admitted": 231,
+      "excluded": {
+        "privileged-in-user": 269
+      }
+    },
+    {
+      "name": "0000nnnn00111010_sz0_pr0.json.bin",
+      "form": "stc-sgr",
+      "total": 500,
+      "admitted": 247,
+      "excluded": {
+        "privileged-in-user": 253
+      }
+    },
+    {
+      "name": "0100nnnn00000011_sz0_pr0.json.bin",
+      "form": "stc-l-sr",
+      "total": 500,
+      "admitted": 62,
+      "excluded": {
+        "privileged-in-user": 248,
+        "unaligned-data": 190
+      }
+    },
+    {
+      "name": "0100nnnn00100011_sz0_pr0.json.bin",
+      "form": "stc-l-vbr",
+      "total": 500,
+      "admitted": 49,
+      "excluded": {
+        "privileged-in-user": 238,
+        "unaligned-data": 213
+      }
+    },
+    {
+      "name": "0100nnnn00110011_sz0_pr0.json.bin",
+      "form": "stc-l-ssr",
+      "total": 500,
+      "admitted": 56,
+      "excluded": {
+        "privileged-in-user": 243,
+        "unaligned-data": 201
+      }
+    },
+    {
+      "name": "0100nnnn01000011_sz0_pr0.json.bin",
+      "form": "stc-l-spc",
+      "total": 500,
+      "admitted": 77,
+      "excluded": {
+        "privileged-in-user": 248,
+        "unaligned-data": 175
+      }
+    },
+    {
+      "name": "0100nnnn00110010_sz0_pr0.json.bin",
+      "form": "stc-l-sgr",
+      "total": 500,
+      "admitted": 70,
+      "excluded": {
+        "privileged-in-user": 246,
+        "unaligned-data": 184
+      }
+    },
+    {
+      "name": "11000011iiiiiiii_sz0_pr0.json.bin",
+      "form": "trapa",
+      "total": 500,
+      "admitted": 0,
+      "excluded": {
+        "trapa-no-entry": 500
+      }
+    },
+    {
+      "name": "0000000000101011_sz0_pr0.json.bin",
+      "form": "rte",
+      "total": 500,
+      "admitted": 72,
+      "excluded": {
+        "privileged-in-user": 235,
+        "enters-user-mode": 128,
+        "rte-slot-old-bank": 65
+      }
+    },
+    {
+      "name": "0010nnnnmmmm1011_sz0_pr0.json.bin",
+      "form": "or-reg",
+      "total": 500,
+      "admitted": 500,
+      "excluded": {}
+    },
+    {
+      "name": "0000000000011001_sz0_pr0.json.bin",
+      "form": "div0u",
+      "total": 500,
+      "admitted": 500,
+      "excluded": {}
+    },
+    {
+      "name": "0011nnnnmmmm0100_sz0_pr0.json.bin",
+      "form": "div1",
+      "total": 500,
+      "admitted": 500,
+      "excluded": {}
+    },
+    {
+      "name": "0100nnnn00000001_sz0_pr0.json.bin",
+      "form": "shlr",
+      "total": 500,
+      "admitted": 500,
+      "excluded": {}
+    },
+    {
+      "name": "0100nnnn00101000_sz0_pr0.json.bin",
+      "form": "shll16",
+      "total": 500,
+      "admitted": 500,
+      "excluded": {}
+    },
+    {
+      "name": "0100nnnn00100100_sz0_pr0.json.bin",
+      "form": "rotcl",
+      "total": 500,
+      "admitted": 500,
+      "excluded": {}
+    },
+    {
+      "name": "0000nnnn00101010_sz0_pr0.json.bin",
+      "form": "sts-pr",
+      "total": 500,
+      "admitted": 500,
+      "excluded": {}
+    },
+    {
+      "name": "0100mmmm00101010_sz0_pr0.json.bin",
+      "form": "lds-pr",
+      "total": 500,
+      "admitted": 500,
+      "excluded": {}
+    },
+    {
+      "name": "0110nnnnmmmm0100_sz0_pr0.json.bin",
+      "form": "mov-b-postinc-load",
+      "total": 500,
+      "admitted": 500,
+      "excluded": {}
+    },
+    {
+      "name": "10000000nnnndddd_sz0_pr0.json.bin",
+      "form": "mov-b-disp-store",
+      "total": 500,
+      "admitted": 500,
+      "excluded": {}
+    },
+    {
+      "name": "10000001nnnndddd_sz0_pr0.json.bin",
+      "form": "mov-w-disp-store",
+      "total": 500,
+      "admitted": 250,
+      "excluded": {
+        "unaligned-data": 250
+      }
+    },
+    {
+      "name": "10000101mmmmdddd_sz0_pr0.json.bin",
+      "form": "mov-w-disp-load",
+      "total": 500,
+      "admitted": 253,
+      "excluded": {
+        "unaligned-data": 247
+      }
+    },
+    {
+      "name": "10000100mmmmdddd_sz0_pr0.json.bin",
+      "form": "mov-b-disp-load-r0",
+      "total": 500,
+      "admitted": 500,
+      "excluded": {}
+    },
+    {
+      "name": "0100mmmm00001011_sz0_pr0.json.bin",
+      "form": "jsr",
+      "total": 500,
+      "admitted": 241,
+      "excluded": {
+        "unaligned-fetch": 259
+      }
+    },
+    {
+      "name": "0100nnnn00100010_sz0_pr0.json.bin",
+      "form": "sts-l-pr",
+      "total": 500,
+      "admitted": 122,
+      "excluded": {
+        "unaligned-data": 378
+      }
+    },
+    {
+      "name": "0100mmmm00100110_sz0_pr0.json.bin",
+      "form": "lds-l-pr",
+      "total": 500,
+      "admitted": 119,
+      "excluded": {
+        "unaligned-data": 381
+      }
+    },
+    {
+      "name": "10001101dddddddd_sz0_pr0.json.bin",
+      "form": "bt-s",
+      "total": 500,
+      "admitted": 499,
+      "excluded": {
+        "self-branch": 1
+      }
+    },
+    {
+      "name": "0000mmmm00100011_sz0_pr0.json.bin",
+      "form": "braf",
+      "total": 500,
+      "admitted": 247,
+      "excluded": {
+        "unaligned-fetch": 253
+      }
+    },
+    {
+      "name": "0000mmmm00000011_sz0_pr0.json.bin",
+      "form": "bsrf",
+      "total": 500,
+      "admitted": 252,
+      "excluded": {
+        "unaligned-fetch": 248
+      }
+    },
+    {
+      "name": "0101nnnnmmmmdddd_sz0_pr0.json.bin",
+      "form": "mov-l-disp-load",
+      "total": 500,
+      "admitted": 125,
+      "excluded": {
+        "unaligned-data": 375
+      }
+    },
+    {
+      "name": "0000nnnnmmmm1100_sz0_pr0.json.bin",
+      "form": "mov-b-index-load",
+      "total": 500,
+      "admitted": 500,
+      "excluded": {}
+    },
+    {
+      "name": "0000nnnnmmmm1101_sz0_pr0.json.bin",
+      "form": "mov-w-index-load",
+      "total": 500,
+      "admitted": 265,
+      "excluded": {
+        "unaligned-data": 235
+      }
+    },
+    {
+      "name": "0000nnnnmmmm1110_sz0_pr0.json.bin",
+      "form": "mov-l-index-load",
+      "total": 500,
+      "admitted": 139,
+      "excluded": {
+        "unaligned-data": 361
+      }
+    },
+    {
+      "name": "0000nnnnmmmm0100_sz0_pr0.json.bin",
+      "form": "mov-b-index-store",
+      "total": 500,
+      "admitted": 500,
+      "excluded": {}
+    },
+    {
+      "name": "0000nnnnmmmm0101_sz0_pr0.json.bin",
+      "form": "mov-w-index-store",
+      "total": 500,
+      "admitted": 262,
+      "excluded": {
+        "unaligned-data": 238
+      }
+    },
+    {
+      "name": "0000nnnnmmmm0110_sz0_pr0.json.bin",
+      "form": "mov-l-index-store",
+      "total": 500,
+      "admitted": 116,
+      "excluded": {
+        "unaligned-data": 384
+      }
+    },
+    {
+      "name": "0110nnnnmmmm0101_sz0_pr0.json.bin",
+      "form": "mov-w-postinc-load",
+      "total": 500,
+      "admitted": 242,
+      "excluded": {
+        "unaligned-data": 258
+      }
+    },
+    {
+      "name": "0010nnnnmmmm0100_sz0_pr0.json.bin",
+      "form": "mov-b-predec-store",
+      "total": 500,
+      "admitted": 500,
+      "excluded": {}
+    },
+    {
+      "name": "0010nnnnmmmm0101_sz0_pr0.json.bin",
+      "form": "mov-w-predec-store",
+      "total": 500,
+      "admitted": 239,
+      "excluded": {
+        "unaligned-data": 261
+      }
+    },
+    {
+      "name": "0011nnnnmmmm0000_sz0_pr0.json.bin",
+      "form": "cmp-eq-reg",
+      "total": 500,
+      "admitted": 500,
+      "excluded": {}
+    },
+    {
+      "name": "10001000iiiiiiii_sz0_pr0.json.bin",
+      "form": "cmp-eq-imm",
+      "total": 500,
+      "admitted": 500,
+      "excluded": {}
+    },
+    {
+      "name": "0011nnnnmmmm0010_sz0_pr0.json.bin",
+      "form": "cmp-hs",
+      "total": 500,
+      "admitted": 500,
+      "excluded": {}
+    },
+    {
+      "name": "0011nnnnmmmm0011_sz0_pr0.json.bin",
+      "form": "cmp-ge",
+      "total": 500,
+      "admitted": 500,
+      "excluded": {}
+    },
+    {
+      "name": "0011nnnnmmmm0110_sz0_pr0.json.bin",
+      "form": "cmp-hi",
+      "total": 500,
+      "admitted": 500,
+      "excluded": {}
+    },
+    {
+      "name": "0011nnnnmmmm0111_sz0_pr0.json.bin",
+      "form": "cmp-gt",
+      "total": 500,
+      "admitted": 500,
+      "excluded": {}
+    },
+    {
+      "name": "0100nnnn00010101_sz0_pr0.json.bin",
+      "form": "cmp-pl",
+      "total": 500,
+      "admitted": 500,
+      "excluded": {}
+    },
+    {
+      "name": "0010nnnnmmmm1100_sz0_pr0.json.bin",
+      "form": "cmp-str",
+      "total": 500,
+      "admitted": 500,
+      "excluded": {}
+    },
+    {
+      "name": "0100nnnn00010001_sz0_pr0.json.bin",
+      "form": "cmp-pz",
+      "total": 500,
+      "admitted": 500,
+      "excluded": {}
+    },
+    {
+      "name": "0000nnnn00101001_sz0_pr0.json.bin",
+      "form": "movt",
+      "total": 500,
+      "admitted": 500,
+      "excluded": {}
+    },
+    {
+      "name": "0000000000001000_sz0_pr0.json.bin",
+      "form": "clrt",
+      "total": 500,
+      "admitted": 500,
+      "excluded": {}
+    },
+    {
+      "name": "0000000000011000_sz0_pr0.json.bin",
+      "form": "sett",
+      "total": 500,
+      "admitted": 500,
+      "excluded": {}
+    },
+    {
+      "name": "1011dddddddddddd_sz0_pr0.json.bin",
+      "form": "bsr",
+      "total": 500,
+      "admitted": 500,
+      "excluded": {}
+    },
+    {
+      "name": "0000000000001011_sz0_pr0.json.bin",
+      "form": "rts",
+      "total": 500,
+      "admitted": 500,
+      "excluded": {}
+    },
+    {
+      "name": "11000111dddddddd_sz0_pr0.json.bin",
+      "form": "mova",
+      "total": 500,
+      "admitted": 500,
+      "excluded": {}
+    },
+    {
+      "name": "0011nnnnmmmm1000_sz0_pr0.json.bin",
+      "form": "sub",
+      "total": 500,
+      "admitted": 500,
+      "excluded": {}
+    },
+    {
+      "name": "0011nnnnmmmm1010_sz0_pr0.json.bin",
+      "form": "subc",
+      "total": 500,
+      "admitted": 500,
+      "excluded": {}
+    },
+    {
+      "name": "0011nnnnmmmm1011_sz0_pr0.json.bin",
+      "form": "subv",
+      "total": 500,
+      "admitted": 500,
+      "excluded": {}
+    },
+    {
+      "name": "0011nnnnmmmm1110_sz0_pr0.json.bin",
+      "form": "addc",
+      "total": 500,
+      "admitted": 500,
+      "excluded": {}
+    },
+    {
+      "name": "0011nnnnmmmm1111_sz0_pr0.json.bin",
+      "form": "addv",
+      "total": 500,
+      "admitted": 500,
+      "excluded": {}
+    },
+    {
+      "name": "0110nnnnmmmm1011_sz0_pr0.json.bin",
+      "form": "neg",
+      "total": 500,
+      "admitted": 500,
+      "excluded": {}
+    },
+    {
+      "name": "0110nnnnmmmm1010_sz0_pr0.json.bin",
+      "form": "negc",
+      "total": 500,
+      "admitted": 500,
+      "excluded": {}
+    },
+    {
+      "name": "0110nnnnmmmm0111_sz0_pr0.json.bin",
+      "form": "not",
+      "total": 500,
+      "admitted": 500,
+      "excluded": {}
+    },
+    {
+      "name": "0010nnnnmmmm1001_sz0_pr0.json.bin",
+      "form": "and-reg",
+      "total": 500,
+      "admitted": 500,
+      "excluded": {}
+    },
+    {
+      "name": "0010nnnnmmmm1010_sz0_pr0.json.bin",
+      "form": "xor-reg",
+      "total": 500,
+      "admitted": 500,
+      "excluded": {}
+    },
+    {
+      "name": "11001011iiiiiiii_sz0_pr0.json.bin",
+      "form": "or-imm",
+      "total": 500,
+      "admitted": 500,
+      "excluded": {}
+    },
+    {
+      "name": "11001010iiiiiiii_sz0_pr0.json.bin",
+      "form": "xor-imm",
+      "total": 500,
+      "admitted": 500,
+      "excluded": {}
+    },
+    {
+      "name": "0010nnnnmmmm1101_sz0_pr0.json.bin",
+      "form": "xtrct",
+      "total": 500,
+      "admitted": 500,
+      "excluded": {}
+    },
+    {
+      "name": "0110nnnnmmmm1000_sz0_pr0.json.bin",
+      "form": "swap-b",
+      "total": 500,
+      "admitted": 500,
+      "excluded": {}
+    },
+    {
+      "name": "0110nnnnmmmm1001_sz0_pr0.json.bin",
+      "form": "swap-w",
+      "total": 500,
+      "admitted": 500,
+      "excluded": {}
+    },
+    {
+      "name": "0110nnnnmmmm1110_sz0_pr0.json.bin",
+      "form": "exts-b",
+      "total": 500,
+      "admitted": 500,
+      "excluded": {}
+    },
+    {
+      "name": "0110nnnnmmmm1111_sz0_pr0.json.bin",
+      "form": "exts-w",
+      "total": 500,
+      "admitted": 500,
+      "excluded": {}
+    },
+    {
+      "name": "0100nnnn00000000_sz0_pr0.json.bin",
+      "form": "shll",
+      "total": 500,
+      "admitted": 500,
+      "excluded": {}
+    },
+    {
+      "name": "0100nnnn00001000_sz0_pr0.json.bin",
+      "form": "shll2",
+      "total": 500,
+      "admitted": 500,
+      "excluded": {}
+    },
+    {
+      "name": "0100nnnn00011000_sz0_pr0.json.bin",
+      "form": "shll8",
+      "total": 500,
+      "admitted": 500,
+      "excluded": {}
+    },
+    {
+      "name": "0100nnnn00001001_sz0_pr0.json.bin",
+      "form": "shlr2",
+      "total": 500,
+      "admitted": 500,
+      "excluded": {}
+    },
+    {
+      "name": "0100nnnn00011001_sz0_pr0.json.bin",
+      "form": "shlr8",
+      "total": 500,
+      "admitted": 500,
+      "excluded": {}
+    },
+    {
+      "name": "0100nnnn00101001_sz0_pr0.json.bin",
+      "form": "shlr16",
+      "total": 500,
+      "admitted": 500,
+      "excluded": {}
+    },
+    {
+      "name": "0100nnnn00100000_sz0_pr0.json.bin",
+      "form": "shal",
+      "total": 500,
+      "admitted": 500,
+      "excluded": {}
+    },
+    {
+      "name": "0100nnnn00100001_sz0_pr0.json.bin",
+      "form": "shar",
+      "total": 500,
+      "admitted": 500,
+      "excluded": {}
+    },
+    {
+      "name": "0100nnnnmmmm1100_sz0_pr0.json.bin",
+      "form": "shad",
+      "total": 500,
+      "admitted": 500,
+      "excluded": {}
+    },
+    {
+      "name": "0100nnnn00000100_sz0_pr0.json.bin",
+      "form": "rotl",
+      "total": 500,
+      "admitted": 500,
+      "excluded": {}
+    },
+    {
+      "name": "0100nnnn00000101_sz0_pr0.json.bin",
+      "form": "rotr",
+      "total": 500,
+      "admitted": 500,
+      "excluded": {}
+    },
+    {
+      "name": "0100nnnn00100101_sz0_pr0.json.bin",
+      "form": "rotcr",
+      "total": 500,
+      "admitted": 500,
+      "excluded": {}
+    },
+    {
+      "name": "0000nnnnmmmm0111_sz0_pr0.json.bin",
+      "form": "mul-l",
+      "total": 500,
+      "admitted": 500,
+      "excluded": {}
+    },
+    {
+      "name": "0010nnnnmmmm1111_sz0_pr0.json.bin",
+      "form": "muls-w",
+      "total": 500,
+      "admitted": 500,
+      "excluded": {}
+    },
+    {
+      "name": "0010nnnnmmmm1110_sz0_pr0.json.bin",
+      "form": "mulu-w",
+      "total": 500,
+      "admitted": 500,
+      "excluded": {}
+    },
+    {
+      "name": "0011nnnnmmmm1101_sz0_pr0.json.bin",
+      "form": "dmuls-l",
+      "total": 500,
+      "admitted": 500,
+      "excluded": {}
+    },
+    {
+      "name": "0011nnnnmmmm0101_sz0_pr0.json.bin",
+      "form": "dmulu-l",
+      "total": 500,
+      "admitted": 500,
+      "excluded": {}
+    },
+    {
+      "name": "0000000000101000_sz0_pr0.json.bin",
+      "form": "clrmac",
+      "total": 500,
+      "admitted": 500,
+      "excluded": {}
+    },
+    {
+      "name": "0010nnnnmmmm0111_sz0_pr0.json.bin",
+      "form": "div0s",
+      "total": 500,
+      "admitted": 500,
+      "excluded": {}
+    },
+    {
+      "name": "0100mmmm00001010_sz0_pr0.json.bin",
+      "form": "lds-mach",
+      "total": 500,
+      "admitted": 500,
+      "excluded": {}
+    },
+    {
+      "name": "0100mmmm00011010_sz0_pr0.json.bin",
+      "form": "lds-macl",
+      "total": 500,
+      "admitted": 500,
+      "excluded": {}
+    },
+    {
+      "name": "0100mmmm00000110_sz0_pr0.json.bin",
+      "form": "lds-l-mach",
+      "total": 500,
+      "admitted": 137,
+      "excluded": {
+        "unaligned-data": 363
+      }
+    },
+    {
+      "name": "0100mmmm00010110_sz0_pr0.json.bin",
+      "form": "lds-l-macl",
+      "total": 500,
+      "admitted": 131,
+      "excluded": {
+        "unaligned-data": 369
+      }
+    },
+    {
+      "name": "0100nnnn00000010_sz0_pr0.json.bin",
+      "form": "sts-l-mach",
+      "total": 500,
+      "admitted": 124,
+      "excluded": {
+        "unaligned-data": 376
+      }
+    },
+    {
+      "name": "0100nnnn00010010_sz0_pr0.json.bin",
+      "form": "sts-l-macl",
+      "total": 500,
+      "admitted": 131,
+      "excluded": {
+        "unaligned-data": 369
+      }
+    },
+    {
+      "name": "0100mmmm00011110_sz0_pr0.json.bin",
+      "form": "ldc-gbr",
+      "total": 500,
+      "admitted": 500,
+      "excluded": {}
+    },
+    {
+      "name": "0100mmmm00010111_sz0_pr0.json.bin",
+      "form": "ldc-l-gbr",
+      "total": 500,
+      "admitted": 120,
+      "excluded": {
+        "unaligned-data": 380
+      }
+    },
+    {
+      "name": "0000nnnn00010010_sz0_pr0.json.bin",
+      "form": "stc-gbr",
+      "total": 500,
+      "admitted": 500,
+      "excluded": {}
+    },
+    {
+      "name": "0100nnnn00010011_sz0_pr0.json.bin",
+      "form": "stc-l-gbr",
+      "total": 500,
+      "admitted": 118,
+      "excluded": {
+        "unaligned-data": 382
+      }
+    },
+    {
+      "name": "11000100dddddddd_sz0_pr0.json.bin",
+      "form": "mov-b-gbr-load",
+      "total": 500,
+      "admitted": 500,
+      "excluded": {}
+    },
+    {
+      "name": "11000101dddddddd_sz0_pr0.json.bin",
+      "form": "mov-w-gbr-load",
+      "total": 500,
+      "admitted": 253,
+      "excluded": {
+        "unaligned-data": 247
+      }
+    },
+    {
+      "name": "11000110dddddddd_sz0_pr0.json.bin",
+      "form": "mov-l-gbr-load",
+      "total": 500,
+      "admitted": 133,
+      "excluded": {
+        "unaligned-data": 367
+      }
+    },
+    {
+      "name": "11000000dddddddd_sz0_pr0.json.bin",
+      "form": "mov-b-gbr-store",
+      "total": 500,
+      "admitted": 500,
+      "excluded": {}
+    },
+    {
+      "name": "11000001dddddddd_sz0_pr0.json.bin",
+      "form": "mov-w-gbr-store",
+      "total": 500,
+      "admitted": 225,
+      "excluded": {
+        "unaligned-data": 275
+      }
+    },
+    {
+      "name": "11000010dddddddd_sz0_pr0.json.bin",
+      "form": "mov-l-gbr-store",
+      "total": 500,
+      "admitted": 116,
+      "excluded": {
+        "unaligned-data": 384
+      }
+    },
+    {
+      "name": "11001100iiiiiiii_sz0_pr0.json.bin",
+      "form": "tst-b-gbr",
+      "total": 500,
+      "admitted": 500,
+      "excluded": {}
+    },
+    {
+      "name": "11001101iiiiiiii_sz0_pr0.json.bin",
+      "form": "and-b-gbr",
+      "total": 500,
+      "admitted": 500,
+      "excluded": {}
+    },
+    {
+      "name": "11001110iiiiiiii_sz0_pr0.json.bin",
+      "form": "xor-b-gbr",
+      "total": 500,
+      "admitted": 500,
+      "excluded": {}
+    },
+    {
+      "name": "11001111iiiiiiii_sz0_pr0.json.bin",
+      "form": "or-b-gbr",
+      "total": 500,
+      "admitted": 500,
+      "excluded": {}
+    },
+    {
+      "name": "0000000001001000_sz0_pr0.json.bin",
+      "form": "clrs",
+      "total": 500,
+      "admitted": 500,
+      "excluded": {}
+    },
+    {
+      "name": "0000000001011000_sz0_pr0.json.bin",
+      "form": "sets",
+      "total": 500,
+      "admitted": 500,
+      "excluded": {}
+    },
+    {
+      "name": "0100nnnn00011011_sz0_pr0.json.bin",
+      "form": "tas-b",
+      "total": 500,
+      "admitted": 500,
+      "excluded": {}
+    }
+  ],
+  "unjudged": [
+    {
+      "form": "pref",
+      "pattern": "0000nnnn10000011"
+    }
+  ]
+}

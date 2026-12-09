@@ -1,0 +1,85 @@
+{
+  "bundle_validation": {
+    "architecture": "arm64",
+    "codesign_verify_deep_strict": "pass",
+    "declared_executable": "present and executable",
+    "dyld_info_validate_only": "pass",
+    "guest_resource_digest": "33108bf5d4f32ec16fe8f90b62152f21c981fa1285f117196b84960a51afc64d",
+    "info_plist": "valid",
+    "resource_seal": "present"
+  },
+  "captured_on": "2026-12-04",
+  "decision": {
+    "controls_retried": false,
+    "native_positive_retry_allowed": false,
+    "next_actor": "Current path: direct launch starts the executable but AppKit aborts during RegisterApplication. A privileged LaunchServices restart is an optional host repair and is not required for emulator core development or tests.",
+    "reason": "The emulator core does not use Spotlight. Only the macOS native app-launch qualification uses LaunchServices. The bundle is valid, `open`, LSRegisterURL and NSWorkspace all failed before native observations. LSRegisterURL returned kLSServerCommunicationErr while the daemon is running. Spotlight indexing is a separate observation with no established causal link. No system setting changed; signing was not the fix."
+  },
+  "explicit_target_positive_attempt": {
+    "category": "NATIVE_LAUNCH",
+    "launcher": "open(1) with the bundle path as the target",
+    "launchservices_error": "kLSNoExecutableErr",
+    "run_id": "7ced33eeff334e8a9b8222f58065da77",
+    "status": "failed"
+  },
+  "historical_signed_positive_attempt": {
+    "category": "NATIVE_LAUNCH",
+    "launchservices_error": "kLSNoExecutableErr",
+    "run_id": "8dab023ef32c45799c67efcfd438d52f",
+    "status": "failed"
+  },
+  "host_os": {
+    "build": "25G83",
+    "name": "macOS",
+    "version": "26.6.2"
+  },
+  "host_validation": {
+    "launchservices_registry_before_and_after_seed": {
+      "bundle_table_entries": 0,
+      "cache_sequence": "missing",
+      "seeded_system_version": "unknown"
+    },
+    "seed_attempt": {
+      "command": "lsregister -seed",
+      "exit_code": 2,
+      "result": "reported LaunchServices registration errors and Spotlight scan failures across system app and extension locations; these are co-occurring observations with no established causal link; captured command output was truncated"
+    },
+    "service_states": {
+      "LaunchServices": "running; launchd reports the daemon initialized with an active endpoint",
+      "metadata.mds": "running",
+      "security.syspolicy": "running",
+      "securityd": "running"
+    },
+    "spotlight_status": {
+      "data_volume": "disabled",
+      "metadata_mds_service": "running",
+      "root_volume": "disabled",
+      "targeted_enable_attempt": "requires root; follow-up status remained disabled"
+    },
+    "system_policy_assessment": {
+      "apple_terminal_result": "internal error in Code Signing subsystem",
+      "assessments": "enabled",
+      "interpretation": "The assessment command returned an internal Code Signing subsystem error for Terminal. This is a separate diagnostic and does not establish that the SystemPolicy daemon is down or that signing is required for this local test."
+    }
+  },
+  "metadata_positive_attempt": {
+    "category": "NATIVE_LAUNCH",
+    "launchservices_error": "kLSNoExecutableErr",
+    "run_id": "e80e37df5c284f0caa3b537f5db8db9d",
+    "status": "failed"
+  },
+  "nsworkspace_positive_attempt": {
+    "category": "NATIVE_LAUNCH",
+    "error_code": 259,
+    "error_present": true,
+    "native_report_produced": false,
+    "run_id": "57328baa891a486cb74eb7035fe7a342",
+    "status": "failed"
+  },
+  "schema": 1,
+  "launchservices_registration_api": {
+    "evidence_file": "launchservices-registration-api.json",
+    "registered_bundle_url_returned": false,
+    "registration_status": -10822
+  }
+}

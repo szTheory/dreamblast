@@ -1,0 +1,10 @@
+{
+  "command": "python3 -I tests/test_scene_qualification.py SceneQualificationGuardTests.test_capture_unavailable_is_explicit_and_never_a_pass",
+  "exitCode": 1,
+  "output": "test_capture_unavailable_is_explicit_and_never_a_pass (__main__.SceneQualificationGuardTests) ... FAIL\n\n======================================================================\nFAIL: test_capture_unavailable_is_explicit_and_never_a_pass (__main__.SceneQualificationGuardTests)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/Users/<user>/projects/dreamblast/tests/test_scene_qualification.py\", line 295, in test_capture_unavailable_is_explicit_and_never_a_pass\n    self.assertEqual(capture_errors, [], errors)\nAssertionError: Lists differ: ['scene observation inventory is missing, [34 chars]ics'] != []\n\nFirst list contains 1 additional elements.\nFirst extra element 0:\n'scene observation inventory is missing, duplicate, skipped or lacks semantics'\n\n+ []\n- ['scene observation inventory is missing, duplicate, skipped or lacks '\n-  'semantics'] : ['scene qualification schema/outcome is not passing', 'canonical check source manifest digest differs', 'scene observation inventory is missing, duplicate, skipped or lacks semantics']\n\n----------------------------------------------------------------------\nRan 1 test in 0.002s\n\nFAILED (failures=1)\n",
+  "targetTest": "test_capture_unavailable_is_explicit_and_never_a_pass",
+  "targetFile": "tests/test_scene_qualification.py",
+  "expected": "The validator accepts a well-formed unavailable capture record and preserves its unavailable status without counting it as a pass.",
+  "actual": "The validator rejects the capture observation inventory because it only accepts executed_pass outcomes.",
+  "semanticAssessment": "The named unittest executed and failed on the planned capture-status assertion; the failure is the missing unavailable-capture behavior, not a discovery or setup failure."
+}

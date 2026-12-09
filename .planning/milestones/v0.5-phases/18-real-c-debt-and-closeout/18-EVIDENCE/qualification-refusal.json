@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "producer": "tools/qualify_paced.py",
+  "status": "refused",
+  "exit_code": 1,
+  "refusal_code": "identity_mismatch",
+  "message": "run used another Core identity than the canonical check; a Core input changed after the run; a paced host input changed after the run; run used another paced image than the current admission; run belongs to another canonical check",
+  "native_attempt_run_ids": {
+    "positive": "881c8896de0940179f97e8e43676acd9",
+    "controls": "c8505999a6b64f2c8d21dd71633c3b39"
+  },
+  "latest_pointer_run_ids": {
+    "positive": "60f737e2b1c241e39d107b9dd52571a1",
+    "controls": "913321fa3c7845468e4c8f07319e452b"
+  },
+  "previous_qualification_archive_match": true,
+  "previous_qualification_sha256": "6edabe9dd370041d5cf51391446ade8eddb81500ece9ea1dd07a344a1bc62eff"
+}

@@ -1,0 +1,40 @@
+name: Release
+
+"on":
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Portable canonical checks
+        run: sh scripts/check.sh -DDREAMBLAST_TIER=portable -DCMAKE_BUILD_TYPE=Release
+      - name: Build and install the library
+        run: |
+          cmake -S . -B build-release -DBUILD_TESTING=OFF -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX="$PWD/dist"
+          cmake --build build-release --config Release
+          cmake --install build-release --config Release
+      - name: Package the install prefix
+        run: |
+          cd dist
+          tar -czf "../dreamblast-${GITHUB_REF_NAME}-linux-x86_64.tar.gz" .
+      - name: Create the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" \
+            "dreamblast-${GITHUB_REF_NAME}-linux-x86_64.tar.gz" \
+            --title "$GITHUB_REF_NAME" \
+            --generate-notes

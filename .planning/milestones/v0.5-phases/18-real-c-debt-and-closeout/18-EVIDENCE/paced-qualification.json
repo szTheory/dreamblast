@@ -1,0 +1,88 @@
+{
+  "claims": [
+    "The original timer-paced C guest passes the installed and relocated SDK consumers in the Release and sanitizer configurations, with pixel-exact frames, drawing only inside the interrupt handler, wrap and reset replay.",
+    "Six SDK controls fail with named reasons in both configurations: wrong pixel, unsupported instruction and no tick, for the installed and the relocated consumer.",
+    "The AppKit executable, started directly from its bundle in the background, shows the guest: one completed tick per host update, tiles drawn through the production cached bitmap in the colour the observed input implies, responder-level press and release, and a reset that replays the initial trace, with no operating-system event queued.",
+    "Three native controls fail with named reasons: WRONG_EXPECTED_PIXEL, MISSING_OUTPUT and SUPPRESSED_INPUT."
+  ],
+  "configurations": [
+    {
+      "archive_sha256": "68e09da760abb1244f566f187f0da2739bdd62982e08d9710bebdcdfb3c0ccfe",
+      "build_identity": "dreamblast-0b91b37b72c4af65c475a7ce71a14637ba7a5a1b9ecd8e5f0aaf8cc8f1f1aa43",
+      "check_sha256": "062bc22d4bece2145079899c993b2ee42946957c45f6f852105df38f0eb94365",
+      "configuration": "Release",
+      "junit_sha256": "320538e1d9f053e676dd85fe9e36abf4008bb7d8258a6cc1b74f6d215e88967f",
+      "run_id": "1c77d1efb9da4e91b3a9ddd2f0c8e733",
+      "total_seconds": 50.021351666975534
+    },
+    {
+      "archive_sha256": "9c98761891a2c4e18f74c8323a2eb42ca3258aea0bd20a176afb31cfb3339e5e",
+      "build_identity": "dreamblast-8738a2d7d420e6b74d75802813245178ee8cdb30520b7b45209a1acbecd1c3e0",
+      "check_sha256": "3f2278ca820fab4cf86f3bb79c21f7bfd966fe578f6cd8b4d92447329e11368f",
+      "configuration": "Debug",
+      "junit_sha256": "390fc5f46775f7bb84ad37e07461cd2893c4c0c7f1e3e9bd17d893ba61dfcd2b",
+      "run_id": "4df84ba4a45f4283a3db2fcb58daa3a7",
+      "total_seconds": 81.7869730409875
+    }
+  ],
+  "limits": [
+    "Only macOS arm64 was exercised.",
+    "The AppKit executable was started directly; LaunchServices delivery remains unqualified.",
+    "Time is a synthetic retired-instruction model.",
+    "Expectations are author-derived; no second independent author, hardware or third-party result exists."
+  ],
+  "native": {
+    "controls": {
+      "archive_relationship": "identical-except-BSD-symbol-index-timestamp",
+      "launch_method": "direct-executable",
+      "record": "build-phase14/native/runs/dfe66566c8f0452d9180ecbd037929b8/record.json",
+      "record_sha256": "63c789036b38608dce2ad5cee85de884adb1ce5c8e4edd53b8aed76e0e87ea0f",
+      "run_id": "dfe66566c8f0452d9180ecbd037929b8"
+    },
+    "positive": {
+      "archive_relationship": "identical-except-BSD-symbol-index-timestamp",
+      "launch_method": "direct-executable",
+      "record": "build-phase14/native/runs/d619b0392d6f4cf4bdb833425f9d8cc8/record.json",
+      "record_sha256": "a55955dcab67af7fdb728d0ab11dc0a382fde22396cf71a842260ecea781a770",
+      "run_id": "d619b0392d6f4cf4bdb833425f9d8cc8"
+    }
+  },
+  "native_launch_method": "direct-executable",
+  "own_window": "unavailable",
+  "own_window_note": "no own-window run was authorised",
+  "paced_guest": {
+    "controls_sha256": {
+      "Debug": "9e96f49e4c806b7b7939eb76fb96a8ab2743b0c52bec7239fd6a7fc0443f7ed4",
+      "Release": "c3c4cc3763f86fcf307f272226f3a8034686281068c69a954d4c3394a5eb4094"
+    },
+    "image_bytes": 1552,
+    "image_sha256": "33108bf5d4f32ec16fe8f90b62152f21c981fa1285f117196b84960a51afc64d",
+    "manifest_sha256": "36b8fe9eea5da17055a400eadf24e57cde817f967a7852061affe94e389cd197",
+    "observations": [
+      "installed",
+      "installed-no-tick",
+      "installed-unsupported",
+      "installed-wrong-pixel",
+      "relocated",
+      "relocated-no-tick",
+      "relocated-unsupported",
+      "relocated-wrong-pixel"
+    ]
+  },
+  "schema": 1,
+  "scope": "local-paced-journey",
+  "status": "passed",
+  "tier": "full",
+  "unqualified": [
+    "macOS LaunchServices delivery for the paced app bundle",
+    "Hardware timing and cycle accuracy",
+    "Holly, ASIC and VBlank routing",
+    "KOS and runtime libraries",
+    "Retail software",
+    "FPU",
+    "Physical output, audibility and window capture",
+    "SH7091 equivalence",
+    "Hosted CI",
+    "Own-window operating-system key events (unavailable unless the owner authorises a bounded foreground run)"
+  ]
+}

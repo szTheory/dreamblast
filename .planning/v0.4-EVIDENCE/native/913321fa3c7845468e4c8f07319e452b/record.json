@@ -1,0 +1,298 @@
+{
+  "action": "verify-controls",
+  "durations_seconds": {
+    "build": 1.801,
+    "native": 1.138,
+    "total": 3.009
+  },
+  "identity": {
+    "check_run_id": "b31904f89ade46e2b516e4da030b2f42",
+    "check_sha256": "b8cf7614001766416f27f273dca5ca0c3e6441cb91f8d3aaeb36b70ff744dd0b",
+    "core_archive_sha256": "2b36524bf0622a5dab8964eaa494d0fc59d89bc462f63057de733fa2233f8a75",
+    "core_identity": "dreamblast-388e722a760023bac5a488d673383a3fc4de923dff55f72bd05c586db26fa7d8",
+    "core_source_files": {
+      "CMakeLists.txt": "9223391692756b00e95a708eddaf4b1a3e6c41f4cc990738a1d059e4e911503a",
+      "cmake/DreamblastConfig.cmake.in": "22b0a0d56411b7df7c83f3b5615e7cbad1d6fc326bc66dd6277c310a8cdbe4c7",
+      "include/dreamblast/dreamblast.h": "85dbfdc317fb0c47d54535246da0e463213385fd7d40b67934bbc542c895ffb4",
+      "src/dreamblast.c": "442e1b0f20de348928f408a7d32ff08c3bd2ac6ae40d6464e58638d9fc6ce667"
+    },
+    "core_source_sha256": "9b66d15b73e528649b6c867646b99ae86f281331628e6ea06f90c81db3587dad",
+    "host_executable_sha256": "45fe156b219d1dbc6743398e9bd7e6d800dbe2afcbfd5c02bd50be75d701018d",
+    "host_source_files": {
+      "tests/fixtures/sh4/compiled_paced.json": "050afebfd4b5e1716bbfb8f40ae5b45c1bd01075e7ad0b854c05ec9995852518",
+      "tools/check_paced_host.py": "c30576102c6ac7d85f7b47e2f077ed27c262357408d0975d5445dc57d6e72465",
+      "tools/macos/SceneHost.h": "ca240db18a0719a612dfdd29d8856b5209e04ed0eb79949e313a9c7a2bd2594c",
+      "tools/macos/SceneHost.m": "825b6832d766e4bd9ed4daad0b858b9be336ba09f0cee9cf696d4e82612e0d19",
+      "tools/macos/paced/CMakeLists.txt": "6f05127764fc51b06fcaefc6591f66418e351da94232f6fa021a140e41cc076b",
+      "tools/macos/paced/paced_selftest.m": "cd62074afd9a6c9f4402f87b0a2102655e639fbff4611e13b48bbbfcbf2e50cd",
+      "tools/paced_guest.py": "4ec76c24d8511ad94f0e0a2597e189caecfb48f509015be4cc830cb56a735cba"
+    },
+    "host_source_sha256": "92b1dc9723a29515d44901706f6a110932e47596d93e605381ca3a5cd8452db4",
+    "image_bytes": 1552,
+    "image_sha256": "33108bf5d4f32ec16fe8f90b62152f21c981fa1285f117196b84960a51afc64d",
+    "installed_package_sha256": "fee39a3599ab3da96dc2c34bc4e1eef15f654b92534a9fa2943ae96203c0c3d6",
+    "manifest_sha256": "cb0b75dce649353b05ba66d99c6496a5fe0dc63a9853abd9dac92864ce980094",
+    "sdk_archive_sha256": "4f2da5c6a0e66166dbece1687117a1b62ec227ff2f200e008db7717d9ad9ffd5",
+    "selftest_executable_sha256": "99526df7b6020077923cdf8d25a88c1c4c03467b932408d7d111304f3e95d9f6"
+  },
+  "limits": {
+    "child_timeout_seconds": 60,
+    "output_bytes": 262144
+  },
+  "own_window": {
+    "authorised": false,
+    "reason": "not-authorised",
+    "status": "unavailable"
+  },
+  "reports": {
+    "missing-output": {
+      "api_revision": 5,
+      "application_active": false,
+      "build_id": "dreamblast-388e722a760023bac5a488d673383a3fc4de923dff55f72bd05c586db26fa7d8",
+      "dispatched_events": 0,
+      "draw_count": 3,
+      "executable_sha256": "99526df7b6020077923cdf8d25a88c1c4c03467b932408d7d111304f3e95d9f6",
+      "exit_code": 1,
+      "failures": [
+        "MISSING_OUTPUT"
+      ],
+      "image_bytes": 1552,
+      "image_sha256": "33108bf5d4f32ec16fe8f90b62152f21c981fa1285f117196b84960a51afc64d",
+      "mode": "missing-output",
+      "observations": [
+        {
+          "busy": 0,
+          "name": "tick-progress",
+          "pixel": 2016,
+          "reason": "none",
+          "retired": 5304,
+          "sampled": 65535,
+          "status": "passed",
+          "tick": 1
+        },
+        {
+          "busy": 0,
+          "name": "missing-output",
+          "pixel": 0,
+          "reason": "MISSING_OUTPUT",
+          "retired": 9416,
+          "sampled": 65535,
+          "status": "failed",
+          "tick": 2
+        }
+      ],
+      "own_window": {
+        "authorised": false,
+        "reason": "not-authorised",
+        "status": "unavailable"
+      },
+      "pid": 78791,
+      "preflight": [],
+      "queued_events": 0,
+      "reset_count": 0,
+      "responder_calls": 0,
+      "run_id": "913321fa3c7845468e4c8f07319e452b",
+      "schema": 1,
+      "status": "expected_failure",
+      "ticks": [
+        [
+          1,
+          65535,
+          5304
+        ],
+        [
+          2,
+          65535,
+          9416
+        ]
+      ],
+      "window_key": false,
+      "window_visible": true
+    },
+    "suppress-input": {
+      "api_revision": 5,
+      "application_active": false,
+      "build_id": "dreamblast-388e722a760023bac5a488d673383a3fc4de923dff55f72bd05c586db26fa7d8",
+      "dispatched_events": 1,
+      "draw_count": 5,
+      "executable_sha256": "99526df7b6020077923cdf8d25a88c1c4c03467b932408d7d111304f3e95d9f6",
+      "exit_code": 1,
+      "failures": [
+        "SUPPRESSED_INPUT"
+      ],
+      "image_bytes": 1552,
+      "image_sha256": "33108bf5d4f32ec16fe8f90b62152f21c981fa1285f117196b84960a51afc64d",
+      "mode": "suppress-input",
+      "observations": [
+        {
+          "busy": 0,
+          "name": "tick-progress",
+          "pixel": 2016,
+          "reason": "none",
+          "retired": 5304,
+          "sampled": 65535,
+          "status": "passed",
+          "tick": 1
+        },
+        {
+          "busy": 0,
+          "name": "responder-press",
+          "pixel": 2016,
+          "reason": "SUPPRESSED_INPUT",
+          "retired": 9416,
+          "sampled": 65535,
+          "status": "failed",
+          "tick": 2
+        }
+      ],
+      "own_window": {
+        "authorised": false,
+        "reason": "not-authorised",
+        "status": "unavailable"
+      },
+      "pid": 78886,
+      "preflight": [],
+      "queued_events": 0,
+      "reset_count": 0,
+      "responder_calls": 1,
+      "run_id": "913321fa3c7845468e4c8f07319e452b",
+      "schema": 1,
+      "status": "expected_failure",
+      "ticks": [
+        [
+          1,
+          65535,
+          5304
+        ],
+        [
+          2,
+          65535,
+          9416
+        ]
+      ],
+      "window_key": false,
+      "window_visible": true
+    },
+    "wrong-pixel": {
+      "api_revision": 5,
+      "application_active": false,
+      "build_id": "dreamblast-388e722a760023bac5a488d673383a3fc4de923dff55f72bd05c586db26fa7d8",
+      "dispatched_events": 0,
+      "draw_count": 3,
+      "executable_sha256": "99526df7b6020077923cdf8d25a88c1c4c03467b932408d7d111304f3e95d9f6",
+      "exit_code": 1,
+      "failures": [
+        "WRONG_EXPECTED_PIXEL"
+      ],
+      "image_bytes": 1552,
+      "image_sha256": "33108bf5d4f32ec16fe8f90b62152f21c981fa1285f117196b84960a51afc64d",
+      "mode": "wrong-pixel",
+      "observations": [
+        {
+          "busy": 0,
+          "name": "tick-progress",
+          "pixel": 2016,
+          "reason": "none",
+          "retired": 5304,
+          "sampled": 65535,
+          "status": "passed",
+          "tick": 1
+        },
+        {
+          "busy": 0,
+          "name": "cached-draw",
+          "pixel": 2016,
+          "reason": "WRONG_EXPECTED_PIXEL",
+          "retired": 5304,
+          "sampled": 65535,
+          "status": "failed",
+          "tick": 1
+        }
+      ],
+      "own_window": {
+        "authorised": false,
+        "reason": "not-authorised",
+        "status": "unavailable"
+      },
+      "pid": 78600,
+      "preflight": [],
+      "queued_events": 0,
+      "reset_count": 0,
+      "responder_calls": 0,
+      "run_id": "913321fa3c7845468e4c8f07319e452b",
+      "schema": 1,
+      "status": "expected_failure",
+      "ticks": [
+        [
+          1,
+          65535,
+          5304
+        ]
+      ],
+      "window_key": false,
+      "window_visible": true
+    }
+  },
+  "run_id": "913321fa3c7845468e4c8f07319e452b",
+  "schema": 1,
+  "stages": [
+    {
+      "category": "PASS",
+      "duration_seconds": 0.023,
+      "exit_code": 0,
+      "name": "install_current_sdk"
+    },
+    {
+      "category": "PASS",
+      "duration_seconds": 0.486,
+      "exit_code": 0,
+      "name": "native_configure"
+    },
+    {
+      "category": "PASS",
+      "duration_seconds": 1.223,
+      "exit_code": 0,
+      "name": "native_build"
+    },
+    {
+      "category": "PASS",
+      "duration_seconds": 0.608,
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "launched_executable_sha256": "99526df7b6020077923cdf8d25a88c1c4c03467b932408d7d111304f3e95d9f6",
+      "launcher_pid": 78504,
+      "name": "native-wrong-pixel",
+      "output_bytes": 0,
+      "output_tail": "",
+      "pid": 78600,
+      "semantic_result": "expected_failure"
+    },
+    {
+      "category": "PASS",
+      "duration_seconds": 0.278,
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "launched_executable_sha256": "99526df7b6020077923cdf8d25a88c1c4c03467b932408d7d111304f3e95d9f6",
+      "launcher_pid": 78781,
+      "name": "native-missing-output",
+      "output_bytes": 0,
+      "output_tail": "",
+      "pid": 78791,
+      "semantic_result": "expected_failure"
+    },
+    {
+      "category": "PASS",
+      "duration_seconds": 0.251,
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "launched_executable_sha256": "99526df7b6020077923cdf8d25a88c1c4c03467b932408d7d111304f3e95d9f6",
+      "launcher_pid": 78876,
+      "name": "native-suppress-input",
+      "output_bytes": 0,
+      "output_tail": "",
+      "pid": 78886,
+      "semantic_result": "expected_failure"
+    }
+  ],
+  "status": "passed"
+}

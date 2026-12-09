@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "fixture_id": "dreamblast-original-compiled-paced-v1",
+  "profile": "dreamcast-direct-load-scene",
+  "source_sha256": {
+    "tests/fixtures/sh4/compiled_paced.c": "f6c2f97d350b9ea1865e6b09843be9c2b332221ccd1df77f39eea2b782043bab",
+    "tests/fixtures/sh4/compiled_paced.ld": "bd3f751eb12e928fa73fd1864af5db8e0d3723ca25b896adcd419b9b250cf8b9",
+    "tests/consumer/paced.c": "a479c5863009f62397a5602060ef5d196683254c4aeb32ce77be48f0a33ca438"
+  },
+  "image": {
+    "bytes": 1552,
+    "sha256": "33108bf5d4f32ec16fe8f90b62152f21c981fa1285f117196b84960a51afc64d",
+    "load": 2348875776,
+    "entry": 2348875776,
+    "bss_start": 2348941312,
+    "bss_end": 2348941312,
+    "vector": 2348877312,
+    "handler": 2348875972,
+    "sr_word": 2348876084
+  },
+  "oracle": {
+    "row_y": 64,
+    "x0": 64,
+    "tile": 16,
+    "tiles": 16,
+    "released": 2016,
+    "pressed": 63488,
+    "tick": 2349006848,
+    "sampled": 2349006852,
+    "busy": 2349006856,
+    "tcor0": 256,
+    "divisor": 16,
+    "period": 4112,
+    "max_retired_per_tick": 16384
+  },
+  "trampoline": [
+    53249,
+    16427,
+    9,
+    9
+  ],
+  "rights": {
+    "code": "original-local-authorized",
+    "assets": "none",
+    "runtime": "none-linked",
+    "generated_binary": "original-local-authorized",
+    "redistribution": "not-authorized-pending-owner-decision"
+  },
+  "reference": "R01UH0456EJ0702",
+  "instruction_evidence": [
+    "and-imm-r0",
+    "shld"
+  ],
+  "measured_trace": {
+    "label": "measured on this Core; a regression record, not an oracle",
+    "ticks": [
+      1,
+      4,
+      7,
+      9,
+      17
+    ],
+    "retired": [
+      5304,
+      17640,
+      29978,
+      38202,
+      71099
+    ],
+    "handler_max": 1145
+  }
+}

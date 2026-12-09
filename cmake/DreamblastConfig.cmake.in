@@ -1,0 +1,8 @@
+@PACKAGE_INIT@
+set(Dreamblast_BUILD_ID "@_db_identity@")
+set(Dreamblast_API_REVISION "@_db_api_revision@")
+if(DEFINED Dreamblast_EXPECTED_BUILD_ID AND NOT Dreamblast_BUILD_ID STREQUAL Dreamblast_EXPECTED_BUILD_ID)
+  message(FATAL_ERROR "Dreamblast package identity mismatch")
+endif()
+include("${CMAKE_CURRENT_LIST_DIR}/DreamblastTargets.cmake")
+check_required_components(Dreamblast)

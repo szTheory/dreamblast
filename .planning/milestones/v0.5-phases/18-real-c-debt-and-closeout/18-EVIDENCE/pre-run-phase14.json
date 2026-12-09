@@ -1,0 +1,58 @@
+{
+  "latest_pointer": {
+    "controls_run_id": "913321fa3c7845468e4c8f07319e452b",
+    "positive_run_id": "60f737e2b1c241e39d107b9dd52571a1",
+    "schema": 1,
+    "sha256": "acb9c3f2482b341834c1b3b0e92e21395b072b794969d30e378bc4b088c3b077"
+  },
+  "native_controls": {
+    "archive_match": true,
+    "outputs": {
+      "native-missing-output.json": {
+        "archive_match": true,
+        "sha256": "7e762812d99105c08364ec655e30f2d4b440643fa03c956be7a2c17f6b695df4"
+      },
+      "native-suppress-input.json": {
+        "archive_match": true,
+        "sha256": "2e44e328f69d42151000fca2d77bf7dc1034616b35ab6566817a9c0e6eefec28"
+      },
+      "native-wrong-pixel.json": {
+        "archive_match": true,
+        "sha256": "481c70dbc2379c13e0d3a5c59e36aa8f01748decfd2877995e5f6651fff7a62c"
+      }
+    },
+    "record_sha256": "102a19b9fdce40472c9d02d68303d58134f9b89a9454c874dfb1df3d22f3a6ef",
+    "run_id": "913321fa3c7845468e4c8f07319e452b"
+  },
+  "native_positive": {
+    "archive_match": true,
+    "outputs": {
+      "native-positive.json": {
+        "archive_match": true,
+        "sha256": "2adae9c821c9f343e074431edbc653daaab88e64ade4002106b5172a2f0e816f"
+      }
+    },
+    "record_sha256": "97f67a4f8fa98fdcafb0ee4db6a8cb1aa4151a0b80f7efa5f72f378a81be46f2",
+    "run_id": "60f737e2b1c241e39d107b9dd52571a1"
+  },
+  "owner_marker": {
+    "producer": "tools/paced_guest.py",
+    "schema": 1,
+    "sha256": "7e729aa25c38817373195c8d6a3c6a66a05e2584fd112c4fdce96878180d780e"
+  },
+  "qualification": {
+    "archive_match": true,
+    "sha256": "6edabe9dd370041d5cf51391446ade8eddb81500ece9ea1dd07a344a1bc62eff"
+  },
+  "root_paced_controls": {
+    "archive_match": false,
+    "preserved_before_write": true,
+    "sha256": "9e96f49e4c806b7b7939eb76fb96a8ab2743b0c52bec7239fd6a7fc0443f7ed4"
+  },
+  "root_paced_positive": {
+    "archive_match": false,
+    "preserved_before_write": true,
+    "sha256": "ea0e5485fd503a3ce7b49a8b7584e496d668870209a96eeb1366ad28e511f48f"
+  },
+  "schema": 1
+}

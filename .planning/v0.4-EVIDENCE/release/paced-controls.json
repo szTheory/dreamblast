@@ -1,0 +1,126 @@
+{
+  "cases": [
+    {
+      "core_identity": "dreamblast-388e722a760023bac5a488d673383a3fc4de923dff55f72bd05c586db26fa7d8",
+      "exit_code": 0,
+      "name": "installed",
+      "report": {
+        "core_identity": "dreamblast-388e722a760023bac5a488d673383a3fc4de923dff55f72bd05c586db26fa7d8",
+        "handler_max": 1145,
+        "image_bytes": 1552,
+        "observations": [
+          "first_tick",
+          "released",
+          "pressed",
+          "mid_period",
+          "wrap",
+          "only_in_handler",
+          "reset_replay",
+          "isolation",
+          "refused_load",
+          "canaries"
+        ],
+        "retired": [
+          5304,
+          17640,
+          29978,
+          38202,
+          71099
+        ],
+        "schema": 1,
+        "status": "passed",
+        "ticks": [
+          1,
+          4,
+          7,
+          9,
+          17
+        ]
+      },
+      "status": "passed",
+      "stderr": "",
+      "stdout": "{\"schema\":1,\"status\":\"passed\",\"image_bytes\":1552,\"core_identity\":\"dreamblast-388e722a760023bac5a488d673383a3fc4de923dff55f72bd05c586db26fa7d8\",\"observations\":[\"first_tick\",\"released\",\"pressed\",\"mid_period\",\"wrap\",\"only_in_handler\",\"reset_replay\",\"isolation\",\"refused_load\",\"canaries\"],\"ticks\":[1,4,7,9,17],\"retired\":[5304,17640,29978,38202,71099],\"handler_max\":1145}\n"
+    },
+    {
+      "exit_code": 77,
+      "name": "installed-wrong-pixel",
+      "status": "expected_failure",
+      "stderr": "semantic_mismatch: line 41 ((uint16_t)pixels[offset]|((uint16_t)pixels[offset+1U]<<8U))==expect\n"
+    },
+    {
+      "exit_code": 75,
+      "name": "installed-unsupported",
+      "status": "expected_failure",
+      "stderr": "unsupported_instruction pc=8c010000 opcode=ffff\n"
+    },
+    {
+      "exit_code": 74,
+      "name": "installed-no-tick",
+      "status": "expected_failure",
+      "stderr": "missing_output: no completed tick within 16384 instructions\n"
+    },
+    {
+      "core_identity": "dreamblast-388e722a760023bac5a488d673383a3fc4de923dff55f72bd05c586db26fa7d8",
+      "exit_code": 0,
+      "name": "relocated",
+      "report": {
+        "core_identity": "dreamblast-388e722a760023bac5a488d673383a3fc4de923dff55f72bd05c586db26fa7d8",
+        "handler_max": 1145,
+        "image_bytes": 1552,
+        "observations": [
+          "first_tick",
+          "released",
+          "pressed",
+          "mid_period",
+          "wrap",
+          "only_in_handler",
+          "reset_replay",
+          "isolation",
+          "refused_load",
+          "canaries"
+        ],
+        "retired": [
+          5304,
+          17640,
+          29978,
+          38202,
+          71099
+        ],
+        "schema": 1,
+        "status": "passed",
+        "ticks": [
+          1,
+          4,
+          7,
+          9,
+          17
+        ]
+      },
+      "status": "passed",
+      "stderr": "",
+      "stdout": "{\"schema\":1,\"status\":\"passed\",\"image_bytes\":1552,\"core_identity\":\"dreamblast-388e722a760023bac5a488d673383a3fc4de923dff55f72bd05c586db26fa7d8\",\"observations\":[\"first_tick\",\"released\",\"pressed\",\"mid_period\",\"wrap\",\"only_in_handler\",\"reset_replay\",\"isolation\",\"refused_load\",\"canaries\"],\"ticks\":[1,4,7,9,17],\"retired\":[5304,17640,29978,38202,71099],\"handler_max\":1145}\n"
+    },
+    {
+      "exit_code": 77,
+      "name": "relocated-wrong-pixel",
+      "status": "expected_failure",
+      "stderr": "semantic_mismatch: line 41 ((uint16_t)pixels[offset]|((uint16_t)pixels[offset+1U]<<8U))==expect\n"
+    },
+    {
+      "exit_code": 75,
+      "name": "relocated-unsupported",
+      "status": "expected_failure",
+      "stderr": "unsupported_instruction pc=8c010000 opcode=ffff\n"
+    },
+    {
+      "exit_code": 74,
+      "name": "relocated-no-tick",
+      "status": "expected_failure",
+      "stderr": "missing_output: no completed tick within 16384 instructions\n"
+    }
+  ],
+  "image_sha256": "33108bf5d4f32ec16fe8f90b62152f21c981fa1285f117196b84960a51afc64d",
+  "manifest_sha256": "cb0b75dce649353b05ba66d99c6496a5fe0dc63a9853abd9dac92864ce980094",
+  "schema": 1,
+  "status": "passed"
+}

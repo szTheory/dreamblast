@@ -1,0 +1,629 @@
+{
+  "schema": 1,
+  "note": "Named mutants of the Core that the test groups must kill: exact-once anchors for code that exists, pending rows for code that later work adds, and the excluded equivalents with their reasons. A repinned entry is append-only.",
+  "rows": [
+    {
+      "id": "vblank-bits-swapped",
+      "file": "src/db_holly.c",
+      "anchor": "h->ist |= UINT32_C(8) << i;",
+      "replacement": "h->ist |= UINT32_C(16) >> i;",
+      "group": "bits",
+      "case": "pair-a",
+      "status": "existing-code",
+      "lands_with": null,
+      "non_equivalence": "Event 0 latches status bit 4 and event 1 bit 3 instead of the reverse; the status register differs at the first event, so a read at an event sees the other bit.",
+      "repinned": []
+    },
+    {
+      "id": "vblank-fields-swapped",
+      "file": "src/db_holly.c",
+      "anchor": "        h->pix[0] = (h->vint & 0x3ffU) * columns;\n        h->pix[1] = ((h->vint >> 16U) & 0x3ffU) * columns;",
+      "replacement": "        h->pix[0] = ((h->vint >> 16U) & 0x3ffU) * columns;\n        h->pix[1] = (h->vint & 0x3ffU) * columns;",
+      "group": "schedule",
+      "case": "pair-a-four-frames",
+      "status": "existing-code",
+      "lands_with": null,
+      "non_equivalence": "The two event pixels exchange their fields, so the in and out events move to each other's lines; the guest pairs have in different from out, so every event time differs.",
+      "repinned": []
+    },
+    {
+      "id": "wrap-off-by-one",
+      "file": "src/db_holly.c",
+      "anchor": "const uint64_t columns = (uint64_t)(value & 0x3ffU) + 1U;",
+      "replacement": "const uint64_t columns = (uint64_t)(value & 0x3ffU) + 0U;",
+      "group": "schedule",
+      "case": "pair-a-four-frames",
+      "status": "existing-code",
+      "lands_with": null,
+      "non_equivalence": "The line length is one column short, which moves every event pixel and the frame length; the four-frame event tables differ from the first frame.",
+      "repinned": []
+    },
+    {
+      "id": "ceil-plus-25",
+      "file": "src/db_holly.c",
+      "anchor": "const uint64_t span = (pixels * 200U + 26U) / 27U;",
+      "replacement": "const uint64_t span = (pixels * 200U + 25U) / 27U;",
+      "group": "status",
+      "case": "col859-out26-before",
+      "status": "existing-code",
+      "lands_with": null,
+      "non_equivalence": "At 858 columns 200 x pixel is a multiple of 3 for every event pixel, so rounding up with 26 or with 25 agrees on every existing case; only 859 columns (200 x 859 = 26 mod 27) gives remainder 1 at line 26, where the two roundings differ by one instruction.",
+      "repinned": [
+        {
+          "from": "existing-code",
+          "to": "pending-core",
+          "reason": "The killing case col859-out26-before is not in the suite yet, so the mutant is not counted as killed until it lands."
+        },
+        {
+          "from": "pending-core",
+          "to": "existing-code",
+          "reason": "The killing case col859-out26-before is in the suite now: the 859-column guest reads ISTNRM bit 4 clear one instruction before the ceiling-rounded event and set at it, so the plus-25 rounding is counted as killed."
+        }
+      ]
+    },
+    {
+      "id": "status-wrap-off-by-one",
+      "file": "src/db_holly.c",
+      "anchor": "% (((h->load >> 16U) & 0x3ffU) + 1U));",
+      "replacement": "% (((h->load >> 16U) & 0x3ffU) + 0U));",
+      "group": "status",
+      "case": "frame-wrap",
+      "status": "existing-code",
+      "lands_with": null,
+      "non_equivalence": "The status line wraps at vcount instead of vcount + 1, so the last line of every frame reads as line 0; the status rows read lines up to the last.",
+      "repinned": []
+    },
+    {
+      "id": "auto-clear-on-accept",
+      "file": "src/db_cpu.c",
+      "anchor": "machine->state.pc = take_interrupt(machine);",
+      "replacement": "machine->holly.ist = 0U;\n                machine->state.pc = take_interrupt(machine);",
+      "group": "reenter",
+      "case": "uncleared",
+      "status": "existing-code",
+      "lands_with": null,
+      "non_equivalence": "Taking the interrupt clears the status; a guest handler that leaves the source uncleared must re-enter, and with the clear it never does.",
+      "repinned": []
+    },
+    {
+      "id": "no-latch-while-masked",
+      "file": "src/db_holly.c",
+      "anchor": "h->ist |= UINT32_C(8) << i;",
+      "replacement": "if (((h->iml[0] | h->iml[1] | h->iml[2]) & (UINT32_C(8) << i)) != 0U) h->ist |= UINT32_C(8) << i;",
+      "group": "latch",
+      "case": "unmask",
+      "status": "existing-code",
+      "lands_with": null,
+      "non_equivalence": "A masked event is not latched, so a status read after the event with the mask clear sees nothing; the latch rows read the status of a masked event.",
+      "repinned": []
+    },
+    {
+      "id": "write-zero-clears",
+      "file": "src/db_holly.c",
+      "anchor": "if (index == 0) h->ist &= ~value;",
+      "replacement": "if (index == 0) h->ist &= value;",
+      "group": "ack",
+      "case": "phase-1",
+      "status": "existing-code",
+      "lands_with": null,
+      "non_equivalence": "Bits written as zero clear and bits written as one stay; the ack rows write one to a bit and read the status back.",
+      "repinned": []
+    },
+    {
+      "id": "write-clears-all",
+      "file": "src/db_holly.c",
+      "anchor": "if (index == 0) h->ist &= ~value;",
+      "replacement": "if (index == 0) h->ist = 0U;",
+      "group": "ack",
+      "case": "phase-1",
+      "status": "existing-code",
+      "lands_with": null,
+      "non_equivalence": "Any write clears every bit; the ack rows write one bit and expect the other to stay.",
+      "repinned": []
+    },
+    {
+      "id": "iml4-level-as-6",
+      "file": "src/db_holly.c",
+      "anchor": "(h->ist & h->iml[1]) != 0U ? 4 :",
+      "replacement": "(h->ist & h->iml[1]) != 0U ? 6 :",
+      "group": "levels",
+      "case": "iml4",
+      "status": "existing-code",
+      "lands_with": null,
+      "non_equivalence": "The IML4 mask requests level 6, so its entry carries the level 6 INTEVT; the levels rows expect the level 4 INTEVT for the IML4 mask.",
+      "repinned": []
+    },
+    {
+      "id": "intevt-level4-as-level2",
+      "file": "src/db_cpu.c",
+      "anchor": "level == 4 ? DB_INTEVT_HOLLY4 :",
+      "replacement": "level == 4 ? DB_INTEVT_HOLLY2 :",
+      "group": "levels",
+      "case": "iml4",
+      "status": "existing-code",
+      "lands_with": null,
+      "non_equivalence": "A level 4 entry stores the level 2 INTEVT; the levels rows read INTEVT after the entry.",
+      "repinned": []
+    },
+    {
+      "id": "imask-compare-ge",
+      "file": "src/db_cpu.c",
+      "anchor": "level > (int)((machine->sr >> 4U) & 15U) &&",
+      "replacement": "level >= (int)((machine->sr >> 4U) & 15U) &&",
+      "group": "accept-matrix",
+      "case": "l6-imask6",
+      "status": "existing-code",
+      "lands_with": null,
+      "non_equivalence": "A request equal to IMASK enters; the matrix rows with IMASK equal to the level expect no entry.",
+      "repinned": []
+    },
+    {
+      "id": "slot-rule-dropped",
+      "file": "src/db_cpu.c",
+      "anchor": "if (machine->state.pending_branch == 0U && (machine->sr & DB_SR_BL) == 0U && level >",
+      "replacement": "if ((machine->sr & DB_SR_BL) == 0U && level >",
+      "group": "slot",
+      "case": "slot",
+      "status": "existing-code",
+      "lands_with": null,
+      "non_equivalence": "An interrupt enters between a branch and its delay slot; the slot rows place the event at that instruction and expect the entry after the slot.",
+      "repinned": []
+    },
+    {
+      "id": "tie-goes-to-tmu",
+      "file": "src/db_cpu.c",
+      "anchor": "level >= tmu_level(machine)) {",
+      "replacement": "level > tmu_level(machine)) {",
+      "group": "priority",
+      "case": "irl6-wins-tie-with-tmu6",
+      "status": "existing-code",
+      "lands_with": null,
+      "non_equivalence": "At equal levels the TMU0 candidate wins instead of the Holly level; the priority rows have both at the same level and read INTEVT.",
+      "repinned": []
+    },
+    {
+      "id": "tmu-first-fire-dropped",
+      "file": "src/db_cpu.c",
+      "anchor": "if (machine->tmu_wake <= machine->state.retired) tmu_fire(machine);",
+      "replacement": "(void)0;",
+      "group": "determinism",
+      "case": "coincide-tmu-higher",
+      "status": "existing-code",
+      "lands_with": null,
+      "non_equivalence": "Dropping the first TMU fire leaves the TMU candidate at level 0 in the Holly comparison, so Holly enters first when TMU0 has the higher level at a shared boundary; equal and Holly-higher cases enter Holly first either way.",
+      "repinned": [
+        {
+          "from": "existing-code",
+          "to": "pending-core",
+          "reason": "The killing case coincide-tmu-higher is not in the suite yet, so the mutant is not counted as killed until it lands."
+        },
+        {
+          "from": "pending-core",
+          "to": "existing-code",
+          "reason": "The killing case coincide-tmu-higher is in the suite now, so the mutant is counted as killed."
+        }
+      ]
+    },
+    {
+      "id": "imask-changed-on-accept",
+      "file": "src/db_cpu.c",
+      "anchor": "return enter_exception(machine, machine->state.pc, DB_VECTOR_INTERRUPT);",
+      "replacement": "const uint32_t entry = enter_exception(machine, machine->state.pc, DB_VECTOR_INTERRUPT);\n    set_sr(machine, (compose_sr(machine) & ~UINT32_C(0xf0)) | ((uint32_t)holly_level(machine) << 4U));\n    return entry;",
+      "group": "entry-state",
+      "case": "level6-imask5",
+      "status": "existing-code",
+      "lands_with": null,
+      "non_equivalence": "The entry sets IMASK to the accepted level; the entry rows read the handler SR and expect the IMASK of the interrupted code.",
+      "repinned": []
+    },
+    {
+      "id": "retime-accepted",
+      "file": "src/db_holly.c",
+      "anchor": "if (h->running != 0U) return value == (index == 6 ? h->vint : h->load);",
+      "replacement": "if (h->running != 0U) return 1;",
+      "group": "stops",
+      "case": "different-load-running",
+      "status": "existing-code",
+      "lands_with": null,
+      "non_equivalence": "A different LOAD or VBLANK_INT value while the SPG runs completes instead of stopping; the stop row expects the unsupported stop at that store.",
+      "repinned": []
+    },
+    {
+      "id": "reset-keeps-holly",
+      "file": "src/db_holly.c",
+      "anchor": "memset(&machine->holly, 0, sizeof(machine->holly));",
+      "replacement": "(void)machine;",
+      "group": "determinism",
+      "case": "reset-mid-frame",
+      "status": "existing-code",
+      "lands_with": null,
+      "non_equivalence": "Reset leaves the status, masks and running schedule in place; a guest run after a reset in the middle of a frame sees the old events.",
+      "repinned": [
+        {
+          "from": "existing-code",
+          "to": "pending-core",
+          "reason": "The killing case reset-mid-frame is not in the suite yet, so the mutant is not counted as killed until it lands."
+        },
+        {
+          "from": "pending-core",
+          "to": "existing-code",
+          "reason": "The killing case reset-mid-frame is in the suite now, so the mutant is counted as killed."
+        }
+      ]
+    },
+    {
+      "id": "old-profile-holly-window",
+      "file": "src/dreamblast.c",
+      "anchor": "if (machine->video != 0U && allow_system != 0 && length == 4U && width == 4U) {",
+      "replacement": "if (machine->scene != 0U && allow_system != 0 && length == 4U && width == 4U) {",
+      "group": "profiles",
+      "case": "scene-istnrm-store",
+      "status": "existing-code",
+      "lands_with": null,
+      "non_equivalence": "The scene profile resolves the Holly words, so an ISTNRM store completes instead of stopping with the store fault.",
+      "repinned": []
+    },
+    {
+      "id": "pal-vcount-accepted",
+      "file": "src/db_holly.c",
+      "anchor": "vcount == 524U && ",
+      "replacement": "1U && ",
+      "group": "stops",
+      "case": "pal-load-vcount-624",
+      "status": "existing-code",
+      "lands_with": null,
+      "non_equivalence": "A LOAD with 624 lines is accepted again; the stop row expects the unsupported stop at that store.",
+      "repinned": []
+    },
+    {
+      "id": "clock-bit-ignored",
+      "file": "src/db_holly.c",
+      "anchor": "(machine->pvr_fb_cfg_1 & UINT32_C(0x00800000)) == 0U",
+      "replacement": "0U != 0U",
+      "group": "stops",
+      "case": "load-clock-never-written",
+      "status": "existing-code",
+      "lands_with": null,
+      "non_equivalence": "A LOAD with the display clock bit clear is accepted again; the stop row expects the unsupported stop.",
+      "repinned": [
+        {
+          "from": "load-clock-bit-clear",
+          "to": "load-clock-never-written",
+          "reason": "The stop table lists the never-written row before the bit-clear row, so it is the first case that fails when the refusal is ignored."
+        }
+      ]
+    },
+    {
+      "id": "clock-change-accepted",
+      "file": "src/dreamblast.c",
+      "anchor": "((value ^ machine->pvr_fb_cfg_1) & UINT32_C(0x00800000)) != 0U",
+      "replacement": "0U != 0U",
+      "group": "stops",
+      "case": "clock-bit-cleared-running",
+      "status": "existing-code",
+      "lands_with": null,
+      "non_equivalence": "Clearing the clock bit while the SPG runs is accepted again; the stop row expects the unsupported stop at that store.",
+      "repinned": []
+    },
+    {
+      "id": "clock-change-any-bit",
+      "file": "src/dreamblast.c",
+      "anchor": "((value ^ machine->pvr_fb_cfg_1) & UINT32_C(0x00800000)) != 0U",
+      "replacement": "(value ^ machine->pvr_fb_cfg_1) != 0U",
+      "group": "stops",
+      "case": "clock-bit-kept-running",
+      "status": "existing-code",
+      "lands_with": null,
+      "non_equivalence": "Any change to the display control word is refused while the SPG runs, not only a change of the clock bit; the stop row expects the store that keeps the clock bit to be accepted and the guest to run to the park loop.",
+      "repinned": []
+    },
+    {
+      "id": "clock-mask-dropped",
+      "file": "src/dreamblast.c",
+      "anchor": "machine->video != 0U ? machine->pvr_fb_cfg_1 & ~UINT32_C(0x00800000) : machine->pvr_fb_cfg_1",
+      "replacement": "machine->pvr_fb_cfg_1",
+      "group": "scanout",
+      "case": "rgb565-clocked-copy",
+      "status": "existing-code",
+      "lands_with": null,
+      "non_equivalence": "The video-profile copy compares the display control word without masking the clock bit, so the clocked word is refused and no frame is copied.",
+      "repinned": [
+        {
+          "from": "(machine->video != 0U ? machine->pvr_fb_cfg_1 & ~UINT32_C(0x00800000) : machine->pvr_fb_cfg_1)",
+          "to": "machine->video != 0U ? machine->pvr_fb_cfg_1 & ~UINT32_C(0x00800000) : machine->pvr_fb_cfg_1",
+          "reason": "The copy now reads the masked control word into a local before it searches the named frame rows, so the parenthesised comparison no longer exists."
+        }
+      ]
+    },
+    {
+      "id": "format-flip",
+      "file": "src/dreamblast.c",
+      "anchor": "DB_FRAME_MAX_BYTES, DB_PIXEL_FORMAT_RGB555_LE}",
+      "replacement": "DB_FRAME_MAX_BYTES, DB_PIXEL_FORMAT_RGB565_LE}",
+      "group": "scanout",
+      "case": "vga-decode",
+      "status": "existing-code",
+      "lands_with": null,
+      "non_equivalence": "The 640 x 480 row reports the 16-bit format instead of the 15-bit one, so the decode of the same words differs: 0x07E0 reads as green 63 and not as red 1, green 31.",
+      "repinned": [
+        {
+          "from": "pending-core",
+          "to": "existing-code",
+          "reason": "The named row table landed with the 640 x 480 row, and the killing case is vga-decode, which runs before the byte-level vga-copy case; the first pinned case name rgb565-decode only decodes the 320 x 240 row, which this mutant leaves alone."
+        }
+      ]
+    },
+    {
+      "id": "scene-accepts-vga",
+      "file": "src/dreamblast.c",
+      "anchor": "const unsigned rows = machine->video != 0U ? 2U : 1U;",
+      "replacement": "const unsigned rows = 2U;",
+      "group": "scanout",
+      "case": "scene-refuses-vga",
+      "status": "existing-code",
+      "lands_with": null,
+      "non_equivalence": "The scene profile searches both frame rows and so copies a 640 x 480 frame, which it must refuse; the clocked scene refusal case still passes because its display control word matches neither row.",
+      "repinned": [
+        {
+          "from": "pending-core",
+          "to": "existing-code",
+          "reason": "The row search limit landed with the named row table, so the anchor is pinned to the one line that gives the scene profile a single row."
+        }
+      ]
+    },
+    {
+      "id": "status-write-accepted",
+      "file": "src/db_holly.c",
+      "anchor": "if (index == 8 || ",
+      "replacement": "if (",
+      "group": "stops",
+      "case": "status-write",
+      "status": "existing-code",
+      "lands_with": null,
+      "non_equivalence": "A store to SPG_STATUS falls through every branch and completes with nothing changed instead of stopping; the status-write row expects the unsupported stop at that store.",
+      "repinned": []
+    },
+    {
+      "id": "iml-mask-weakened",
+      "file": "src/db_holly.c",
+      "anchor": "(value & ~UINT32_C(0x18)) != 0U",
+      "replacement": "(value & ~UINT32_C(0x38)) != 0U",
+      "group": "stops",
+      "case": "iml6-bit5",
+      "status": "existing-code",
+      "lands_with": null,
+      "non_equivalence": "Mask bit 5 is accepted at the level mask words, so a store of 0x20 completes instead of stopping; the iml6-bit5 row expects the unsupported stop at that store.",
+      "repinned": []
+    },
+    {
+      "id": "stray-bits-check-dropped",
+      "file": "src/db_holly.c",
+      "anchor": "if ((value & ~UINT32_C(0x03ff03ff)) != 0U) return 0;",
+      "replacement": "(void)0;",
+      "group": "stops",
+      "case": "stray-load-bits",
+      "status": "existing-code",
+      "lands_with": null,
+      "non_equivalence": "A LOAD word that holds the progressive fields plus bit 26 is accepted and starts the SPG instead of stopping; only the field-bit check refuses that word.",
+      "repinned": []
+    },
+    {
+      "id": "line-bound-weakened",
+      "file": "src/db_holly.c",
+      "anchor": "(h->vint & 0x3ffU) <= vcount &&",
+      "replacement": "(h->vint & 0x3ffU) < vcount &&",
+      "group": "stops",
+      "case": "load-line-equal-vcount-accepted",
+      "status": "existing-code",
+      "lands_with": null,
+      "non_equivalence": "An in line equal to the last line is refused instead of accepted, so the LOAD after a VBLANK_INT of line 524 stops where the accepted row expects the guest to reach its park loop.",
+      "repinned": []
+    },
+    {
+      "id": "program-profile-holly-window",
+      "file": "src/dreamblast.c",
+      "anchor": "if (machine->video != 0U && allow_system != 0 && length == 4U && width == 4U) {",
+      "replacement": "if ((machine->video != 0U || machine->program != 0U) && allow_system != 0 && length == 4U && width == 4U) {",
+      "group": "profiles",
+      "case": "program-istnrm-store",
+      "status": "existing-code",
+      "lands_with": null,
+      "non_equivalence": "The program profile resolves the Holly words, so an ISTNRM store completes instead of stopping with the store fault; the scene rows still pass, so only the program row can kill it.",
+      "repinned": []
+    },
+    {
+      "id": "diagnostic-profile-holly-window",
+      "file": "src/dreamblast.c",
+      "anchor": "if (machine->video != 0U && allow_system != 0 && length == 4U && width == 4U) {",
+      "replacement": "if ((machine->video != 0U || (machine->scene == 0U && machine->program == 0U)) && allow_system != 0 && length == 4U && width == 4U) {",
+      "group": "profiles",
+      "case": "diagnostic-istnrm-store",
+      "status": "existing-code",
+      "lands_with": null,
+      "non_equivalence": "The diagnostic profile resolves the Holly words, so an ISTNRM store completes instead of stopping with the store fault; the scene and program rows still pass, so only the diagnostic row can kill it.",
+      "repinned": []
+    },
+    {
+      "id": "outside-rows-scene-profile",
+      "file": "src/db_cpu.c",
+      "anchor": "const int video_program = machine->video != 0U &&",
+      "replacement": "const int video_program = machine->scene != 0U &&",
+      "group": "outside",
+      "case": "admitted-alu",
+      "status": "existing-code",
+      "lands_with": null,
+      "non_equivalence": "With the listed program rows admitted in the scene profile too, the same guest program no longer stops unsupported at its first program-only form (OR Rm,Rn) there; the video profile run is unchanged, so only the scene-profile refusal check can kill it.",
+      "repinned": []
+    },
+    {
+      "id": "outside-rows-all-program",
+      "file": "src/db_cpu.c",
+      "anchor": "&& video_listed(&db_rows[i]);",
+      "replacement": "&& (video_listed(&db_rows[i]) || db_rows[i].mask != 0U);",
+      "group": "outside",
+      "case": "unlisted-div0u",
+      "status": "existing-code",
+      "lands_with": null,
+      "non_equivalence": "Every program row, not only the 22 listed ones, is decoded in the video profile, so DIV0U no longer stops unsupported; the listed forms still run, so only the unlisted-row case can kill it.",
+      "repinned": []
+    },
+    {
+      "id": "outside-alias-program-only",
+      "file": "src/db_internal.h",
+      "anchor": "(machine->program != 0U || machine->video != 0U) && address >= UINT32_C(0xac000000)",
+      "replacement": "machine->program != 0U && address >= UINT32_C(0xac000000)",
+      "group": "outside",
+      "case": "alias-fetch",
+      "status": "existing-code",
+      "lands_with": null,
+      "non_equivalence": "The uncached alias is again a program-profile rule, so fetch at the 0xAC alias in the video profile faults instead of running the RAM view; the program and scene results are unchanged, so only the video alias case can kill it.",
+      "repinned": []
+    },
+    {
+      "id": "outside-ccr-any-value",
+      "file": "src/dreamblast.c",
+      "anchor": "if (value != UINT32_C(0x090d) || alias_view",
+      "replacement": "if ((value != UINT32_C(0x090d) && machine->video == 0U) || alias_view",
+      "group": "outside",
+      "case": "cache-control-other-value",
+      "status": "existing-code",
+      "lands_with": null,
+      "non_equivalence": "The video profile accepts any cache control value from the alias, so a store of 0x090C no longer stops; the value 0x090D and the cached-view refusal are unchanged, so only the other-value case can kill it.",
+      "repinned": []
+    },
+    {
+      "id": "outside-cable-word-nonzero",
+      "file": "src/dreamblast.c",
+      "anchor": "pvr_index == 0 ? machine->cable : 0U;",
+      "replacement": "pvr_index == 0 ? machine->cable : 1U;",
+      "group": "outside",
+      "case": "cable-word-reads-zero",
+      "status": "existing-code",
+      "lands_with": null,
+      "non_equivalence": "The cable word reads 1 instead of the VGA code 0, so the word load returns a different value; the long read-back is untouched, so only the word case can kill it.",
+      "repinned": []
+    },
+    {
+      "id": "outside-cable-long-not-stored",
+      "file": "src/dreamblast.c",
+      "anchor": "machine->cable = value;",
+      "replacement": "machine->cable = 0U;",
+      "group": "outside",
+      "case": "cable-long-last-written",
+      "status": "existing-code",
+      "lands_with": null,
+      "non_equivalence": "The cable long no longer keeps the written value and reads 0 after a store; the read after reset (0) is untouched, so only the read-back of a written value can kill it.",
+      "repinned": []
+    },
+    {
+      "id": "outside-cable-long-not-reset",
+      "file": "src/dreamblast.c",
+      "anchor": "machine->cable = machine->seq = 0U;",
+      "replacement": "machine->seq = 0U;",
+      "group": "outside",
+      "case": "cable-long-cleared-by-reset",
+      "status": "existing-code",
+      "lands_with": null,
+      "non_equivalence": "The cable long survives db_reset instead of returning to 0; the fresh-instance read is untouched, so only the case that writes then resets and reads can kill it.",
+      "repinned": []
+    },
+    {
+      "id": "outside-cable-in-scene-profile",
+      "file": "src/dreamblast.c",
+      "anchor": "if (machine->video != 0U && allow_system != 0 && length == width) {",
+      "replacement": "if (machine->scene != 0U && allow_system != 0 && length == width) {",
+      "group": "outside",
+      "case": "cable-scene-load",
+      "status": "existing-code",
+      "lands_with": null,
+      "non_equivalence": "The cable port and the ordered register stores resolve in the scene profile too, so a scene-profile load of the cable long no longer faults; the video results are unchanged, so only the scene refusal case can kill it.",
+      "repinned": []
+    },
+    {
+      "id": "outside-seq-cursor-ignored",
+      "file": "src/dreamblast.c",
+      "anchor": "(uint32_t)pvr_index != machine->seq || value != seq_words",
+      "replacement": "value != seq_words",
+      "group": "outside",
+      "case": "sequence-border-first",
+      "status": "existing-code",
+      "lands_with": null,
+      "non_equivalence": "The register stores are accepted in any order, so the border store as the first store no longer stops; the in-order run still passes, so only the first-store-out-of-order case can kill it.",
+      "repinned": []
+    },
+    {
+      "id": "outside-seq-value-unchecked",
+      "file": "src/dreamblast.c",
+      "anchor": " || value != seq_words[pvr_index][1] ||",
+      "replacement": " ||",
+      "group": "outside",
+      "case": "sequence-first-wrong-value",
+      "status": "existing-code",
+      "lands_with": null,
+      "non_equivalence": "A store to a sequence word is accepted with any value, so the first store with value 1 no longer stops; the order and the two conditions are unchanged, so only the wrong-value case can kill it.",
+      "repinned": []
+    },
+    {
+      "id": "outside-seq-sof2-condition-dropped",
+      "file": "src/dreamblast.c",
+      "anchor": "(pvr_index == 2 && (machine->pvr_fb_cfg_1 & ~UINT32_C(0x00800000)) != 1U) ||",
+      "replacement": "0 ||",
+      "group": "outside",
+      "case": "sequence-sof2-before-control",
+      "status": "existing-code",
+      "lands_with": null,
+      "non_equivalence": "The SOF2 store no longer needs the 640x480 control word, so the store before that control word no longer stops; the in-order run still passes, so only the before-control case can kill it.",
+      "repinned": []
+    },
+    {
+      "id": "outside-seq-size-condition-dropped",
+      "file": "src/dreamblast.c",
+      "anchor": "(pvr_index > 2 && machine->pvr_fb_size != UINT32_C(0x00177d3f))",
+      "replacement": "0",
+      "group": "outside",
+      "case": "sequence-later-word-before-size",
+      "status": "existing-code",
+      "lands_with": null,
+      "non_equivalence": "The later words no longer need the 640x480 size word, so the first later word before the size word no longer stops; the in-order run still passes, so only the before-size case can kill it.",
+      "repinned": []
+    },
+    {
+      "id": "outside-seq-cursor-not-reset",
+      "file": "src/dreamblast.c",
+      "anchor": "machine->cable = machine->seq = 0U;",
+      "replacement": "machine->cable = 0U;",
+      "group": "outside",
+      "case": "sequence-accepted",
+      "status": "existing-code",
+      "lands_with": null,
+      "non_equivalence": "The sequence cursor survives db_reset, so after reset the first store of the same sequence is out of order and stops; the first run is untouched, so only the run after reset can kill it.",
+      "repinned": []
+    }
+  ],
+  "excluded": [
+    {
+      "id": "fire-order-swap",
+      "file": "src/db_cpu.c",
+      "anchor": "if (machine->tmu_wake <= machine->state.retired) tmu_fire(machine);\n            holly_fire(machine);",
+      "replacement": "holly_fire(machine);\n            if (machine->tmu_wake <= machine->state.retired) tmu_fire(machine);",
+      "kind": "equivalent",
+      "reason": "The TMU fire touches only TMU fields and the TMU wake, the Holly fire only the Holly state, and the level choice runs after both, so the order of the two calls changes no observable value; the killable form is the dropped first call (tmu-first-fire-dropped)."
+    },
+    {
+      "id": "host-holly-read-refusal-removed",
+      "file": "src/dreamblast.c",
+      "anchor": "if (kind == DB_MEMORY_SYSTEM || kind == DB_MEMORY_HOLLY) return DB_INVALID_ARGUMENT;",
+      "replacement": "if (kind == DB_MEMORY_SYSTEM) return DB_INVALID_ARGUMENT;",
+      "kind": "equivalent",
+      "reason": "The host read resolves with the system words disallowed and never receives the Holly kind, so the removed test is unreachable."
+    },
+    {
+      "id": "status-split-form",
+      "file": "src/db_holly.c",
+      "anchor": "((d / 200U * 27U + d % 200U * 27U / 200U) / ((h->load & 0x3ffU) + 1U))",
+      "replacement": "((d * 27U / 200U) / ((h->load & 0x3ffU) + 1U))",
+      "kind": "equivalent",
+      "reason": "The split form and the direct product differ only when the 64-bit product overflows, which no reachable retired count does."
+    }
+  ]
+}

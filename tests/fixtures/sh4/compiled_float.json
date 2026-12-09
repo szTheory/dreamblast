@@ -1,0 +1,276 @@
+{
+  "schema": 1,
+  "fixture_id": "dreamblast-original-compiled-float-v1",
+  "profile": "dreamcast-direct-load-scene",
+  "source_sha256": {
+    "tests/fixtures/sh4/compiled_float.c": "4b2409df22384f3598c2413506abb69eca5eb5b6937bcf28f9b34ed450a7cee5",
+    "tests/fixtures/sh4/compiled_float.ld": "e117dae1bc5ee006a81dc7a88ed47eeecee096e50ba95025c148789c67341fc9",
+    "tests/consumer/float.c": "81db21e637a033be80986ce2f0dc5e5653771812053626d3beaba43e9344f7dc"
+  },
+  "image": {
+    "bytes": 804,
+    "sha256": "70fe3b017250c1a8d7aa8f49845307c7ce974ff8c8d562e76b1b81d9e671006c",
+    "load": 2348875776,
+    "entry": 2348875776,
+    "bss_start": 2348941312,
+    "bss_end": 2348941312
+  },
+  "oracle": {
+    "rounding_phases": 3,
+    "fpscr_phase_values": [
+      "0x00040000",
+      "0x00040001",
+      "0x00040000"
+    ],
+    "tile_size": 16,
+    "frame_base": "0xa5000000",
+    "row_pixels": 320,
+    "background_rgb565": "0x0000",
+    "tiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "size": 16,
+        "source": "nearest.add",
+        "source_address": "0x8c030010",
+        "half": "low",
+        "rgb565": "0x167f"
+      },
+      {
+        "x": 16,
+        "y": 0,
+        "size": 16,
+        "source": "nearest.mul",
+        "source_address": "0x8c030018",
+        "half": "low",
+        "rgb565": "0xabcf"
+      },
+      {
+        "x": 32,
+        "y": 0,
+        "size": 16,
+        "source": "toward_zero.add",
+        "source_address": "0x8c03001c",
+        "half": "low",
+        "rgb565": "0x167e"
+      },
+      {
+        "x": 48,
+        "y": 0,
+        "size": 16,
+        "source": "toward_zero.mul",
+        "source_address": "0x8c030024",
+        "half": "low",
+        "rgb565": "0xabce"
+      }
+    ],
+    "results": [
+      {
+        "phase": "nearest",
+        "fpscr": "0x00040000",
+        "results": {
+          "add": {
+            "address": "0x8c030010",
+            "bits": "0x3fdc167f",
+            "operands": [
+              "0x3fdc167e",
+              "0x338427df"
+            ]
+          },
+          "sub": {
+            "address": "0x8c030014",
+            "bits": "0x3fdc167d",
+            "operands": [
+              "0x3fdc167e",
+              "0x338427df"
+            ]
+          },
+          "mul": {
+            "address": "0x8c030018",
+            "bits": "0x4018abcf",
+            "operands": [
+              "0x3fe51c2c",
+              "0x3faa96f5"
+            ]
+          },
+          "div": {
+            "address": "0x8c03003c",
+            "bits": "0x3fa38512",
+            "operands": [
+              "0x4114b925",
+              "0x40e8d5c7"
+            ]
+          },
+          "sqrt": {
+            "address": "0x8c030040",
+            "bits": "0x3f9dd30b",
+            "operands": [
+              "0x3fc29912"
+            ]
+          },
+          "fmac": {
+            "address": "0x8c030044",
+            "bits": "0x3e26f865",
+            "operands": [
+              "0x3fa1fb04",
+              "0x3f8991f1",
+              "0xbf99384d"
+            ]
+          },
+          "float": {
+            "address": "0x8c030048",
+            "bits": "0x4b800002",
+            "operands": [
+              "0x01000003"
+            ]
+          },
+          "contraction": {
+            "address": "0x8c03004c",
+            "bits": "0xbdaebca0",
+            "operands": [
+              "0x3fd53459",
+              "0x3fcde795",
+              "0xc030f1af"
+            ]
+          },
+          "ftrc": {
+            "address": "0x8c030050",
+            "bits": "0xfffff09f",
+            "operands": [
+              "0xc57615fd"
+            ]
+          },
+          "fneg": {
+            "address": "0x8c030054",
+            "bits": "0xc000ead7",
+            "operands": [
+              "0x4000ead7"
+            ]
+          },
+          "fabs": {
+            "address": "0x8c030058",
+            "bits": "0x412b11e5",
+            "operands": [
+              "0xc12b11e5"
+            ]
+          },
+          "compare": {
+            "address": "0x8c03005c",
+            "bits": "0x00000035",
+            "operands": [
+              "0x41074b9c",
+              "0x407abf58"
+            ]
+          },
+          "bits": {
+            "address": "0x8c030060",
+            "bits": "0x3fb4a5f3",
+            "operands": [
+              "0x3fb4a5f3"
+            ]
+          }
+        }
+      },
+      {
+        "phase": "toward_zero",
+        "fpscr": "0x00040001",
+        "results": {
+          "add": {
+            "address": "0x8c03001c",
+            "bits": "0x3fdc167e",
+            "operands": [
+              "0x3fdc167e",
+              "0x338427df"
+            ]
+          },
+          "sub": {
+            "address": "0x8c030020",
+            "bits": "0x3fdc167d",
+            "operands": [
+              "0x3fdc167e",
+              "0x338427df"
+            ]
+          },
+          "mul": {
+            "address": "0x8c030024",
+            "bits": "0x4018abce",
+            "operands": [
+              "0x3fe51c2c",
+              "0x3faa96f5"
+            ]
+          },
+          "div": {
+            "address": "0x8c030028",
+            "bits": "0x3fa38511",
+            "operands": [
+              "0x4114b925",
+              "0x40e8d5c7"
+            ]
+          },
+          "sqrt": {
+            "address": "0x8c03002c",
+            "bits": "0x3f9dd30a",
+            "operands": [
+              "0x3fc29912"
+            ]
+          },
+          "fmac": {
+            "address": "0x8c030030",
+            "bits": "0x3e26f864",
+            "operands": [
+              "0x3fa1fb04",
+              "0x3f8991f1",
+              "0xbf99384d"
+            ]
+          },
+          "float": {
+            "address": "0x8c030034",
+            "bits": "0x4b800001",
+            "operands": [
+              "0x01000003"
+            ]
+          },
+          "contraction": {
+            "address": "0x8c030038",
+            "bits": "0xbdaebcc0",
+            "operands": [
+              "0x3fd53459",
+              "0x3fcde795",
+              "0xc030f1af"
+            ]
+          }
+        }
+      }
+    ],
+    "completion_address": "0x8c030000",
+    "completion_value": "0xc0170001",
+    "max_retired": 16384,
+    "retired": 4710
+  },
+  "flags": [
+    "-std=c17",
+    "-m4-single-only",
+    "-ml",
+    "-ffreestanding",
+    "-fno-builtin",
+    "-fno-math-errno",
+    "-ffp-contract=off",
+    "-frounding-math",
+    "-fno-common",
+    "-fno-stack-protector",
+    "-fno-pic",
+    "-fno-pie",
+    "-fno-unwind-tables",
+    "-fno-asynchronous-unwind-tables",
+    "-Os"
+  ],
+  "rights": {
+    "code": "original-local-authorized",
+    "assets": "none",
+    "runtime": "none-linked",
+    "generated_binary": "original-local-authorized",
+    "redistribution": "not-authorized-pending-owner-decision"
+  },
+  "reference": "https://www.renesas.com/en/document/mas/sh-4-software-manual",
+  "instruction_evidence": "Observed GCC output under the single-precision flags, as the static form coverage of the reachable image words requires (tools/float_guest.py FORMS and SUPPORT_FORMS): FADD, FSUB, FMUL, FDIV, FCMP/EQ, FCMP/GT, FMAC, FSTS, FLDS, FLOAT, FTRC, FNEG, FABS, FSQRT, FLDI0, FLDI1, FMOV.S load and store and LDS Rm,FPSCR, plus the integer forms of the scene profile (MOV.L literal and displacement store, MOV.W load and store, DT, BF, BF/S, BRA, ADD). Coverage is presence in reachable code plus agreement of the stored results; it is not a record of executed forms. Expected values come from the independent exact-rational model, never from running the guest."
+}

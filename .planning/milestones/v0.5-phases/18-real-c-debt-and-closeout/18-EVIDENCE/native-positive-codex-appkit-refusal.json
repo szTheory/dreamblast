@@ -1,0 +1,51 @@
+{
+  "action": "verify-positive",
+  "code_signing_used": false,
+  "controls_run_after_positive": false,
+  "crash": {
+    "backtrace_symbols": [
+      "__pthread_kill",
+      "pthread_kill",
+      "abort",
+      "___RegisterApplication_block_invoke",
+      "_dispatch_client_callout",
+      "_dispatch_once_callout",
+      "_RegisterApplication",
+      "GetCurrentProcess",
+      "-[NSMenuBarPresentationInstance _getAggregateUIMode:withOptions:]",
+      "_NSGetAggregateUIMode",
+      "-[NSMenuBarPresentationInstance _isVisible]",
+      "+[NSMenuBarPresentationInstance _isMenuBarVisible]",
+      "_NSInitializeAppContext",
+      "-[NSApplication init]",
+      "+[NSApplication sharedApplication]",
+      "DBSceneHostCreate"
+    ],
+    "crash_report_sha256": "a6ddebab8080f3afacabc8fdcca5c356f218695098ecc755d434f9cc6a51d6b1",
+    "exception_type": "EXC_CRASH",
+    "faulting_thread_queue": "com.apple.main-thread",
+    "signal": "SIGABRT",
+    "termination": "Abort trap: 6"
+  },
+  "failure_category": "NATIVE_LAUNCH",
+  "guest_observations_produced": false,
+  "launch_method": "direct-executable",
+  "native_report": {
+    "completed_native_report": false,
+    "report_sha256": "65d7755d5a1fa6391be3917d28ac6f47ffe563e4cf3a6c32f32fddc7526b92e1",
+    "status": "running"
+  },
+  "observed_driver_category": "NATIVE_ORACLE",
+  "run_id": "3be659a354a542ecb7c94130a259f01c",
+  "schema": 1,
+  "spotlight_changed": false,
+  "stage": {
+    "category": "PASS",
+    "duration_seconds": 0.019,
+    "launched_executable_sha256": "d925014c33f59899feef1a3c754e6e053cded722473731a5ba9830d790e4a17b",
+    "owned_executable_observed": true,
+    "process_exit_code": -6,
+    "process_group_attributed": true
+  },
+  "status": "failed"
+}

@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "source": {
+    "url": "https://mc.pp.se/dc/files/video.s",
+    "size": 6466,
+    "sha256": "285ac80abe97390f05ad8cc79a5cb732e162d48c4eb02fc1051cfbbb496f2de1"
+  },
+  "page": {
+    "url": "https://mc.pp.se/dc/sw.html",
+    "sha256": "b0a7058c254311f7c709e7e6b09390c16a3d6eccefa3dd1a534971427fcfedf0",
+    "quote": "The sofware in this section is in the Public Domain . This means that I make no copyright claim for it, and that there is no license that restricts its usage.",
+    "phrases": [
+      "is in the Public Domain",
+      "no copyright claim",
+      "no license that restricts its usage"
+    ]
+  },
+  "legal_effect": "unknown in every jurisdiction",
+  "tools": {
+    "binutils_version": "2.47",
+    "sha256": {
+      "as": "98c6f42b026e386526e10b528cd932e510052e6747a20c788bd48edaf15ad3d0",
+      "ld": "0f83f58c07dc87aa52057167c4434dd338c73543d63aa15ad71f03b45329d6a6",
+      "objcopy": "2e4f5755ebcef645e7e8cbf56109faa6788da06a65b6cbe032b67b3af6cd514c",
+      "objdump": "52f21025d3a8519ad1d07e6f0e47fe62347205afd7c3f55848cbf409ba58d3fc"
+    }
+  },
+  "recipe": {
+    "assemble": "as -little",
+    "reference_link": "ld -EL -Ttext 0x8c010000; objcopy -O binary -j .text",
+    "reference_image_sha256": "2d256cda9325921a22a6f5ce2c8a4598b855fb74c43ccf329ce2985f29410732",
+    "reference_image_bytes": 592,
+    "code_link": "ld -EL -Ttext <16-aligned code address after the font table>; objcopy -O binary -j .text",
+    "image_base": "0x8c0000b4",
+    "stub_address": "0x8c0000b8",
+    "font_address": "0x8c0000e0",
+    "wording": "assembled from the pinned source",
+    "code_address": "0x8c002990"
+  },
+  "image": {
+    "sha256": "c22afc92590561e742b90e72ff69e86fd7128eab2bfde3bb123739864b671c25",
+    "bytes": 11052
+  },
+  "expect": {
+    "stop": "fetch-fault",
+    "fault_address": 0,
+    "vram_bytes": 614400,
+    "vram_sha256": "27c12cd447c7d8c394d1e44efdae0a502c2cba7e5d8acc7395581f968fb878a5"
+  },
+  "claim": "output agrees with the declared model for this program's mode",
+  "not_claimed": [
+    "VGA fidelity",
+    "BIOS fidelity",
+    "the Sega ROM font",
+    "retail software",
+    "any timing"
+  ]
+}

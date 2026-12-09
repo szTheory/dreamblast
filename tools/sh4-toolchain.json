@@ -1,0 +1,93 @@
+{
+  "schema": 1,
+  "target": "sh-elf",
+  "scratch_root": "build-phase9",
+  "budget": {
+    "make_jobs": 2,
+    "scratch_bytes": 12884901888,
+    "elapsed_seconds": 5400
+  },
+  "archives": {
+    "binutils": {
+      "version": "2.47",
+      "filename": "binutils-2.47.tar.bz2",
+      "url": "https://sourceware.org/pub/binutils/releases/binutils-2.47.tar.bz2",
+      "metadata_url": "https://sourceware.org/pipermail/binutils/2026-July/150520.html",
+      "checksum_algorithm": "sha256",
+      "checksum": "3068128c75cda9f898ccb4211d360246e8e195ffcc9dfb655b23ae23a54800e8",
+      "max_archive_bytes": 157286400,
+      "max_expanded_bytes": 3221225472
+    },
+    "gcc": {
+      "version": "16.2.0",
+      "filename": "gcc-16.2.0.tar.xz",
+      "url": "https://gcc.gnu.org/pub/gcc/releases/gcc-16.2.0/gcc-16.2.0.tar.xz",
+      "metadata_url": "https://gcc.gnu.org/pub/gcc/releases/gcc-16.2.0/sha512.sum",
+      "checksum_algorithm": "sha512",
+      "checksum": "c51c30ca7422d0cbecf504b2e0f33c3aca31e0f90a76b65217f465163fa6fa17b3f5de39e145c47e5bab90ac0ce7fff3b03c8d553ae36e01faaea5a50f8648d1",
+      "max_archive_bytes": 188743680,
+      "max_expanded_bytes": 6442450944
+    }
+  },
+  "configure": {
+    "binutils": [
+      "--target=sh-elf",
+      "--disable-nls",
+      "--disable-gold",
+      "--disable-gprofng",
+      "--disable-sim",
+      "--disable-werror",
+      "--prefix={prefix}"
+    ],
+    "gcc": [
+      "--target=sh-elf",
+      "--enable-languages=c",
+      "--without-headers",
+      "--disable-multilib",
+      "--disable-nls",
+      "--disable-shared",
+      "--disable-threads",
+      "--disable-libssp",
+      "--disable-libquadmath",
+      "--disable-bootstrap",
+      "--with-gmp={gmp}",
+      "--with-mpfr={mpfr}",
+      "--with-mpc={mpc}",
+      "--prefix={prefix}"
+    ],
+    "binutils_build_targets": ["all", "install"],
+    "gcc_build_targets": ["all-gcc", "install-gcc"]
+  },
+  "guest": {
+    "source": "tests/fixtures/sh4/compiled.c",
+    "linker_script": "tests/fixtures/sh4/compiled.ld",
+    "load_address": "0x8c010000",
+    "entry_address": "0x8c010000",
+    "max_image_bytes": 65536,
+    "descriptor_address": "0x8c700000",
+    "response_address": "0x8c800000",
+    "bss_address": "0x8c020000",
+    "cflags": [
+      "-std=c17",
+      "-m4-nofpu",
+      "-ml",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-fno-common",
+      "-fno-stack-protector",
+      "-fno-pic",
+      "-fno-pie",
+      "-fno-unwind-tables",
+      "-fno-asynchronous-unwind-tables",
+      "-Os"
+    ],
+    "link_flags": [
+      "-nostdlib",
+      "-nostartfiles",
+      "-nodefaultlibs",
+      "-Wl,--no-undefined",
+      "-Wl,-T,{linker_script}",
+      "-Wl,-Map,{map_file}"
+    ]
+  }
+}

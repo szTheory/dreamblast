@@ -1,0 +1,40 @@
+{
+  "action": "verify-positive",
+  "attempts": [
+    {
+      "category": "NATIVE_LAUNCH",
+      "helper_exit_code": -11,
+      "helper_output_bytes": 0,
+      "note": "The helper crashed while formatting a launch error; no native report was produced.",
+      "raw_run_record_sha256": "4c8fda8e45cdf5c4137ba67102058330c28c71499a300a39a6db2e5c76685a51",
+      "run_id": "00a1d7ddbaf140a0a71ca598ea10a694",
+      "status": "failed"
+    },
+    {
+      "category": "NATIVE_LAUNCH",
+      "duration_seconds": 2.584,
+      "helper_exit_code": 1,
+      "launch_error_code": 259,
+      "launch_error_present": true,
+      "native_report_produced": false,
+      "note": "The helper error-reporting crash was fixed; NSWorkspace returned no launched app.",
+      "raw_run_record_sha256": "222186eabbabd13d183b4d19f00bbc6562eb2068b721555c35a8b819702de386",
+      "run_id": "57328baa891a486cb74eb7035fe7a342",
+      "status": "failed"
+    }
+  ],
+  "interpretation": {
+    "controls_run": false,
+    "emulator_core_uses_spotlight": false,
+    "native_positive_qualified": false,
+    "next_action": "Owner decides whether to preserve the LaunchServices requirement and use another macOS host, or authorize a direct-launch qualification that leaves LaunchServices delivery explicitly unqualified.",
+    "spotlight_change_made": false
+  },
+  "launch_api": "NSWorkspace.openApplication(at:configuration:completionHandler:)",
+  "launch_properties": {
+    "activates": false,
+    "creates_new_application_instance": true,
+    "recent_items": false
+  },
+  "schema": 1
+}

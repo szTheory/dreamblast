@@ -1,0 +1,25 @@
+{
+  "bundle_validation": {
+    "architecture": "arm64",
+    "declared_executable": "present and executable",
+    "info_plist": "valid"
+  },
+  "diagnostic": "LSRegisterURL for the current paced self-test bundle",
+  "host_os": {
+    "build": "25G83",
+    "name": "macOS",
+    "version": "26.6.2"
+  },
+  "interpretation": {
+    "code_signing_required_established": false,
+    "emulator_core_uses_spotlight": false,
+    "registration_error": "kLSServerCommunicationErr",
+    "registration_error_meaning": "Apple defines -10822 as a communication problem with the server process that maintains the LaunchServices database.",
+    "next_action": "Direct executable launch bypasses app lookup but AppKit still aborts during registration. A privileged service restart is optional host remediation, not an emulator requirement; otherwise qualify on another Mac or leave this native lane unresolved.",
+    "service_down_observed": false,
+    "system_policy_daemon_failure_established": false
+  },
+  "registered_bundle_url_returned": false,
+  "registration_status": -10822,
+  "schema": 1
+}
