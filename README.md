@@ -548,3 +548,7 @@ See [verification and measured limits](docs/verification.md) for the bounded hos
 harness, sanitizer command, fixed-work measurements and opt-in CI definition.
 The [LibFuturo fit comparison](docs/libfuturo-fit.md) records the inspected local
 contract and delivered API gaps; no adoption or adapter is selected.
+
+## License
+
+Apache License 2.0. See [LICENSE](LICENSE).

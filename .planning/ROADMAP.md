@@ -153,11 +153,17 @@ sibling changes retain separate authority boundaries. No public release occurred
   5. The loader is a separately counted tree with its own 350-line stop (warn 315) and no-overlap/no-smuggling/no-dodge/no-stale-record controls, pinned by a deterministic refusal/positive/sweep corpus and a ~14-mutant lane over `loader/*.c` where each mutant dies to its named reason.
 
 **Plans**: 4 plans
-
+**Wave 1**
 - [ ] 25-01-PLAN.md — End-to-end bounded ELF32 flatten tracer: the pure `dreamblast-elf` module, its `dreamblast::elf` target, and a minimal flatten-then-load-run slice proving `db_load` re-validation.
+
+**Wave 2** *(blocked on Wave 1 completion)*
 - [ ] 25-02-PLAN.md — Refusal and positive corpus: 26 refusal rows, 10 positive rows and 3 sweeps pinning determinism, endianness and section-header non-trust.
-- [ ] 25-03-PLAN.md — Provenance, loader line bound and the canonical inventory: the four portable loader suites registered in one commit at 56 portable + 21 local = 77.
+
+**Wave 3** *(blocked on Wave 2 completion)*
 - [ ] 25-04-PLAN.md — Loader mutation lane: 14 named mutants over the loader tree killed by a loader-only harness.
+
+**Wave 4** *(blocked on Wave 3 completion)*
+- [ ] 25-03-PLAN.md — Provenance, loader line bound and the canonical inventory: the four portable loader suites registered in one commit at 56 portable + 21 local = 77.
 
 ### Phase 26: ELF Boot Profile, Stub Ledger and Consumer Lane
 
