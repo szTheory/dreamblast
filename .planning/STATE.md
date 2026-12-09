@@ -1,19 +1,20 @@
 ---
 gsd_state_version: "1.0"
 milestone: v0.8
-current_phase: 25
-current_phase_name: Bounded ELF32 Parser and Flatten
+current_phase: 26
+current_phase_name: ELF Boot Profile, Stub Ledger and Consumer Lane
 status: planning
-stopped_at: "v0.8 roadmap created: Phases 25-27, 24/24 requirements mapped"
-last_updated: "2026-12-09T17:53:30.632Z"
+stopped_at: Phase 25 complete, ready to plan Phase 26
+last_updated: "2026-12-09T19:47:07.020Z"
 last_activity: 2026-12-09
-last_activity_desc: v0.8 roadmap created (Phases 25-27)
-state_head: 7db07cab843dd06a4a7ecd3b9a13ca158e39d4bf
+last_activity_desc: Phase 25 complete, transitioned to Phase 26
+state_head: d11bd2a5e85adf17f040506c54fc4e1e6551983c
 progress:
   total_phases: 3
-  completed_phases: 0
+  completed_phases: 1
   total_plans: 4
-  completed_plans: 0
+  completed_plans: 4
+  percent: 33
 milestone_name: Bounded ELF32 Loader
 ---
 
@@ -25,14 +26,14 @@ See PROJECT.md (updated 2026-12-05), REQUIREMENTS.md and ROADMAP.md.
 
 **Core value:** Run Dreamcast software faithfully through one deterministic machine
 with a clear usable host interface and evidence explaining its actual limits.
-**Current focus:** v0.8 Bounded ELF32 Loader — roadmap created (Phases 25–27); planning starts at Phase 25
+**Current focus:** Phase 26 — ELF Boot Profile, Stub Ledger and Consumer Lane
 
 ## Current Position
 
-Phase: 25 (Bounded ELF32 Parser and Flatten) — READY TO EXECUTE
-Plan: —
-Status: Roadmap created — 24/24 requirements mapped across Phases 25–27
-Last activity: 2026-12-09 — v0.8 roadmap created
+Phase: 26 — ELF Boot Profile, Stub Ledger and Consumer Lane
+Plan: Not started
+Status: Ready to plan
+Last activity: 2026-12-09 — Phase 25 complete, transitioned to Phase 26
 
 
 ## Performance Metrics
@@ -159,6 +160,7 @@ qualification file; the original is verified in the v0.4 archive. The signed, me
 | 22 | 10 | - | - |
 | 23 | 12 | - | - |
 | 24 | 8 | - | - |
+| 25 | 4 | - | - |
 **Per-Plan Metrics:**
 
 | Plan | Duration | Tasks | Files |
@@ -253,6 +255,10 @@ qualification file; the original is verified in the v0.4 archive. The signed, me
 | Phase 23 P10 | long | 3 tasks | 11 files |
 | Phase 23 P11 | ~1h | 3 tasks | 15 files |
 | Phase 23 P12 | 50min | 3 tasks | 6 files |
+| Phase 25 P01 | 4min | 2 tasks | 5 files |
+| Phase 25 P02 | 8min | 3 tasks | 2 files |
+| Phase 25 P04 | 8min | 2 tasks | 3 files |
+| Phase 25 P03 | 8min | 3 tasks | 11 files |
 
 ## Accumulated Context
 
@@ -445,6 +451,15 @@ Affecting v0.8:
 - 2026-12-09: Owner settled four v0.8 decisions (do not reopen): separate `dreamblast-elf` loader module with its own 350-line bound; 128 KiB ELF profile window (`0x8C010000–0x8C030000`); a new boot profile id with FPSCR round-to-nearest (`0x00040000`) and `DB_API_REVISION` 8; stub ledger documents current behaviour only.
 - [v0.8 roadmap]: requirements map to the phase that completes them — Phase 25 ELF-01..ELF-07, VER-05, VER-06; Phase 26 BOOT-01..BOOT-04, STUB-01..STUB-02, CONS-01..CONS-04; Phase 27 VER-04, VER-07, QUAL-21..QUAL-23 (24/24 mapped). Loader stop 350 (warn 315) for `loader/`; Core stop stays 3,500.
 - [v0.8 roadmap]: Core and loader totals are recorded side by side, never as a saving; no ELF or flat binary is committed; no KOS/retail/BIOS/disc/hardware-accuracy/hosted-CI/signing claim.
+- [Phase 25]: Loader checks EI_VERSION only and ignores OSABI/ABIVERSION
+- [Phase 25]: e_phnum 0 or above the enforced bound of 16 is refused as a bad program-header count
+- [Phase 25]: Reason names live in a static const table; loader uses only memset/memcpy with no allocation or I/O
+- [Phase 25]: Refusal edge rows use phoff==length and filesz=length-offset+1 so the real bounds checks fire
+- [Phase 25]: Loader mutation lane stays loader-only: plain cc -O1 over loader sources plus one harness, never the Core or a sanitizer
+- [Phase 25]: Each mutant owns a distinct harness case, so a kill is attributable to its exact group and case; the baseline unmutated copy must pass first
+- [Phase 25]: 14 named mutants kill cleanly without memory unsafety: the span-sum mutant produces a safe false refusal and the phnum off-by-one is killed by a wrong acceptance
+- [Phase 25]: 25-03: the provenance suite derives the 25/26/10/14 counts from the header, case tables and fixture and asserts them; the loader record reads the Core total live and uses core_limit=3500
+- [Phase 25]: 25-03: loader/ is now copied into the measurement contract's synthetic source tree so the root dreamblast_elf target configures with BUILD_TESTING=OFF
 
 ### Pending Todos
 
@@ -503,6 +518,6 @@ The orchestrator presents the v0.8 roadmap for approval; on approval, planning s
 
 ## Session
 
-**Last session:** 2026-12-09T14:41:16.000Z
-**Stopped at:** v0.8 roadmap created: Phases 25–27, 24/24 requirements mapped
+**Last session:** 2026-12-09T19:17:26.674Z
+**Stopped at:** Phase 25 complete, ready to plan Phase 26
 **Resume file:** None

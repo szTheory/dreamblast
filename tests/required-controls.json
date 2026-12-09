@@ -623,7 +623,7 @@
   {"suite": "video_guest_contract", "tiers": ["full"], "line": "CONTROL video relocated-wrong-divisor reason=timer_mismatch exit=85"},
   {"suite": "video_guest_contract", "tiers": ["full"], "line": "PASS: video_guest_contract installed relocated controls=10/10"},
   {"suite": "video_guest_admission", "tiers": ["full"], "line": "PASS: video_guest_admission controls=12/12 rejected"},
-  {"suite": "tier_contract", "tiers": ["portable", "full"], "line": "PASS: tier_contract portable=52 local_toolchain=21 controls=31/31 rejected configure=portable:52 full:73"},
+  {"suite": "tier_contract", "tiers": ["portable", "full"], "line": "PASS: tier_contract portable=56 local_toolchain=21 controls=31/31 rejected configure=portable:56 full:77"},
   {"suite": "outside_video_model", "tiers": ["portable", "full"], "line": "CONTROL reversed-bit-order refused: digest differs"},
   {"suite": "outside_video_model", "tiers": ["portable", "full"], "line": "CONTROL off-by-one-character-cell refused: digest differs"},
   {"suite": "outside_video_model", "tiers": ["portable", "full"], "line": "CONTROL blank-at-287 refused: digest differs"},

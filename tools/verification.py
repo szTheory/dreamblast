@@ -722,6 +722,8 @@ LEDGER_PINS = (
      'added the clock-change-any-bit mutant line and moved the Holly lane result to 32 of 32'),
     ('85d3ec2cd187d17c94f8de3ecafb75225c18cc1d2bf522fc47f33d640210e3ba', 631,
      'added the outside video model and image run lines, the thirteen outside mutant lines and moved the Holly lane and tier results'),
+    ('3d8289c42f1f51ffcbe4278ce620a398d668b552f85261eef614402de82e4e74', 631,
+     'registered the four bounded ELF32 loader suites and moved the tier contract counts to 56 portable and 77 total'),
 )
 
 def validate_ledger_pin(ledger_bytes, ledger, history=LEDGER_PINS):

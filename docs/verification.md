@@ -568,7 +568,7 @@ owner decisions. The full goal remains accurate, useful, performant Dreamcast pl
 
 ## Compiled milestone qualification
 
-The current required inventory contains 73 suites: 52 portable and 21 local-toolchain.
+The current required inventory contains 77 suites: 56 portable and 21 local-toolchain.
 Full local checks need the previously qualified SH-4 tools and the admitted
 guest manifests; see
 [reproduction and rights](compiled-guest.md). They never provision tools implicitly.

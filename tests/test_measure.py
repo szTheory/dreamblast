@@ -83,7 +83,7 @@ with tempfile.TemporaryDirectory() as directory:
     copy.mkdir()
     ignore=shutil.ignore_patterns('__pycache__','*.pyc','.DS_Store')
     shutil.copy2(root/'CMakeLists.txt',copy/'CMakeLists.txt')
-    for name in ('cmake','include','src','tools'):
+    for name in ('cmake','include','src','tools','loader'):
         shutil.copytree(root/name,copy/name,ignore=ignore)
     seen=identity_of(copy,Path(directory)/'build')
     sources=[path for path in derived if path.startswith(('src/','include/'))]

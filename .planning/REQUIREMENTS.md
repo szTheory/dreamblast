@@ -14,13 +14,13 @@ FPSCR round-to-nearest and `DB_API_REVISION` 8; the stub ledger documents curren
 
 ### Bounded ELF32 loader
 
-- [ ] **ELF-01**: A caller can pass untrusted ELF32 bytes plus profile-derived limits to a portable loader module that flattens accepted input to one contiguous image (lowest `p_vaddr` to highest `p_vaddr + p_memsz`, gaps and BSS tails zero-filled) and reports load address, entry, segment count and length; the module has no allocation, no I/O, no global state and no dependency on the machine.
-- [ ] **ELF-02**: The loader accepts only ELF32, little-endian, `ET_EXEC`, `EM_SH`, `PT_LOAD` and P1 addresses; it accepts the SH-4 machine class (`e_flags & 0x1f` in {9, 0xc, 0x10, 0x11, 0x12}), refuses PIC/FDPIC, ignores section headers entirely, and records the observed flags.
-- [ ] **ELF-03**: Every refusal is attributable to one stable reason with a file offset: too small or too large, magic, class, endianness, type, machine, version, header sizes, flags, program-header table, header count, unsupported segment, file bounds, `filesz > memsz`, outside RAM, overlap (including BSS tails), span over the cap, odd address or entry, entry outside executable file bytes, no load segment, and `p_vaddr != p_paddr`.
-- [ ] **ELF-04**: All bounds arithmetic is `uint64_t` difference-form; the span (`max_end - min_start`) is checked against the cap before any zero-fill; no input can cause an over-read, a wrap, or a write before full acceptance.
-- [ ] **ELF-05**: A refused call leaves the caller's output buffer and the machine byte-identical; a successful call is deterministic (the same bytes twice yield equal state) and independent of host endianness.
-- [ ] **ELF-06**: `db_load` remains the single mutation site and re-validates the flattened span; media replacement is another flatten plus load; reset replays the retained image.
-- [ ] **ELF-07**: The loader is a separately counted tree with its own stop (350 lines, warn 315) and controls proving no overlap with the Core list, no decode logic outside `loader/`, no bound raise while code moves, and no stale record.
+- [x] **ELF-01**: A caller can pass untrusted ELF32 bytes plus profile-derived limits to a portable loader module that flattens accepted input to one contiguous image (lowest `p_vaddr` to highest `p_vaddr + p_memsz`, gaps and BSS tails zero-filled) and reports load address, entry, segment count and length; the module has no allocation, no I/O, no global state and no dependency on the machine.
+- [x] **ELF-02**: The loader accepts only ELF32, little-endian, `ET_EXEC`, `EM_SH`, `PT_LOAD` and P1 addresses; it accepts the SH-4 machine class (`e_flags & 0x1f` in {9, 0xc, 0x10, 0x11, 0x12}), refuses PIC/FDPIC, ignores section headers entirely, and records the observed flags.
+- [x] **ELF-03**: Every refusal is attributable to one stable reason with a file offset: too small or too large, magic, class, endianness, type, machine, version, header sizes, flags, program-header table, header count, unsupported segment, file bounds, `filesz > memsz`, outside RAM, overlap (including BSS tails), span over the cap, odd address or entry, entry outside executable file bytes, no load segment, and `p_vaddr != p_paddr`.
+- [x] **ELF-04**: All bounds arithmetic is `uint64_t` difference-form; the span (`max_end - min_start`) is checked against the cap before any zero-fill; no input can cause an over-read, a wrap, or a write before full acceptance.
+- [x] **ELF-05**: A refused call leaves the caller's output buffer and the machine byte-identical; a successful call is deterministic (the same bytes twice yield equal state) and independent of host endianness.
+- [x] **ELF-06**: `db_load` remains the single mutation site and re-validates the flattened span; media replacement is another flatten plus load; reset replays the retained image.
+- [x] **ELF-07**: The loader is a separately counted tree with its own stop (350 lines, warn 315) and controls proving no overlap with the Core list, no decode logic outside `loader/`, no bound raise while code moves, and no stale record.
 
 ### Named boot state and profile
 
@@ -44,8 +44,8 @@ FPSCR round-to-nearest and `DB_API_REVISION` 8; the stub ledger documents curren
 ### Verification
 
 - [ ] **VER-04**: Five suites join the canonical check (four portable, one local; inventory 78 = 56 + 22) with the six coordinated edits and a ledger pin in one commit; refusal rows, sweeps and mutants are derived mechanically from the final reason enum and tables.
-- [ ] **VER-05**: The deterministic corpus includes one refusal row per reason plus edge rows, positive rows (single segment, two segments with BSS, exact capacity, stripped file, double-load equality, entry in the second segment, adjacent segments, odd `filesz`, flat/ELF hash equality), and three sweeps split into refusal prefixes and valid trailing-truncation prefixes.
-- [ ] **VER-06**: A loader mutation lane of about 14 named mutants, compiled against `loader/*.c` only, each dies to its named reason; the suite fails if any mutant survives.
+- [x] **VER-05**: The deterministic corpus includes one refusal row per reason plus edge rows, positive rows (single segment, two segments with BSS, exact capacity, stripped file, double-load equality, entry in the second segment, adjacent segments, odd `filesz`, flat/ELF hash equality), and three sweeps split into refusal prefixes and valid trailing-truncation prefixes.
+- [x] **VER-06**: A loader mutation lane of about 14 named mutants, compiled against `loader/*.c` only, each dies to its named reason; the suite fails if any mutant survives.
 - [ ] **VER-07**: The sanitizer tests-stage addition is measured at `p25-gate`; 180 s is kept if the measured addition fits the headroom, otherwise the cost is presented to the owner before any bound change; the Linux portable run includes the four portable loader suites and keeps `CORE_LIMIT` 3150.
 
 ### Quality, debt and closeout
@@ -76,13 +76,13 @@ FPSCR round-to-nearest and `DB_API_REVISION` 8; the stub ledger documents curren
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| ELF-01 | Phase 25 | Pending |
-| ELF-02 | Phase 25 | Pending |
-| ELF-03 | Phase 25 | Pending |
-| ELF-04 | Phase 25 | Pending |
-| ELF-05 | Phase 25 | Pending |
-| ELF-06 | Phase 25 | Pending |
-| ELF-07 | Phase 25 | Pending |
+| ELF-01 | Phase 25 | Complete |
+| ELF-02 | Phase 25 | Complete |
+| ELF-03 | Phase 25 | Complete |
+| ELF-04 | Phase 25 | Complete |
+| ELF-05 | Phase 25 | Complete |
+| ELF-06 | Phase 25 | Complete |
+| ELF-07 | Phase 25 | Complete |
 | BOOT-01 | Phase 26 | Pending |
 | BOOT-02 | Phase 26 | Pending |
 | BOOT-03 | Phase 26 | Pending |
@@ -94,8 +94,8 @@ FPSCR round-to-nearest and `DB_API_REVISION` 8; the stub ledger documents curren
 | CONS-03 | Phase 26 | Pending |
 | CONS-04 | Phase 26 | Pending |
 | VER-04 | Phase 27 | Pending |
-| VER-05 | Phase 25 | Pending |
-| VER-06 | Phase 25 | Pending |
+| VER-05 | Phase 25 | Complete |
+| VER-06 | Phase 25 | Complete |
 | VER-07 | Phase 27 | Pending |
 | QUAL-21 | Phase 27 | Pending |
 | QUAL-22 | Phase 27 | Pending |

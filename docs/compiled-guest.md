@@ -52,7 +52,7 @@ initial stack and zeroed RAM; this is not firmware or console reset.
 
 The [linker script](../tests/fixtures/sh4/compiled.ld) places `_guest_entry` at
 the existing entry address and asserts bounded image/BSS spans. ELF is retained
-for audit, never passed to a general guest ELF loader. The runtime image is a
+for audit; the bounded loader module now flattens the project guest. The runtime image is a
 172-byte flat binary; the [reviewed fixture record](../tests/fixtures/sh4/compiled.json)
 pins its source and binary identity, explicit local rights and independent
 expectations. `guest.map`, `guest.dis`, section/symbol records and `manifest.json`
@@ -73,6 +73,14 @@ and [independent original literal tests](../tests/test_compiled_cpu.c). Tests
 cover sign extension, branch displacement/condition, split delayed execution,
 slot refusal, stable faults and retained diagnostic-profile refusal. No general
 ABI, FPU, exception, cache, timing or device claim follows from these additions.
+
+## Bounded ELF32 loader
+
+A separate bounded loader module under `loader/` turns an untrusted ELF32 project
+image into one contiguous flat image or one stable refusal, written only after
+every check passes. The loader holds 314 lines in the loader tree against a stop of 350,
+a warning at 315, and a loader API revision of 1. Its counted total is
+recorded beside the Core total and is never subtracted from it.
 
 ## SDK and failure evidence
 
