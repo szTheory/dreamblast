@@ -33,8 +33,9 @@ errors. Clang/GCC warning policy is `-Wall -Wextra -Wpedantic -Werror`; MSVC's
 configured policy is `/W4 /WX` but it has not been qualified. The local check
 builds and runs CTest, requires fresh executed no-skip JUnit evidence for every
 required enabled suite, and records stage/test timings and exact artifact hashes. `DREAMBLAST_BUILD_DIR` selects a separate build directory;
-additional check arguments are forwarded to CMake. Local evidence does not
-establish hosted CI or untested-platform support.
+additional check arguments are forwarded to CMake. The hosted fast lane is a
+smoke and feedback check; local evidence does not establish a hosted
+compatibility claim or untested-platform support.
 
 The guest itself writes `42` after loading 20 and 22, copying 20, adding 22 and
 storing the sum. The expected value is independent of the emulator. Required
@@ -545,7 +546,7 @@ See [native verification details](docs/verification.md) for report identities,
 coverage boundaries, and the retained evidence.
 
 See [verification and measured limits](docs/verification.md) for the bounded host
-harness, sanitizer command, fixed-work measurements and opt-in CI definition.
+harness, sanitizer command, fixed-work measurements and hosted CI definition.
 The [LibFuturo fit comparison](docs/libfuturo-fit.md) records the inspected local
 contract and delivered API gaps; no adoption or adapter is selected.
 

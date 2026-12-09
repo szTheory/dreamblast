@@ -449,13 +449,19 @@ CTest inventory and JUnit semantics follow its [primary manual](https://cmake.or
 
 ## CI definition and authority
 
-.github/workflows/check.yml is prepared locally and has `workflow_dispatch` only.
-The existing portable `required-fast` matrix is unchanged: the required
-`run_checks` input remains default-false and the job still requires
-`DREAMBLAST_CI_ENABLED == 'true'`. It contains exactly GCC Release and Clang
-Debug ASan+UBSan cells, each bounded to ten minutes. Distinct compiler and
-instrumentation coverage justify those cells; no redundant Clang baseline,
-caches or setup installs were added.
+.github/workflows/check.yml runs the portable `required-fast` matrix on every
+push to `main` and every pull request to `main`, and on manual
+`workflow_dispatch` when `run_checks` is true. It contains exactly GCC Release
+and Clang Debug ASan+UBSan cells on `ubuntu-24.04`, each bounded to ten minutes.
+Distinct compiler and instrumentation coverage justify those cells; no redundant
+Clang baseline, caches or setup installs were added.
+
+The hosted fast lane is a smoke and feedback lane, not the exact-artifact
+qualification. It configures the portable tier, builds it, and runs the
+portable CTest inventory with one explicit exclusion: `vector_contract` depends
+on the retained v0.5 historical baseline commit and fetched corpus, which are
+not in the public repository. The local canonical check still runs the full
+portable inventory.
 
 The separate `native-host` job requires both the default-false
 `run_native_host` input and `DREAMBLAST_NATIVE_CI_ENABLED == 'true'`. It uses
@@ -471,9 +477,15 @@ AppKit/LaunchServices behavior or a real Audio Queue callback. Missing required
 native evidence is a failure. Optional capture follows the local unavailable
 rules above.
 
-There is no automatic trigger, artifact upload, remote workflow dispatch or
-hosted-success claim. This workflow definition was checked locally; no hosted
-run was dispatched, so hosted runtime behavior and cost remain unmeasured.
+The fast lane has an automatic trigger; the native lane remains manual and
+default-false. The check workflow uploads no artifacts and has read-only
+contents permission. Hosted runtime behavior and cost are measured from the
+runs themselves; a green run is a smoke result, not a compatibility or
+exact-artifact claim.
+
+A separate `.github/workflows/release.yml` runs on `v*` tags, repeats the same
+portable smoke lane, installs the library, and creates a GitHub release. It is
+triggered only by an owner-chosen tag, never by a push to `main`.
 
 The definition was checked against live [GitHub workflow syntax](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax).
 The official [checkout v7.0.1 release](https://github.com/actions/checkout/releases/tag/v7.0.1)
@@ -592,10 +604,11 @@ resource from checked source; it needs no historical native run directory.
 Keep retired guest work, copied framebuffer pixels, guest PCM frames, host elapsed
 seconds and process RSS bytes distinct. Bitmap-cache drawing is not physical
 screen capture; audio callback consumption is not audibility. Optional capture
-may remain unavailable. The prepared CI definitions remain manual, default-false,
-gated and unrun. They do not provision the compiled toolchain/manifests, so the
-full compiled qualification is local until those prerequisites and authority are
-separately resolved. No hosted success, cost, timing or compatibility is inferred.
+may remain unavailable. The hosted fast lane runs automatically on push and
+pull request; the native lane remains manual, default-false and gated. Neither
+provisions the compiled toolchain/manifests, so the full compiled qualification
+is local until those prerequisites and authority are separately resolved. No
+hosted compatibility, timing or exact-artifact claim is inferred.
 
 ## Check costs
 

@@ -429,7 +429,9 @@ class SceneQualificationGuardTests(unittest.TestCase):
         self.assertRegex(workflow, r"(?m)^      run_native_host:\n        description: .+\n        required: true\n        default: false\n        type: boolean$")
         self.assertRegex(workflow, r"(?m)^      run_checks:\n        description: .+\n        required: true\n        default: false\n        type: boolean$")
         portable = workflow.split("  native-host:", 1)[0]
-        self.assertIn("if: ${{ inputs.run_checks && vars.DREAMBLAST_CI_ENABLED == 'true' }}", portable)
+        self.assertIn("if: ${{ github.event_name != 'workflow_dispatch' || inputs.run_checks }}", portable)
+        self.assertRegex(workflow, r"(?m)^  push:\n    branches: \[main\]$")
+        self.assertRegex(workflow, r"(?m)^  pull_request:\n    branches: \[main\]$")
         self.assertIn("name: gcc-release", portable)
         self.assertIn("name: clang-sanitizers", portable)
         tier_flag = "-DDREAMBLAST_TIER=" + "portable"
@@ -448,7 +450,7 @@ class SceneQualificationGuardTests(unittest.TestCase):
         self.assertIn("foreground AppKit/LaunchServices", native)
         self.assertIn("real Audio Queue callback support", native)
         self.assertIn("runner label does not guarantee", native)
-        self.assertNotRegex(workflow, r"(?m)^  (?:push|pull_request|workflow_run|repository_dispatch):")
+        self.assertNotRegex(workflow, r"(?m)^  (?:workflow_run|repository_dispatch):")
         self.assertNotIn("actions/upload-artifact", workflow)
         self.assertNotIn("contents: write", workflow)
 

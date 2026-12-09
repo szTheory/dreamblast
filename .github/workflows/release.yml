@@ -19,8 +19,14 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Portable canonical checks
-        run: sh scripts/check.sh -DDREAMBLAST_TIER=portable -DCMAKE_BUILD_TYPE=Release
+      - name: Configure the portable tier
+        run: cmake -S . -B build-release-tests -DBUILD_TESTING=ON -DDREAMBLAST_TIER=portable -DCMAKE_BUILD_TYPE=Release
+      - name: Build the portable tier
+        run: cmake --build build-release-tests --config Release
+      # Hosted smoke lane: the v0.5 integer-breadth vector_contract needs the retained
+      # local history and fetched corpus, so it stays in the local canonical check.
+      - name: Run the portable suites
+        run: ctest --test-dir build-release-tests --output-on-failure -E '^vector_contract$'
       - name: Build and install the library
         run: |
           cmake -S . -B build-release -DBUILD_TESTING=OFF -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX="$PWD/dist"

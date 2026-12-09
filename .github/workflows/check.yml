@@ -40,15 +40,20 @@ jobs:
             sanitizers: "ON"
     env:
       DREAMBLAST_BUILD_DIR: build-${{ matrix.name }}
-      DREAMBLAST_CI_REPORT: "1"
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Canonical diagnostic verification
-        run: sh scripts/check.sh -DDREAMBLAST_TIER=portable -DCMAKE_C_COMPILER=${{ matrix.compiler }} -DCMAKE_BUILD_TYPE=${{ matrix.build_type }} -DDREAMBLAST_SANITIZERS=${{ matrix.sanitizers }}
+      - name: Configure the portable tier
+        run: cmake -S . -B "$DREAMBLAST_BUILD_DIR" -DBUILD_TESTING=ON -DDREAMBLAST_TIER=portable -DCMAKE_C_COMPILER=${{ matrix.compiler }} -DCMAKE_BUILD_TYPE=${{ matrix.build_type }} -DDREAMBLAST_SANITIZERS=${{ matrix.sanitizers }}
+      - name: Build the portable tier
+        run: cmake --build "$DREAMBLAST_BUILD_DIR" --config ${{ matrix.build_type }}
+      # Hosted smoke lane: the v0.5 integer-breadth vector_contract needs the retained
+      # local history and fetched corpus, so it stays in the local canonical check.
+      - name: Run the portable suites
+        run: ctest --test-dir "$DREAMBLAST_BUILD_DIR" --output-on-failure -E '^vector_contract$'
   native-host:
-    if: ${{ github.event_name == 'workflow_dispatch' && inputs.run_native_host && vars.DREAMBLAST_NATIVE_CI_ENABLED == 'true' }}
+    if: ${{ inputs.run_native_host && vars.DREAMBLAST_NATIVE_CI_ENABLED == 'true' }}
     runs-on: macos-15
     timeout-minutes: 15
     permissions:
