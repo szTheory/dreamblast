@@ -26,7 +26,11 @@ typedef enum dbelf_reason {
     DBELF_VADDR_PADDR_MISMATCH
 } dbelf_reason;
 /* The address window supplied by a profile: the guest RAM base and size, and
- * the largest flat image the caller accepts. */
+ * the largest flat image the caller accepts. The loader always refuses a
+ * segment overlapping the hard-coded reserved region [ram_base,
+ * ram_base + 0x4000) and refuses an input file longer than image_max plus a
+ * 64 KiB allowance (DBELF_LENGTH_SLACK). image_max caps the flattened span
+ * rounded up to an even length, so an accepted length never exceeds it. */
 typedef struct dbelf_limits {
     uint32_t ram_base, ram_size, image_max;
 } dbelf_limits;
@@ -43,11 +47,13 @@ typedef struct dbelf_image {
     dbelf_reason reason;
     uint32_t reason_file_offset;
 } dbelf_image;
-/* Valid, aligned native pointers are caller preconditions. Builds the plan
- * first and writes out only after every check passes: a refusal leaves out and
- * info's success fields untouched. On success one contiguous image spans the
- * lowest segment start through the highest segment end with gaps and BSS tails
- * zero-filled; length is a byte count, rounded up to an even number. */
+/* Valid, aligned native pointers are caller preconditions, and out, elf and
+ * info must be disjoint spans: the loader zero-fills out before copying from
+ * elf. Builds the plan first and writes out only after every check passes: a
+ * refusal leaves out and info's success fields untouched. On success one
+ * contiguous image spans the lowest segment start through the highest segment
+ * end with gaps and BSS tails zero-filled; length is a byte count, rounded up
+ * to an even number. */
 dbelf_status dbelf_flatten(const uint8_t *elf, size_t elf_length,
                            const dbelf_limits *limits,
                            uint8_t *out, size_t out_capacity,

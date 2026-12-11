@@ -9,6 +9,7 @@ extern "C" {
 #define DB_SCENE_PROFILE_ID "dreamcast-direct-load-scene"
 #define DB_VIDEO_PROFILE_ID "dreamcast-direct-load-video"
 #define DB_PROGRAM_PROFILE_ID "dreamcast-direct-load-program"
+#define DB_ELF_PROFILE_ID "dreamcast-direct-load-elf"
 #define DB_RAM_BASE UINT32_C(0x8c010000)
 #define DB_RAM_SIZE UINT32_C(256)
 #define DB_SCENE_RAM_BASE UINT32_C(0x8c000000)
@@ -21,6 +22,7 @@ extern "C" {
 #define DB_PROGRAM_ENTRY UINT32_C(0x8c010000)
 #define DB_PROGRAM_STACK UINT32_C(0x8cfffffc)
 #define DB_PROGRAM_IMAGE_MAX UINT32_C(65536)
+#define DB_ELF_IMAGE_MAX UINT32_C(0x00020000)
 #define DB_PROGRAM_EXIT UINT32_C(0xfffffff0)
 #define DB_SERIAL_CAPACITY UINT32_C(4096)
 #define DB_PVR_BASE UINT32_C(0xa05f8000)
@@ -35,7 +37,7 @@ extern "C" {
 #define DB_FRAME_MAX_BYTES UINT32_C(614400)
 #define DB_MAILBOX (DB_RAM_BASE + UINT32_C(0x14))
 #define DB_MAX_BUDGET UINT32_C(1000000)
-#define DB_API_REVISION UINT32_C(7)
+#define DB_API_REVISION UINT32_C(8)
 #define DB_AUDIO_SAMPLE_RATE UINT32_C(44100)
 #define DB_AUDIO_CHANNELS UINT32_C(2)
 #define DB_AUDIO_MAX_FRAMES UINT32_C(4096)
@@ -68,6 +70,7 @@ typedef struct db_profile {
     uint32_t initial_gpr[16];
     uint32_t little_endian;
     uint32_t vram_base, vram_size, image_max, initial_t;
+    uint32_t initial_sr, initial_vbr, initial_fpscr, initial_pr;
 } db_profile;
 typedef struct db_snapshot {
     uint32_t gpr[16];
@@ -153,8 +156,8 @@ db_status db_submit_input(db_machine *machine, const db_scene_input *input);
 db_status db_advance_audio(db_machine *machine, uint32_t frames,
                            uint8_t *destination, size_t capacity,
                            db_audio_snapshot *out);
-/* Drains captured serial transmit bytes. Only the program profile supports it;
- * every other profile returns DB_UNSUPPORTED. A NULL machine, NULL out, an
+/* Drains captured serial transmit bytes. The program and ELF profiles share the
+ * program device map and both support it; every other profile returns DB_UNSUPPORTED. A NULL machine, NULL out, an
  * unloaded machine, or a NULL destination with a non-zero capacity is
  * DB_INVALID_ARGUMENT. The call copies and removes the oldest
  * min(capacity, pending) captured bytes; capacity 0 only queries. Offsets count

@@ -1,0 +1,154 @@
+{
+  "schema": 1,
+  "fixture_id": "dreamblast-pvr-test-card-v1",
+  "source": {
+    "path": "tests/test_pvr_test_card.c",
+    "sha256": "3459e2fdaf328c43200cfcea6760e3afc10b51e35860f30dc7c527727b6f9483",
+    "revision": "v1 original eight-bar test card word listing"
+  },
+  "encoder": {
+    "path": "tools/encode_pvr_test_card.py",
+    "sha256": "8c705ea446c8ce597a329c3263603275c219ded5f16a3c24258f935a7e103d29",
+    "revision": "v1 bounded standard-library explicit-word encoder"
+  },
+  "recipe": {
+    "encoding": "Extract explicit UINT16_C(0xNNNN) words from named static uint16_t case_* arrays; serialize each word as two little-endian bytes.",
+    "runtime": "Python 3.9+ standard library for admission and encoding; strict C17 compiler/CMake/CTest for semantic execution.",
+    "command": "python3 -I tools/encode_pvr_test_card.py --source tests/test_pvr_test_card.c --case case_pvr_test_card_words --output build/pvr-test-card.bin",
+    "cross_toolchain": "not used"
+  },
+  "profile": {
+    "id": "dreamcast-direct-load-scene",
+    "ram_base": 2348810240,
+    "ram_size": 16777216,
+    "vram_base": 2768240640,
+    "vram_size": 8388608,
+    "image_max": 65536,
+    "load": 2348875776,
+    "entry": 2348875776,
+    "stack": 2365587452,
+    "prerequisites": [
+      "direct load; no firmware or boot sequence",
+      "initial PVR registers are zero"
+    ]
+  },
+  "rights": {
+    "items": [
+      {
+        "item": "original guest source code",
+        "local_use": "original-local-authorized",
+        "redistribution": "not-authorized-pending-owner-decision"
+      },
+      {
+        "item": "original guest word data",
+        "local_use": "original-local-authorized",
+        "redistribution": "not-authorized-pending-owner-decision"
+      },
+      {
+        "item": "generated test-card binary",
+        "local_use": "original-local-authorized",
+        "redistribution": "not-authorized-pending-owner-decision"
+      }
+    ],
+    "external_assets": "none"
+  },
+  "cases": [
+    {
+      "id": "case_pvr_test_card_words",
+      "size": 284,
+      "sha256": "50580e9066287ee5f337f7392f0bb1ebd2a8b333280030c7a221590161d07fc1",
+      "role": "original eight-bar test card word listing executed by the unchanged scene profile"
+    }
+  ],
+  "binary": {
+    "case": "case_pvr_test_card_words",
+    "size": 284,
+    "sha256": "50580e9066287ee5f337f7392f0bb1ebd2a8b333280030c7a221590161d07fc1"
+  },
+  "expectation": {
+    "provenance": "Manual instruction and register arithmetic from the pinned SH-4 manual and KallistiOS source references; the eight-bar palette and the sentinel come from the frozen pattern spec; work and source revisions are derived from the original word listing and source-write sequence. No emulator output or scanout implementation was used.",
+    "references": [
+      "https://www.renesas.com/en/document/mas/sh-4-software-manual",
+      "https://github.com/KallistiOS/KallistiOS/blob/38aeee7e9b4e9ad764c4f82a287edee8d228b355/kernel/arch/dreamcast/include/dc/pvr/pvr_regs.h",
+      "https://github.com/KallistiOS/KallistiOS/blob/38aeee7e9b4e9ad764c4f82a287edee8d228b355/kernel/arch/dreamcast/hardware/video.c"
+    ],
+    "pattern_spec": {
+      "path": "tests/fixtures/sh4/test_card_pattern.json",
+      "sha256": "215583e75f6052162eecd8452fba3f1c5da77ace81739ab1430a375fa5b69613"
+    },
+    "oracle": {
+      "path": "tools/test_card_oracle.py",
+      "sha256": "aeee73ae653684a92424d9dbd83ede5b70ac6512ca2751c9007cbaf7a4c3aeaa"
+    },
+    "mode": {
+      "width": 320,
+      "height": 240,
+      "stride_bytes": 640,
+      "format": "RGB565 little-endian",
+      "frame_bytes": 153600
+    },
+    "pvr_registers": {
+      "FB_CFG_1": {
+        "address": "0xa05f8044",
+        "value": "0x00000005"
+      },
+      "FB_CFG_2": {
+        "address": "0xa05f8048",
+        "value": "0x00000009"
+      },
+      "FB_ADDR": {
+        "address": "0xa05f8050",
+        "value": "0x00000000"
+      },
+      "FB_SIZE": {
+        "address": "0xa05f805c",
+        "value": "0x0013bc9f"
+      }
+    },
+    "instruction_rules": [
+      {
+        "rule": "MOV.L @(disp,PC), MOV.L Rm,@Rn, MOV.W Rm,@Rn, ADD #imm, DT, non-delayed BF, BRA and NOP word encodings and control-flow rules",
+        "source": "https://www.renesas.com/en/document/mas/sh-4-software-manual"
+      },
+      {
+        "rule": "PVR framebuffer register offsets, display enable/pixel-mode fields, framebuffer size, and VRAM aperture",
+        "source": "https://github.com/KallistiOS/KallistiOS/blob/38aeee7e9b4e9ad764c4f82a287edee8d228b355/kernel/arch/dreamcast/include/dc/pvr/pvr_regs.h"
+      },
+      {
+        "rule": "KOS 320x240 RGB565 selected mode values and framebuffer page-offset behavior",
+        "source": "https://github.com/KallistiOS/KallistiOS/blob/38aeee7e9b4e9ad764c4f82a287edee8d228b355/kernel/arch/dreamcast/hardware/video.c"
+      }
+    ],
+    "derivation": {
+      "work": "Each of the eight bars retires three literal loads and a four-instruction loop of 4800 long stores, so 8*(3+4*4800)=153624 instructions; the sentinel retires 3, the four register stores 12 and the BRA/NOP park 2, for 153641. The setup performs no store, so the first framebuffer write is the first fill.",
+      "source_revision": "38400 VRAM long stores, one VRAM word sentinel store and four PVR register stores yield 38405 source writes; a shortened fill is visible here even where the expected bytes are zero.",
+      "pixel_offsets": "A 320-pixel RGB565 row is 640 bytes and each bar is 30 rows of 640 bytes. The sentinel byte offset is 239*640+319*2=153598 (0x257fe)."
+    },
+    "frames": [
+      {
+        "work": 153641,
+        "source_revision": 38405,
+        "vram_offset": 0,
+        "rows_per_bar": 30,
+        "palette": [
+          "0xffff",
+          "0xffe0",
+          "0x07ff",
+          "0x07e0",
+          "0xf81f",
+          "0xf800",
+          "0x001f",
+          "0x0000"
+        ],
+        "sentinel": "0x7e57",
+        "sentinel_bytes_le": "57 7e",
+        "x": 319,
+        "y": 239,
+        "byte_offset": 153598
+      }
+    ],
+    "source_write_counts": {
+      "frame": 38405
+    }
+  }
+}

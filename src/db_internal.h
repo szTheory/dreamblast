@@ -26,6 +26,8 @@
 #define DB_FPSCR_ENABLE UINT32_C(0x00000f80)
 #define DB_FPSCR_RM UINT32_C(3)
 #define DB_FPSCR_INITIAL UINT32_C(0x00040001)
+/* The ELF boot profile declares round-to-nearest with DN set: the low RM bits are zero. */
+#define DB_ELF_FPSCR_INITIAL UINT32_C(0x00040000)
 #define DB_FPU_CANONICAL_NAN UINT32_C(0x7fbfffff)
 #define DB_AICA_REGISTER_BASE UINT32_C(0xa0700000)
 #define DB_AICA_SOUND_BASE UINT32_C(0xa0800000)
@@ -87,6 +89,7 @@ struct db_machine {
     uint32_t maple_mden;
     uint32_t maple_mdst;
     size_t image_length;
+    size_t image_capacity; /* retained image bytes, sized from profile.image_max in db_create */
     uint32_t image_address;
     uint32_t image_entry;
     uint32_t pvr_fb_cfg_1;
@@ -97,11 +100,12 @@ struct db_machine {
     uint32_t video; /* the video profile is the scene profile plus Holly */
     db_holly holly;
     uint32_t cable, seq; /* video profile: the cable port long and the next ordered register store */
-    uint32_t scene, program, pr; /* program: large RAM, the exit rule, the uncached alias and the serial devices */
+    uint32_t scene, program, elf, pr; /* program: large RAM, the exit rule, the uncached alias and the serial devices; elf: the declared ELF boot profile */
     uint8_t serial[DB_SERIAL_CAPACITY]; /* transmit capture, oldest byte first; instant transmit, no FIFO, no timing */
     uint64_t serial_offset; /* stream offset of the oldest pending byte */
     uint32_t serial_pending, serial_rate, serial_scscr, serial_scfcr;
     uint32_t sr, ssr, spc, sgr, vbr, gbr, mach, macl;
+    uint32_t boot_sr, boot_vbr, boot_fpscr, boot_pr, boot_t; /* declared boot state replayed by initialize */
     uint32_t expevt, intevt, tra;
     uint32_t bank[8];
     uint32_t fr[32]; /* single-precision registers: physical bank 0 then bank 1; FPSCR.FR picks the register view */

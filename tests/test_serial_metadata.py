@@ -26,7 +26,7 @@ CCR_RULE = 'if (value != UINT32_C(0x090d) || alias_view(machine, machine->state.
 GATE = 'if ((machine->serial_scscr & UINT32_C(0x20)) == 0U || (machine->serial_scfcr & UINT32_C(4)) != 0U) return 0;'
 FULL = '            *fault = DB_STOP_SERIAL_FULL;\n            return 0;\n'
 MUTATIONS = [
-    ('boot-pr-wrong', 'machine->pr = machine->program != 0U ? DB_PROGRAM_EXIT : 0U;', 'machine->pr = 0U;', 'boot'),
+    ('boot-pr-wrong', 'machine->pr = machine->boot_pr;', 'machine->pr = 0U;', 'boot'),
     ('sentinel-ignores-pending', EXIT_TEST, 'pc == DB_PROGRAM_EXIT', 'exit'),
     ('sentinel-constant-wrong', '&& pc == DB_PROGRAM_EXIT) {', '&& pc == UINT32_C(0xfffffff2)) {', 'exit'),
     ('ccr-alias-rule-dropped', CCR_RULE, 'if (value != UINT32_C(0x090d)) return 0;', 'registers'),

@@ -120,7 +120,7 @@ class QualificationTests(unittest.TestCase):
             for config,sanitizers,identity in (('Release','OFF',IDENTITY),('Debug','ON','dreamblast-'+'d'*64)):
                 build=folder/config;(build/'evidence').mkdir(parents=True)
                 targets={'compiler':'AppleClang','compiler_version':'21','sanitizers':sanitizers}
-                for target in ('archive','runner','benchmark'):
+                for target in ('archive','runner','benchmark','elf_archive'):
                     output=build/target;output.write_bytes(('original synthetic '+target).encode());targets[target]=str(output)
                 (build/('targets-'+config+'.json')).write_text(json.dumps(targets))
                 (build/('identity-'+config+'.txt')).write_text(identity+'\n')

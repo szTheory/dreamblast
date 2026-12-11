@@ -86,7 +86,7 @@ with tempfile.TemporaryDirectory() as directory:
     for name in ('cmake','include','src','tools','loader'):
         shutil.copytree(root/name,copy/name,ignore=ignore)
     seen=identity_of(copy,Path(directory)/'build')
-    sources=[path for path in derived if path.startswith(('src/','include/'))]
+    sources=[path for path in derived if path.startswith(('src/','include/','loader/'))]
     assert len(sources)>=3
     for path in sources:
         target=copy/path;original=target.read_bytes()
@@ -108,7 +108,7 @@ def stale(check,identity_value,changed):
 with tempfile.TemporaryDirectory() as directory:
     synthetic=Path(directory)
     files={'CMakeLists.txt':b'project(x)\n','cmake/DreamblastConfig.cmake.in':b'config\n','.github/workflows/check.yml':b'name: check\n',
-           'src/core.c':b'int core;\n','tests/test_one.py':b'one\n','tools/one.py':b'tool\n',
+           'src/core.c':b'int core;\n','loader/dreamblast_elf.c':b'int loader;\n','tests/test_one.py':b'one\n','tools/one.py':b'tool\n',
            'tests/fixtures/sh4/vector_manifest.json':b'{"manifest":1}\n','tests/fixtures/sh4/vector_ledger.json':b'{"ledger":1}\n',
            'README.md':b'readme\n','docs/verification.md':b'verification\n'}
     for relative,data in files.items():
@@ -130,6 +130,7 @@ with tempfile.TemporaryDirectory() as directory:
             ('stale-tool','tools/one.py',lambda data:data+b' '),('stale-cmake-lists','CMakeLists.txt',lambda data:data+b' '),
             ('stale-cmake-module','cmake/DreamblastConfig.cmake.in',lambda data:data+b' '),
             ('stale-workflow','.github/workflows/check.yml',lambda data:data+b' '),
+            ('stale-loader','loader/dreamblast_elf.c',lambda data:data+b' '),
             ('stale-vector-manifest','tests/fixtures/sh4/vector_manifest.json',lambda data:data+b' '),
             ('stale-vector-ledger','tests/fixtures/sh4/vector_ledger.json',lambda data:data+b' '),
             ('stale-line-ending','src/core.c',lambda data:data.replace(b'\n',b'\r\n'))):

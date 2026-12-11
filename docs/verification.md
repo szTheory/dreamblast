@@ -35,8 +35,8 @@ must not be described as unavailable or passing. Neither result says anything
 about native arm64 Linux or hosted CI.
 
 A later portable run on a source that already carried the single-precision float
-state executed all 45 tests of the portable inventory at that time (it lists 47
-now) in the same translated, network-disabled container (181 seconds): 44 passed,
+state executed all 45 tests of the portable inventory at that time (it lists 58 now)
+in the same translated, network-disabled container (181 seconds): 44 passed,
 one failed and none were skipped. The failing test was the float mutation lane.
 GCC 13 reports three of its mutant replacement texts as misleadingly indented, and
 the lane refuses any mutant that compiles with a warning; the unmutated Core
@@ -51,7 +51,7 @@ A second portable run, on an earlier source of this milestone and not on the
 final source, did not complete. The check's fixed 180-second test-stage bound was
 reached in the translated container before the test report was written, so that
 run recorded no suite result, passing or failing. The check now takes an explicit,
-recorded test-stage bound (180 seconds by default, at most 900) and the Linux route
+recorded test-stage bound (240 seconds by default, at most 900) and the Linux route
 raises it to 600 seconds. The Linux result for the final source of this milestone,
 passing or not, is not part of this statement. A Linux run covers the portable
 tier only and is not native arm64 Linux.
@@ -192,7 +192,7 @@ frame clock or VBlank event.
 
 ## Phase 6 interactive guest evidence
 
-The public experimental source API is revision 7, which adds three symbols to revision 6: the
+The public experimental source API is revision 8. Revision 7 added three symbols to revision 6: the
 `DB_PIXEL_FORMAT_RGB555_LE` format value, the `DB_FRAME_MAX_BYTES` constant and the public
 `DB_VIDEO_PROFILE_ID`; existing public layouts and
 the original 256-byte diagnostic profile remain unchanged. `db_submit_input`
@@ -287,7 +287,7 @@ firmware/media support.
 ## Installed scene consumer and local macOS host
 
 The standalone consumer in `tests/host-consumer` uses only the installed public
-revision-7 C declarations. It independently checks the original admitted guest
+revision-8 C declarations. It independently checks the original admitted guest
 at neutral work 1597 and pressed cumulative work 2698, full-frame RGB565 output,
 the four initial silent samples, the literal loop waveform over sample
 positions 4–207, copied-buffer ownership, and reset postconditions. Its normal
@@ -372,9 +372,9 @@ record is `build/host-check/runs/<run-id>/scene-qualification.json`; its sibling
 stale or semantically wrong artifact prevents the qualification record from
 being written as passed.
 
-Native-host evidence that hashes the macOS host source or the host check tools is stale after the revision 7 change (the host source static pins and the Core build identity moved) and was deliberately not refreshed: no native host was launched for this change, and the committed native evidence is re-run at the final milestone qualification.
+Native-host evidence that hashes the macOS host source or the host check tools is stale after the revision 8 change and the test-card host addition (`SceneHost.m`, `SceneHost.h`, `tools/macos/CMakeLists.txt`, `testcard_selftest.m` and `tools/check_test_card_host.py` moved the host-source manifest and the Core build identity) and was deliberately not refreshed: the committed native record is dated, is not presented as current, and is re-run once at the final milestone qualification (FINAL REF) after the host tree freezes.
 
-The fixed public-API replay uses API revision 7 and the
+The fixed public-API replay uses API revision 8 and the
 `dreamcast-direct-load-scene` profile. It requests and retires 1,597 SH-4
 instructions for the neutral checkpoint, then 1,101 more for the pressed
 checkpoint (2,698 cumulative). Each copied image is a 320×240 RGB565 little-
@@ -484,7 +484,10 @@ runs themselves; a green run is a smoke result, not a compatibility or
 exact-artifact claim.
 
 A separate `.github/workflows/release.yml` runs on `v*` tags, repeats the same
-portable smoke lane, installs the library, and creates a GitHub release. It is
+portable smoke lane, installs the library, and creates a GitHub release. The
+release step is idempotent so a re-run after a partial failure converges: when
+the release already exists the packaged asset is uploaded with
+`gh release upload --clobber`, otherwise `gh release create` creates it. It is
 triggered only by an owner-chosen tag, never by a push to `main`.
 
 The definition was checked against live [GitHub workflow syntax](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax).
@@ -568,7 +571,7 @@ owner decisions. The full goal remains accurate, useful, performant Dreamcast pl
 
 ## Compiled milestone qualification
 
-The current required inventory contains 77 suites: 56 portable and 21 local-toolchain.
+The current required inventory contains 80 suites: 58 portable and 22 local-toolchain.
 Full local checks need the previously qualified SH-4 tools and the admitted
 guest manifests; see
 [reproduction and rights](compiled-guest.md). They never provision tools implicitly.
@@ -856,7 +859,9 @@ consumers and the native lane are described in [compiled guest reproduction](com
 - **Unqualified claims.** Hardware timing, Holly, ASIC and VBlank routing, KOS, retail software, FPU,
   physical output, SH7091 equivalence and hosted CI.
 - **Tiers.** The portable tier needs CMake 3.26 or newer, Python 3.9 or newer run with assertions, a C17
-  compiler and POSIX process groups, with no network, no SH-4 toolchain and no retained build directory;
+  compiler, POSIX process groups, and a git checkout that contains the full history of the test-card
+  pattern spec and guest (the provenance suite's freeze-order control refuses when ancestry cannot be
+  established), with no network, no SH-4 toolchain and no retained build directory;
   select it with `-DDREAMBLAST_TIER=portable`. The local-toolchain tier is the default and also needs the
   pinned SH-4 toolchain and the admitted guest build directories. The hosted workflow's fast job passes
   the portable tier flag, but the workflow has never run.
@@ -1108,8 +1113,8 @@ although the profile executes the single-precision forms. That text is a documen
 of the profile description, not a statement of what the profile supports, and it is left
 unchanged.
 
-**Core size.** The Core holds 3,003 lines in src and include against a stop of 3,500 and a
-warning at 3,150; the public API revision is 7.
+**Core size.** The Core holds 3,047 lines in src and include against a stop of 3,500 and a
+warning at 3,150; the public API revision is 8.
 
 ## Holly vblank interrupt and SPG schedule evidence
 
@@ -1233,12 +1238,66 @@ the Renesas manual; there is no hardware measurement.
 **Not claimed.** Hardware accuracy, console timing, a measured pixel clock, other Holly interrupt
 sources, HBlank, interlace or PAL, timed scan-out or presentation, rendering, NAOMI, Atomiswave and 3D.
 The scene and program profiles are not video-capable. Native-host evidence that hashes the host source
-is stale after the revision 7 change and is re-run at the final milestone qualification.
+is stale after the revision 8 change and is re-run at the final milestone qualification.
+
+## Phase 28 PVR test-card evidence
+
+**Claim.** An original SH-4 word listing in [`tests/test_pvr_test_card.c`](../tests/test_pvr_test_card.c)
+writes an eight-bar 320x240 RGB565 little-endian card plus a `(319,239)` sentinel through the
+unchanged direct-load scene profile. The frozen case `case_pvr_test_card_words` encodes to 284 bytes
+(SHA-256 `50580e90…d07fc1`). The two portable suites admit and run it:
+
+- `pvr_test_card_provenance` admits the exact source, encoder, recipe, case, pattern spec and rights
+  record, then refuses altered digests, expectations, recipes, case lists and rights, and refuses
+  malformed or oversized inputs.
+- `pvr_test_card_contract` generates the oracle from
+  [`test_card_pattern.json`](../tests/fixtures/sh4/test_card_pattern.json) with
+  [`test_card_oracle.py`](../tools/test_card_oracle.py), runs the built C harness to the frozen
+  workpoint, and compares all 153,600 frame bytes against the oracle. Its named negative controls
+  cover a wrong stride, a wrong pixel, a wrong framebuffer offset, a truncated fill, a refused
+  register tuple, a missing output, a guest fault, a malformed fixture and a mutated oracle.
+
+The native lane [`tools/check_test_card_host.py`](../tools/check_test_card_host.py) builds the
+strict-descriptor test-card host and self-test, launches the positive and both negative modes with
+owned-process attribution, and validates each bounded JSON report. A positive requires a visible own
+window, the full provider-frame digest equal to the oracle, the admitted snapshot source revision,
+and a completed reset (a reset generation that only `db_reset` plus the full re-run produces).
+
+**Independence and freeze order.** The oracle is author-derived from the frozen pattern spec and
+never reads the guest source, the admission manifest or an emulator output; a scan refuses those
+references and any 64-hex literal in the oracle. The provenance suite requires the spec's first
+commit to precede the guest's first commit and fails when git history is unavailable, so the
+freeze-order control cannot be silently skipped. The expected `work` (153,641) and
+`source_revision` (38,405) are derived from the word listing and the source-write sequence, not from
+the emulator; the contract suite's truncated-fill control pins
+`source_revision=38404 expected=38405`.
+
+**Limits.** Window capture is unavailable on this host and is recorded as such, never as a pass. The
+lane proves a direct-load scene snapshot only: it does not establish scan-out, PVR/TA rendering,
+physical display output, hardware accuracy or console reset. Native evidence that hashes the host
+source is stale after later host edits and is re-run at the final milestone qualification.
+
+**Reproduce.**
+
+```sh
+python3 -I tests/test_pvr_test_card_fixture.py build/db-pvr-testcard
+python3 -I tests/test_pvr_test_card_contract.py build/db-pvr-testcard
+python3 -I tools/check_test_card_host.py --stage all --build-dir build-p28-testcard
+```
 
 ## What is and is not qualified
 
 This section restates the float evidence and then the video evidence in one place. Every count is
 the one printed by the check that produced it.
+
+### Claim table
+
+| Proves | Does not prove | Proving test |
+|---|---|---|
+| The copied scene framebuffer is exactly the declared 320x240 RGB565 little-endian 153,600-byte eight-bar pattern plus the (319,239) sentinel. The descriptor reports the admitted stride, offset, format and source revision before any byte is compared, and the exact retired workpoint after the byte comparison. | Does not prove that any display shows it, nor scan-out, PVR/TA rendering, textures, frame rate, hardware accuracy or game compatibility. The separate background native lane corroborates only that a visible own window holds the admitted image; it captures no display pixels and is never a canonical or pixel proof. | `pvr_test_card_contract` and `pvr_test_card_provenance` |
+| The guest identity, source revision 38,405 and the four-register tuple `FB_CFG_1=5`, `FB_CFG_2=9`, `FB_SIZE=0x0013bc9f` and `FB_ADDR=0` are the admitted ones, at the frozen workpoint of 153,641 retired instructions. | Does not prove a manufacturer PVR register specification; the tuple is a project declaration resting on community software evidence. Nor PVR/TA rendering or hardware accuracy. | `pvr_test_card_provenance` and `pvr_test_card_contract` |
+| The eight bars appear in the locked order with their exact colours and the last-pixel sentinel is written last. | Does not prove textures, translucency, depth or fog, or any format or resolution beyond the one 320x240 RGB565 tuple; nor PVR/TA rendering or scan-out. | `pvr_test_card_provenance` and `pvr_test_card_contract` |
+| No file under `src/`, `include/` or `loader/` changed; the Core and the ELF loader stay within their checked bounds and the public API revision stays 8. | Does not prove frame rate, hardware accuracy or game compatibility; no Core change means no new rendering path. | `core_bound`, `elf_loader_bound` and the empty `src/`, `include/`, `loader/` diff at FINAL REF |
 
 ### Float part
 

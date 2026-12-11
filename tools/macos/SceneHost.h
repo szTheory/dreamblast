@@ -122,6 +122,11 @@ uint64_t DBSceneHostAudioPosition(DBSceneHost *host);
 void DBSceneHostSetBackgroundSmoke(DBSceneHost *host, BOOL enabled);
 void DBSceneHostSetTestFailure(DBSceneHost *host, DBSceneHostTestFailurePoint point);
 BOOL DBSceneHostDisposeAudioForTest(DBSceneHost *host);
+BOOL DBSceneHostResetForSelfTest(DBSceneHost *host);
+#ifdef DB_TESTCARD_HOST
+uint32_t DBSceneHostResetGeneration(DBSceneHost *host);
+uint64_t DBSceneHostSnapshotSourceRevision(DBSceneHost *host);
+#endif
 BOOL DBSceneHostHasAudioQueue(DBSceneHost *host);
 BOOL DBSceneHostHasGuestImage(DBSceneHost *host);
 BOOL DBSceneHostResetEnabled(DBSceneHost *host);
@@ -137,6 +142,9 @@ BOOL DBSceneHostReadRawPixel(DBSceneHost *host, uint32_t x, uint32_t y, uint16_t
 BOOL DBSceneHostDrawCanvasForSelfTest(DBSceneHost *host, CGContextRef context, CGRect bounds);
 CGImageRef DBSceneHostCopyCanvasImage(DBSceneHost *host);
 BOOL DBSceneHostReadImageProviderPixel(CGImageRef image, uint32_t x, uint32_t y, uint16_t *pixel);
+#ifdef DB_TESTCARD_HOST
+BOOL DBSceneHostCopyProviderFrame(CGImageRef image, uint8_t *bytes, size_t capacity, size_t *length);
+#endif
 uint64_t DBSceneHostRetired(DBSceneHost *host);
 BOOL DBSceneHostGetInteractiveObservation(DBSceneHost *host,
     DBSceneHostInteractiveObservation *out);

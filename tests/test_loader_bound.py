@@ -2,7 +2,9 @@
 
 Default mode: the tracked total of loader/ must not exceed 350 lines; above 315 a WARN line is printed, and the
 public loader sentence in docs/compiled-guest.md must state the live total, stop 350, warning 315 and the header's
-DBELF_API_REVISION. The Core total is read live from tools/linux_portable.py and recorded side by side, never as a
+DBELF_API_REVISION. The same public file must carry the Direct-load ELF boot profile subsection with the FPSCR and
+PR deviation phrases and a disposition row naming objcopy, each exactly once. The Core total is read live from
+tools/linux_portable.py and recorded side by side, never as a
 saving. Record mode (--record FILE --stage NAME [--live]) validates one
 `LINE CHECK <stage>: (WITHIN|STOP) loader=N limit=350 core=M core_limit=3500` line; WITHIN only when the loader
 total is at most 350; with --live the recorded totals must equal the freshly measured ones.
@@ -31,6 +33,13 @@ SMUGGLED = ('DBELF_PHDR_SIZE', 'DBELF_E_PHOFF_OFFSET', 'DBELF_E_PHNUM_OFFSET', '
 SENTENCE = re.compile(r'The loader holds ([0-9,]+) lines in the loader tree against a stop of ([0-9,]+), '
                       r'a warning at ([0-9,]+), and a loader API revision of ([0-9]+)\.')
 REVISION = re.compile(r'^#define DBELF_API_REVISION UINT32_C\(([0-9]+)\)$', re.M)
+ELF_HEADING = 'Direct-load ELF boot profile'
+ELF_DISPOSITION = '### Disposition'
+ELF_PHRASES = ('round-to-nearest', 'DN=1', 'program-exit sentinel')
+ELF_DOCS = ('### Direct-load ELF boot profile\n'
+            'The profile boots with round-to-nearest and DN=1, and PR is the program-exit sentinel.\n'
+            '### Disposition\n'
+            '| Outside serial example | keeps its objcopy-produced flat binary |\n')
 
 
 class BoundError(Exception):
@@ -132,6 +141,39 @@ def check_public(docs_text, header_text, loader_total):
     return stated, stop, warn, revision
 
 
+def check_elf_docs(docs_text):
+    """The public ELF boot-profile subsection and disposition row are asserted exactly once."""
+    count = docs_text.count(ELF_HEADING)
+    if count != 1:
+        raise BoundError('elf docs: the %s subsection appears %d times, expected once' % (ELF_HEADING, count))
+    count = docs_text.count(ELF_DISPOSITION)
+    if count != 1:
+        raise BoundError('elf docs: the disposition heading appears %d times, expected once' % count)
+    for phrase in ELF_PHRASES:
+        count = docs_text.count(phrase)
+        if count != 1:
+            raise BoundError('elf docs: the phrase %s appears %d times, expected once' % (phrase, count))
+    count = docs_text.count('objcopy')
+    if count != 1:
+        raise BoundError('elf docs: the objcopy disposition row appears %d times, expected once' % count)
+
+
+def elf_docs_controls():
+    check_elf_docs(ELF_DOCS)
+    expect_failure('elf-docs-no-heading', lambda: check_elf_docs(ELF_DOCS.replace(ELF_HEADING, 'ELF boot profile')),
+                   'elf docs')
+    expect_failure('elf-docs-two-headings', lambda: check_elf_docs(ELF_DOCS + ELF_HEADING + '\n'), 'elf docs')
+    expect_failure('elf-docs-no-rounding',
+                   lambda: check_elf_docs(ELF_DOCS.replace('round-to-nearest', 'round-to-zero')), 'elf docs')
+    expect_failure('elf-docs-no-dn', lambda: check_elf_docs(ELF_DOCS.replace('DN=1', 'DN=0')), 'elf docs')
+    expect_failure('elf-docs-no-sentinel',
+                   lambda: check_elf_docs(ELF_DOCS.replace('program-exit sentinel', 'reset value')), 'elf docs')
+    expect_failure('elf-docs-no-objcopy', lambda: check_elf_docs(ELF_DOCS.replace('objcopy', 'flatten')), 'elf docs')
+    for label, phrase in (('elf-docs-twice-rounding', 'round-to-nearest'), ('elf-docs-twice-dn', 'DN=1'),
+                          ('elf-docs-twice-sentinel', 'program-exit sentinel'), ('elf-docs-twice-objcopy', 'objcopy')):
+        expect_failure(label, lambda phrase=phrase: check_elf_docs(ELF_DOCS + phrase + '\n'), 'elf docs')
+
+
 def check_no_overlap(loader_names, core_names):
     for name in loader_names:
         if not name.startswith('loader/'):
@@ -218,6 +260,7 @@ def controls(loader_text, other_texts):
                    'states loader API revision 1, the header defines 2')
     expect_failure('dodge-missing', lambda: check_public('nothing\n', header, 314), '0 public loader sentences')
     expect_failure('dodge-twice', lambda: check_public(sentence + sentence, header, 314), '2 public loader sentences')
+    elf_docs_controls()
 
 
 def other_source_texts():
@@ -241,7 +284,9 @@ def main():
     loader_text = bounded(LOADER_C)
     controls(loader_text, other_source_texts())
     if args.record is None:
-        check_public(bounded(DOCS), bounded(HEADER), loader_total)
+        docs_text = bounded(DOCS)
+        check_public(docs_text, bounded(HEADER), loader_total)
+        check_elf_docs(docs_text)
         check_no_overlap(loader_names, core_names)
         for line in check_total(loader_total):
             print(line)

@@ -1,7 +1,9 @@
 # Dreamblast
 
 Dreamblast is a portable-C Sega Dreamcast emulator project. Its bounded
-direct-load profiles are the diagnostic, scene and program profiles. Three
+direct-load profiles are the diagnostic, scene, program, video and direct-load ELF profiles.
+A separate bounded ELF32 loader flattens a built ELF32 image into the flat-image
+contract. Three
 original compiled-C guest images cover a 172-byte tracer, a 216-byte interactive
 scene and a 1,552-byte timer-paced guest. The separate 484-byte image belongs to
 an older native scene/audio lane. The program profile also runs one externally
@@ -101,7 +103,7 @@ base plus H'100 (event code H'800, or H'820 in a delay slot) in the scene and pr
 profiles; the diagnostic profile refuses it. A local lane judges 49 single-precision
 files: 1,922 records agree bit for bit and 22,578 are excluded under named rules, with
 none failing. A compiled guest uses sixteen of these forms and its 21 results equal an independent exact-rational model, in the installed and the relocated consumer, with controls for wrong results, wrong rounding, contraction and refused forms. That is agreement with an emulator-generated subset and an author-derived model, never hardware
-accuracy; the open rules are listed in the verification guide. The float consumer runs unchanged on API revision 7
+accuracy; the open rules are listed in the verification guide. The float consumer runs unchanged on API revision 8
 and results are read from guest RAM. The verification guide's "What is and is not qualified" section lists what remains unclaimed.
 
 ## Scene framebuffer profile
@@ -240,7 +242,7 @@ A reviewed test-only field comparison correction was applied, and the final
 portable run on the frozen source then executed all 36 tests and passed in the
 same translated, network-disabled container. A later portable run on a source
 with the float state executed all 45 tests of the portable inventory at that time
-(it lists 47 now): 44 passed and the float mutation lane failed on a GCC warning in
+(it lists 56 now): 44 passed and the float mutation lane failed on a GCC warning in
 the text of its mutant replacements, not in the Core. The text was corrected, and an
 offline GCC 13.3 compile of the unmutated Core and all 29 mutated Core copies of the
 current lane produced no diagnostic (a compile check, not a Linux suite run). A
@@ -490,7 +492,7 @@ publication, visibility and license remain undecided.
 ## Local macOS scene host
 
 The opt-in AppKit host runs the pinned interactive guest from the installed
-revision-7 C package. Build the portable core and stage the admitted guest, then
+revision-8 C package. Build the portable core and stage the admitted guest, then
 install the package and build the separate native app:
 
 ```sh

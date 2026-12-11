@@ -1,5 +1,10 @@
 # Workflow and engineering lessons
 
+> Cross-project distillations live in `.planning/wiki/` (the project second brain):
+> `cross-project-lessons.md` clusters lessons mined from the sibling emulator projects,
+> and `dreamblast-adoption-plan.md` maps them to milestones. This file stays the
+> chronological, project-local log.
+
 ## Phase 9 delivery and bootstrap
 
 - A first tracer spanning bootstrap supervision, compiler build, guest/Core and

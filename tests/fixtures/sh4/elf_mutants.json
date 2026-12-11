@@ -125,7 +125,7 @@
     {
       "id": "memsz-cap-dropped",
       "file": "loader/dreamblast_elf.c",
-      "anchor": "    if (span > (uint64_t)limits->image_max) {",
+      "anchor": "    if (rounded > (uint64_t)limits->image_max) {",
       "replacement": "    if (0) {",
       "group": "capacity",
       "case": "far-span",

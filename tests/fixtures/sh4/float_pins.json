@@ -1,9 +1,9 @@
 {
  "schema": 1,
  "api": {
-  "revision": 7,
-  "header_sha256": "d1bdc2911e9797ab1274696109a41c5aab436ed5f7166a74b27fe17ef1218306",
-  "measured_with": "shasum -a 256 include/dreamblast/dreamblast.h on 2026-12-05 over the revision 7 header"
+  "revision": 8,
+  "header_sha256": "8cdafe711bb4f5ef898bd9a78907ffe70440860bb1dd4100d86bf4eaf3712761",
+  "measured_with": "shasum -a 256 include/dreamblast/dreamblast.h on 2026-12-09 over the revision 8 header"
  },
  "baseline": {
   "rows": 154,
@@ -579,7 +579,7 @@
   {
    "lane": "serial",
    "id": "boot-pr-wrong",
-   "sha256": "3bc023d96a4dff57cc5256c95d81add4730bf35a5daac0f6d4d8ae905b581b95"
+   "sha256": "77fa297f06f51d6724b55a63ed5f1402da37ab79ffe40cc14336e00c160c471d"
   },
   {
    "lane": "serial",

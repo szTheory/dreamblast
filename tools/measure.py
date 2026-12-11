@@ -69,6 +69,7 @@ def verification_source_hashes(source_root):
 
 def artifact_hashes(metadata):
     paths={'benchmark':Path(metadata['benchmark']),'runner':Path(metadata['runner']),'archive':Path(metadata['archive']),
+           'elf_archive':Path(metadata['elf_archive']),
            'benchmark_source':root/'tools/dreamblast-benchmark.c','measurement_source':Path(__file__).resolve()}
     return {**{name:hashlib.sha256(path.read_bytes()).hexdigest() for name,path in paths.items()},**verification_source_hashes(root)}
 

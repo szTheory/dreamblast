@@ -13,7 +13,15 @@
 #import <sys/stat.h>
 #import <unistd.h>
 
-#ifdef DB_INTERACTIVE_HOST
+#ifdef DB_TESTCARD_HOST
+#if !defined(DB_TESTCARD_GUEST_BYTES) || DB_TESTCARD_GUEST_BYTES < 2 || DB_TESTCARD_GUEST_BYTES > 65536
+#error "The compiled test-card host requires an admitted bounded guest size"
+#endif
+#if !defined(DB_TESTCARD_WORK) || DB_TESTCARD_WORK < 1 || DB_TESTCARD_WORK > 1000000
+#error "The compiled test-card host requires an admitted bounded workpoint"
+#endif
+#define DB_HOST_GUEST_BYTES DB_TESTCARD_GUEST_BYTES
+#elif defined(DB_INTERACTIVE_HOST)
 #if !defined(DB_INTERACTIVE_GUEST_BYTES) || DB_INTERACTIVE_GUEST_BYTES < 2 || DB_INTERACTIVE_GUEST_BYTES > 65536
 #error "The compiled interactive host requires an admitted bounded guest size"
 #endif
@@ -24,9 +32,9 @@
 #define DB_HOST_GUEST_BYTES 484U
 #endif
 
-_Static_assert(DB_API_REVISION == 7U, "The native host requires public API revision 7");
+_Static_assert(DB_API_REVISION == 8U, "The native host requires public API revision 8");
 _Static_assert(DB_FRAME_WIDTH == 320U && DB_FRAME_HEIGHT == 240U && DB_FRAME_STRIDE_BYTES == 640U,
-    "The native scene canvas expects the revision-7 framebuffer layout");
+    "The native scene canvas expects the revision-8 framebuffer layout");
 
 #ifdef DB_HOST_SELFTEST
 #define DB_TEST_FAIL(point) [self consumeTestFailure:(point)]
@@ -129,6 +137,14 @@ typedef struct DBAudioState {
 @property(nonatomic) uint32_t becameKeyCount;
 @property(nonatomic) uint32_t resignedKeyCount;
 @property(nonatomic) uint32_t resetCount;
+#ifdef DB_TESTCARD_HOST
+/* Incremented only after db_reset and the full admitted re-run complete, so a
+ * reset that fails before db_reset cannot be mistaken for a completed one. */
+@property(nonatomic) uint32_t resetGeneration;
+/* The source revision of the last successfully copied frame, so a shortened
+ * fill is observable even where the expected bytes are zero. */
+@property(nonatomic) uint64_t snapshotSourceRevision;
+#endif
 @property(nonatomic) uint32_t queueDisposalCount;
 @property(nonatomic) uint32_t callbacksAtLastDispose;
 @property(nonatomic) uint32_t callbackExitsAtLastDispose;
@@ -313,7 +329,9 @@ static BOOL db_load_guest(NSString *path, uint8_t output[DB_HOST_GUEST_BYTES])
     int descriptor = open(path.fileSystemRepresentation, O_RDONLY | O_NONBLOCK | O_CLOEXEC);
     if (descriptor < 0) return NO;
     struct stat info;
- #ifdef DB_INTERACTIVE_HOST
+ #ifdef DB_TESTCARD_HOST
+    const off_t expectedLength = (off_t)DB_TESTCARD_GUEST_BYTES;
+ #elif defined(DB_INTERACTIVE_HOST)
     const off_t expectedLength = (off_t)DB_INTERACTIVE_GUEST_BYTES;
  #else
     const off_t expectedLength = 484;
@@ -331,7 +349,7 @@ static BOOL db_load_guest(NSString *path, uint8_t output[DB_HOST_GUEST_BYTES])
     if (!valid || total != (size_t)expectedLength) return NO;
     uint8_t digest[CC_SHA256_DIGEST_LENGTH];
     if (CC_SHA256(output, (CC_LONG)expectedLength, digest) == NULL) return NO;
-#ifdef DB_INTERACTIVE_HOST
+#if defined(DB_TESTCARD_HOST) || defined(DB_INTERACTIVE_HOST)
     static const char hex[] = "0123456789abcdef";
     char actual[CC_SHA256_DIGEST_LENGTH * 2U + 1U];
     for (size_t i = 0U; i < sizeof(digest); ++i) {
@@ -339,7 +357,11 @@ static BOOL db_load_guest(NSString *path, uint8_t output[DB_HOST_GUEST_BYTES])
         actual[i * 2U + 1U] = hex[digest[i] & 0x0fU];
     }
     actual[sizeof(actual) - 1U] = '\0';
+#ifdef DB_TESTCARD_HOST
+    return strcmp(actual, DB_TESTCARD_GUEST_SHA256) == 0;
+#else
     return strcmp(actual, DB_INTERACTIVE_GUEST_SHA256) == 0;
+#endif
 #else
     return memcmp(digest, DB_GUEST_SHA256, sizeof(digest)) == 0;
 #endif
@@ -660,6 +682,9 @@ static void db_draw_scene_canvas(CGContextRef context, CGRect bounds, CGImageRef
     }
     self.hasFrame = YES;
     self.hostError = 0;
+#ifdef DB_TESTCARD_HOST
+    self.snapshotSourceRevision = snapshot.source_revision;
+#endif
     if (self.audioAPIError != 0) {
         [self announceStatus:[NSString stringWithFormat:@"Host error · audio failed (%d); press Reset.", self.audioAPIError]];
         return;
@@ -733,7 +758,10 @@ static void db_draw_scene_canvas(CGContextRef context, CGRect bounds, CGImageRef
     db_run_result result;
     memset(&result, 0, sizeof(result));
     db_status runStatus;
-#ifdef DB_INTERACTIVE_HOST
+#ifdef DB_TESTCARD_HOST
+    runStatus = db_run(self.machine, 0U, &result);
+    self.completedRetired += result.retired;
+#elif defined(DB_INTERACTIVE_HOST)
     BOOL completedPoll = NO;
     for (uint32_t attempt = 0U; attempt < DB_INTERACTIVE_RUN_ATTEMPTS && !completedPoll; ++attempt) {
         self.requestedRetired += DB_INTERACTIVE_RUN_BUDGET;
@@ -786,7 +814,9 @@ static void db_draw_scene_canvas(CGContextRef context, CGRect bounds, CGImageRef
         [self announceStatus:[NSString stringWithFormat:@"Host error · run failed (%d); press Reset.", self.hostError]];
         return;
     }
- #ifdef DB_INTERACTIVE_HOST
+ #if defined(DB_TESTCARD_HOST)
+    if (result.stop != DB_STOP_BUDGET || result.retired != 0U) {
+ #elif defined(DB_INTERACTIVE_HOST)
     if (result.stop != DB_STOP_BUDGET || result.retired != DB_INTERACTIVE_RUN_BUDGET) {
  #else
     if (result.stop != DB_STOP_BUDGET || result.retired != 1101U) {
@@ -865,7 +895,17 @@ static void db_draw_scene_canvas(CGContextRef context, CGRect bounds, CGImageRef
         self.input = neutral;
         db_status status = db_submit_input(self.machine, &neutral);
         BOOL resetReady = status == DB_OK;
-#ifdef DB_INTERACTIVE_HOST
+#ifdef DB_TESTCARD_HOST
+        db_run_result initialRun;
+        memset(&initialRun, 0, sizeof(initialRun));
+        if (status == DB_OK) {
+            self.requestedRetired += (uint64_t)DB_TESTCARD_WORK;
+            status = db_run(self.machine, (uint32_t)DB_TESTCARD_WORK, &initialRun);
+            self.completedRetired += initialRun.retired;
+        }
+        resetReady = status == DB_OK && initialRun.stop == DB_STOP_BUDGET &&
+            initialRun.retired == (uint32_t)DB_TESTCARD_WORK;
+#elif defined(DB_INTERACTIVE_HOST)
         self.interactivePoll = 0U;
 #else
         db_run_result initialRun;
@@ -901,8 +941,11 @@ static void db_draw_scene_canvas(CGContextRef context, CGRect bounds, CGImageRef
             } else {
                 self.samplePosition = initialAudio.end_sample;
                 if (![self createAudioQueue:self.quietQueue] && self.audioError == 0) self.audioError = -1;
-#if !defined(DB_INTERACTIVE_HOST) || !defined(DB_HOST_SELFTEST)
+#if !defined(DB_HOST_SELFTEST) || (!defined(DB_INTERACTIVE_HOST) && !defined(DB_TESTCARD_HOST))
                 [self startUpdates];
+#endif
+#ifdef DB_TESTCARD_HOST
+                self.resetGeneration += 1U;
 #endif
             }
         }
@@ -1034,7 +1077,21 @@ DBSceneHost *DBSceneHostCreate(NSString *fixturePath, NSError **error)
         [host closeScene];
         return nil;
     }
-#ifndef DB_INTERACTIVE_HOST
+#ifdef DB_TESTCARD_HOST
+    db_run_result initial;
+    memset(&initial, 0, sizeof(initial));
+    host.requestedRetired += (uint64_t)DB_TESTCARD_WORK;
+    db_status initialStatus = db_run(host.machine, (uint32_t)DB_TESTCARD_WORK, &initial);
+    host.completedRetired += initial.retired;
+    if (initialStatus != DB_OK || initial.stop != DB_STOP_BUDGET ||
+        initial.retired != (uint32_t)DB_TESTCARD_WORK) {
+        if (error != NULL) *error = [NSError errorWithDomain:@"DreamblastHost" code:4
+            userInfo:@{NSLocalizedDescriptionKey:@"The guest setup run failed"}];
+        [host closeScene];
+        return nil;
+    }
+    host.retired = initial.cumulative_retired;
+#elif !defined(DB_INTERACTIVE_HOST)
     db_run_result initial;
     memset(&initial, 0, sizeof(initial));
     host.requestedRetired += UINT64_C(496);
@@ -1074,7 +1131,11 @@ DBSceneHost *DBSceneHostCreate(NSString *fixturePath, NSError **error)
         [host closeScene];
         return nil;
     }
+#ifdef DB_TESTCARD_HOST
+    host.window.title = @"Dreamblast — PVR Test Card";
+#else
     host.window.title = @"Dreamblast — Interactive Scene";
+#endif
     host.window.contentMinSize = NSMakeSize(512.0, 472.0);
     host.window.delegate = host;
     host.rootView = [[DBSceneRootView alloc] initWithFrame:NSMakeRect(0, 0, 672, 592)];
@@ -1230,6 +1291,23 @@ BOOL DBSceneHostReadImageProviderPixel(CGImageRef image, uint32_t x, uint32_t y,
     CFRelease(data);
     return valid;
 }
+#ifdef DB_TESTCARD_HOST
+BOOL DBSceneHostCopyProviderFrame(CGImageRef image, uint8_t *bytes, size_t capacity, size_t *length)
+{
+    if (image == NULL || bytes == NULL || length == NULL) return NO;
+    CGDataProviderRef provider = CGImageGetDataProvider(image);
+    CFDataRef data = provider != NULL ? CGDataProviderCopyData(provider) : NULL;
+    if (data == NULL) return NO;
+    const size_t dataLength = (size_t)CFDataGetLength(data);
+    const BOOL valid = dataLength == DB_FRAME_BYTES && capacity >= DB_FRAME_BYTES;
+    if (valid) {
+        memcpy(bytes, CFDataGetBytePtr(data), DB_FRAME_BYTES);
+        *length = DB_FRAME_BYTES;
+    }
+    CFRelease(data);
+    return valid;
+}
+#endif
 BOOL DBSceneHostGetCanvasObservation(DBSceneHost *host, uint32_t x, uint32_t y,
     DBSceneHostCanvasObservation *out)
 {
@@ -1345,6 +1423,29 @@ BOOL DBSceneHostDisposeAudioForTest(DBSceneHost *host)
 {
     return host != nil && NSThread.isMainThread && [host disposeAudioQueue];
 }
+BOOL DBSceneHostResetForSelfTest(DBSceneHost *host)
+{
+    if (host == nil || !NSThread.isMainThread) return NO;
+#ifdef DB_TESTCARD_HOST
+    const uint32_t before = host.resetGeneration;
+#endif
+    [host resetScene];
+#ifdef DB_TESTCARD_HOST
+    return host.resetGeneration == before + 1U;
+#else
+    return YES;
+#endif
+}
+#ifdef DB_TESTCARD_HOST
+uint32_t DBSceneHostResetGeneration(DBSceneHost *host)
+{
+    return host != nil ? host.resetGeneration : 0U;
+}
+uint64_t DBSceneHostSnapshotSourceRevision(DBSceneHost *host)
+{
+    return host != nil ? host.snapshotSourceRevision : 0U;
+}
+#endif
 BOOL DBSceneHostHasAudioQueue(DBSceneHost *host) { return host != nil && host.audio != NULL && host.audio->queue != NULL; }
 BOOL DBSceneHostHasGuestImage(DBSceneHost *host) { return host != nil && host.hasFrame && host.canvas.guestImage != NULL; }
 BOOL DBSceneHostResetEnabled(DBSceneHost *host) { return host != nil && host.resetButton.enabled; }
@@ -1551,9 +1652,18 @@ static int db_smoke_exit_status = 1;
     } else {
         (void)printf("SMOKE_REPORT: %s\n", self.reportPath.fileSystemRepresentation);
     }
+#ifdef DB_TESTCARD_HOST
+    /* The silent test-card queue may never enter the audio callback; callback
+     * entries are recorded as an observation rather than required for validity. */
+    (void)life;
+    BOOL valid = wrote && focus.window_visible != 0U &&
+        [record[@"fixture_sha256"] length] == 64U && [record[@"executable_sha256"] length] == 64U &&
+        afterClose.synchronous_dispose_succeeded != 0U && afterClose.callbacks_balanced_at_dispose != 0U;
+#else
     BOOL valid = wrote && focus.window_visible != 0U && life.callback_entries != 0U &&
         [record[@"fixture_sha256"] length] == 64U && [record[@"executable_sha256"] length] == 64U &&
         afterClose.synchronous_dispose_succeeded != 0U && afterClose.callbacks_balanced_at_dispose != 0U;
+#endif
 #ifdef DB_INTERACTIVE_HOST
     NSDictionary *interactiveRecord = record[@"interactive_guest"];
     valid = valid && [interactiveRecord[@"image_sha256"] isEqualToString:@DB_INTERACTIVE_GUEST_SHA256] &&
@@ -1641,7 +1751,9 @@ int main(int argc, const char *argv[])
         }
         (void)[NSApplication sharedApplication];
         NSError *error = nil;
-#ifdef DB_INTERACTIVE_HOST
+#if defined(DB_TESTCARD_HOST)
+        NSString *fixture = fixtureOverride ?: [[NSBundle mainBundle] pathForResource:@"guest" ofType:@"bin"];
+#elif defined(DB_INTERACTIVE_HOST)
         NSString *fixture = fixtureOverride ?: [[NSBundle mainBundle] pathForResource:@"guest" ofType:@"bin"];
 #else
         NSString *fixture = fixtureOverride ?: [[NSBundle mainBundle] pathForResource:@"interactive" ofType:@"bin"];

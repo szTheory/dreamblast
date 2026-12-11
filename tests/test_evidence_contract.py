@@ -25,7 +25,7 @@ MAX_FILE_BYTES = 8 * 1024 * 1024
 EXPECTED_LEDGER_CONTROLS = 16
 EXPECTED_PIN_CONTROLS = 8
 EXPECTED_PUBLIC_CONTROLS = 4
-PUBLIC_ROOTS = ('README.md', 'docs', 'CMakeLists.txt', '.github/workflows', 'cmake', 'include', 'src', 'tests', 'tools', 'scripts')
+PUBLIC_ROOTS = ('README.md', 'docs', 'CMakeLists.txt', '.github/workflows', 'cmake', 'include', 'loader', 'src', 'tests', 'tools', 'scripts')
 # The video fixtures carry no frame-rate figure: a rate in hertz or frames per second, a 50 or 60 range number, a window name or the phrase.
 VIDEO_FIXTURES = ('tests/fixtures/sh4/video_literals.json', 'tests/fixtures/sh4/compiled_video.json',
                   'tests/fixtures/sh4/outside_video.json', 'tests/fixtures/sh4/outside_video_literals.json',

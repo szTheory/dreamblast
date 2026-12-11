@@ -21,24 +21,55 @@ future qualification.
 Run Dreamcast software faithfully through one deterministic machine with a clear,
 usable host interface and evidence that explains its actual limits.
 
-## Current Milestone: v0.8 Bounded ELF32 Loader
+## Current Milestone: v0.9 Visible Result — PVR Test Card
+
+**Goal:** Show the owner the emulator running, then add the cheapest genuinely new visible result: an
+original test-card guest that writes a deterministic 320×240 RGB565 frame into scene VRAM and sets the
+four modeled framebuffer registers, displayed by the existing native host and checked against an
+independent oracle, with no Core change.
+
+**Target features:**
+- Owner-observed native scene host run at the current artifact, with fresh automated evidence
+  (`window_visible`, exact RGB565 pixels, PCM callback consumption, reset, clean close) and a repeatable runbook.
+- Original hand-written SH-4 word-listing test card (eight horizontal colour bars plus a nonzero
+  last-pixel sentinel), admitted with source, encoder, digest and rights on the existing scene profile.
+- Independent Python pattern oracle and full-frame byte comparison with named negative controls
+  (wrong pixel, stride, `FB_ADDR`, truncated fill, refused register tuple, guest fault).
+- New strict-descriptor host target for the test card; the existing 484-byte interactive guest and its
+  evidence remain unchanged.
+- Claim table, debt triage, exact-artifact qualification and local tag `v0.9`.
+
+Not PVR/TA rendering, textures, scan-out, VBlank, frame rate, hardware accuracy, BIOS/disc/KOS, game
+compatibility, audibility or physical pixels. Phases continue at 28. Selected 2026-12-10 by the owner
+from the verified cross-project recommendation and a five-lens specialist fan-out.
+
+**Phase 28 delivered (2026-12-10):** the existing native scene host ran at a fresh artifact with
+`window_visible`, exact RGB565 pixels, 75 PCM callbacks / 15,852 consumed frames, reset ×4 and a clean
+close; an original 142-word SH-4 test card (284 bytes, `source_revision` 38,405) writes the eight-bar
+frame and the four registers, proved byte-for-byte against a frozen-spec oracle (`2b74b7d8…`) with
+nine named negative controls; `dreamblast-testcard-host` displays it under a strict descriptor with
+`reset_generation=1` and the provider frame equal to the oracle. No Core change (3,047/3,500; loader
+333/350; API revision 8). Code review fixed 15 critical/warning findings; 11 Info findings are
+deferred to Phase 29. Owner-observed run remains `pending owner observation`.
+
+## Latest Completed Milestone: v0.8 Bounded ELF32 Loader
 
 **Goal:** Load a built SH-4 ELF32 program as bounded, untrusted input into the deterministic machine, with a
 named boot state and a cited ledger for every stub.
 
-**Target features:**
-- Bounded ELF32 parser and loader: header, segment and size limits; malformed or out-of-range input refused with
-  explicit postconditions.
-- Named boot state (registers, SR/FPSCR, VBR, stack handoff) and a per-stub citation ledger (P4, ROM-call,
-  cable-port stand-ins).
-- Installed and relocated SDK consumers that load a compiled guest from an ELF file, with malformed-input
-  negative controls and mutants.
-- Carried-debt triage, kept inside the Core bound (3,003 of 3,500 lines).
+**Delivered (2026-12-10):** three phases (25-27), 17/17 requirements. A pure allocation-free ELF32
+flattener with 25 refusal reasons, a 36-row deterministic corpus and three fixed sweeps; a
+`dreamcast-direct-load-elf` boot profile with a 128 KiB retained image, a 17-row stub citation ledger
+and installed/relocated ELF-vs-flat consumer equality; a 14-mutant loader lane; a 78-suite canonical
+check (56 portable, 22 local-toolchain); debt triaged (2 fixed, 2 accepted, 9 deferred); exact-artifact
+qualification at FINAL REF `459cc5a` with annotated local tag `v0.8`. The Core is 3,047 lines (stop
+3,500); the loader is 333 lines (stop 350); API revision 8.
 
-Not KOS, retail, BIOS, disc or hardware-accuracy support. Phases continue from 25. Selected 2026-12-06 by the owner
-from the rolling roadmap (recommended option).
+**Not qualified:** KOS, retail, BIOS, disc or hardware-accuracy support; the Linux translated
+`holly_mutation_lane` bound remains deferred; the boot-field generality (WR-05) is deferred to the next
+public-API change. The local tag is the milestone marker; nothing is published.
 
-## Latest Completed Milestone: v0.7 Holly Interrupts and Progressive Vblank
+## Prior Completed Milestone: v0.7 Holly Interrupts and Progressive Vblank
 
 **Goal:** Run a program that waits on the video frame: a deterministic progressive vblank
 (SPG timing) raising Holly interrupts into the existing SH-4 exception path.
@@ -200,7 +231,7 @@ Carried debt: 16 deferred code-review findings for the verification tooling (see
 
 ### Active
 
-v0.8 Bounded ELF32 Loader requirements are being defined in `REQUIREMENTS.md`; v0.7 requirements are archived in `milestones/v0.7-REQUIREMENTS.md`.
+v0.9 Visible Result — PVR Test Card requirements are being defined in `REQUIREMENTS.md`; v0.8 requirements are archived in `milestones/v0.8-REQUIREMENTS.md`.
 
 ### Out of Scope
 
@@ -283,6 +314,8 @@ and time. No Dreamcast adapter or route was built or qualified.
 | v0.6 Core size limit | Stop 3,150 (net growth) | Core ends at 2,767 lines |
 | Float vector lane claims | Agreement with an emulator-generated subset only | Applied; no hardware-accuracy claim |
 | License, visibility, publication, release channel | Material owner decisions | Open; no remote or release created |
+| v0.8 ELF boot profile and stub ledger | Owner-approved v0.8 milestone; Phase 26 adds a direct-load ELF profile, a 17-row stub citation ledger and an installed/relocated ELF-vs-flat consumer lane | Delivered in Phase 26; 78-suite canonical check green; the boot-field generality (WR-05) is deferred to Phase 27 debt triage |
+| v0.9 Visible Result — PVR Test Card | Owner selected the visible-result recommendation 2026-12-10 after a five-lens fan-out and adversarial pass | Active: existing host run, original test-card guest, independent oracle, no Core change |
 
 ## Prior Completed Milestone: v0.4 Timed Interrupts
 
@@ -390,4 +423,4 @@ accurate. At each milestone boundary, review every section, the core value, scop
 qualification gaps, and the next useful playable outcome before selecting scope.
 
 ---
-*Last updated: 2026-12-06 after v0.8 milestone start*
+*Last updated: 2026-12-10 after starting milestone v0.9*

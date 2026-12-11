@@ -96,7 +96,7 @@ def stage_rows(tier):
 
 
 def report_for(tier, **changes):
-    base = {'tier': tier, 'executed': list(portable if tier == 'portable' else required), 'tests_timeout_seconds': 180,
+    base = {'tier': tier, 'executed': list(portable if tier == 'portable' else required), 'tests_timeout_seconds': 240,
             'stages': stage_rows(tier), **extras(tier)}
     if tier == 'full':
         base.update(GUEST)
@@ -347,22 +347,22 @@ refuse_report('full-report-without-order', 'suite order must be a list', 'full',
 refuse_report('portable-report-without-costs', 'cost table: missing', 'portable', lambda r: r.pop('costs'))
 counted('report-without-order-or-costs')
 
-# 12. The test stages have one bounded, recorded wall bound: 180 s by default, whole seconds up to 900 by explicit variable.
+# 12. The test stages have one bounded, recorded wall bound: 240 s by default, whole seconds up to 900 by explicit variable.
 KEY = 'DREAMBLAST_TESTS_TIMEOUT_SECONDS'
-assert verification['tests_timeout_from_environment']({}) == 180
-for text, value in (('180', 180), ('600', 600), ('900', 900)):
+assert verification['tests_timeout_from_environment']({}) == 240
+for text, value in (('240', 240), ('600', 600), ('900', 900)):
     assert verification['tests_timeout_from_environment']({KEY: text}) == value
-for text in ('', '0', '179', '901', '9999', '12345', '-180', '+600', ' 600', '600 ', '600.0', '6e2', '0x258', 'six hundred', '\u0666\u0660\u0660'):
-    refuse('tests-timeout-environment-' + (text.strip() or 'empty'), 'must be whole seconds from 180 to 900',
+for text in ('', '0', '179', '239', '901', '9999', '12345', '-180', '+600', ' 600', '600 ', '600.0', '6e2', '0x258', 'six hundred', '\u0666\u0660\u0660'):
+    refuse('tests-timeout-environment-' + (text.strip() or 'empty'), 'must be whole seconds from 240 to 900',
            verification['tests_timeout_from_environment'], {KEY: text})
 counted('tests-timeout-environment')
 assert [verification['stage_timeout'](name, 600) for name in ('tests', 'tests-portable', 'tests-local')] == [600, 600, 600]
-assert [verification['stage_timeout'](name, 600) for name in ('configure', 'build', 'inventory', 'evidence')] == [180, 180, 180, 180]
-assert verification['stage_timeout']('tests') == 180
+assert [verification['stage_timeout'](name, 600) for name in ('configure', 'build', 'inventory', 'evidence')] == [240, 240, 240, 240]
+assert verification['stage_timeout']('tests') == 240
 print('CONTROL tests-timeout-applies-to-the-test-stages-only passed')
 counted('tests-timeout-stage-selection')
 refuse_report('report-without-tests-timeout', 'tests timeout', 'portable', lambda r: r.pop('tests_timeout_seconds'))
-for label, bad in (('below-default', 179), ('above-cap', 901), ('boolean', True), ('string', '600'), ('float', 600.0)):
+for label, bad in (('below-default', 239), ('above-cap', 901), ('boolean', True), ('string', '600'), ('float', 600.0)):
     refuse_report('report-tests-timeout-' + label, 'tests timeout', 'full', lambda r, bad=bad: r.update({'tests_timeout_seconds': bad}))
 assert verification['validate_tier_evidence'](altered('full', lambda r: r.update({'tests_timeout_seconds': 600})), policy) == 'full'
 counted('report-tests-timeout')

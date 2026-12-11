@@ -78,9 +78,38 @@ ABI, FPU, exception, cache, timing or device claim follows from these additions.
 
 A separate bounded loader module under `loader/` turns an untrusted ELF32 project
 image into one contiguous flat image or one stable refusal, written only after
-every check passes. The loader holds 314 lines in the loader tree against a stop of 350,
+every check passes. The loader holds 333 lines in the loader tree against a stop of 350,
 a warning at 315, and a loader API revision of 1. Its counted total is
 recorded beside the Core total and is never subtracted from it.
+
+### Direct-load ELF boot profile
+
+The `dreamcast-direct-load-elf` profile boots a flattened image with PC equal to the ELF entry,
+SR `0x400000F0`, VBR 0, FPSCR `0x00040000`, SP (GPR15) `0x8CFFFFFC`, every other GPR zero,
+PR `0xFFFFFFF0` and T 0. The loader bounds the flattened span to the 128 KiB `image_max` and
+`db_load` enforces the same 128 KiB capacity, inside a 16 MiB RAM at base `0x8C000000`; there
+is no enforced `0x8C010000`-`0x8C030000` window. The only address region the Core refuses is
+the loader-owned `[0x8C000000, 0x8C004000)`, for every segment and for a direct load. A
+top-level `rts` stops as program return, and reset and a new load restore this same state.
+
+Two boot fields deviate from the SH-4 reset value and are declared, not measured. FPSCR is
+`0x00040000`, which selects round-to-nearest with the denormal mode bit DN=1, rather than the
+round-to-zero used by the project's other profiles. PR carries `0xFFFFFFF0` as its program-exit sentinel, rather than a reset value. The remaining boot fields match the existing project declaration.
+
+### Disposition
+
+The flat-binary equality claim compares two loads of the same admitted `guest.bin`: the
+flattened `guest.elf` is loaded under the ELF profile and the flat image is loaded with
+`db_load` under the same profile, then the machine state and the loaded RAM span are compared.
+It is not a comparison with the scene or program profile, whose status register rounding and
+device map differ. The outside serial example keeps its tool-produced flat path in v0.8, so no
+admitted measurement is re-qualified.
+
+| Path | Disposition |
+|---|---|
+| Project guest | flattened by the bounded loader and loaded under the ELF profile |
+| Outside serial example | keeps its `objcopy`-produced flat binary in v0.8; admitted evidence is not re-qualified |
+| Flat-versus-ELF equality | both sides load the same admitted `guest.bin` under the ELF profile, never across profiles |
 
 ## SDK and failure evidence
 
@@ -411,7 +440,7 @@ divide, square root, fused multiply-add, integer to float and an unfused multipl
 would fuse); the same five under round to nearest again; then float to integer, negate, absolute value, the compare word and
 the bit round trip. It draws four 16 by 16 tiles whose colour is a 16-bit halfword of a stored result, so no conversion is
 needed to see a result, and writes a completion word last. The public consumer reads results from guest RAM through the
-public API unchanged for this consumer, which runs unchanged on revision 7, and compares each result bit pattern and every pixel of the 320 by 240 frame with literals
+public API unchanged for this consumer, which runs unchanged on revision 8, and compares each result bit pattern and every pixel of the 320 by 240 frame with literals
 derived from an independent exact-rational model, not taken from the Core.
 
 A pass is agreement with that model and the emulator-generated vector subset, not hardware accuracy; the [verification guide](verification.md#what-is-and-is-not-qualified) lists what stays unqualified.

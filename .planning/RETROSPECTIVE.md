@@ -244,9 +244,86 @@ required suites; a control ledger and exact-artifact qualification.
 - Model mix and session counts were not measured for this milestone.
 - Notable: Release full check about 99 to 102 s, sanitizer full check 283 to 288 s (tests-portable stage within 3.2 s of its 180 s bound), mutation lane about 20 s natively for 45 mutants; no delivery wait was measured.
 
+## Milestone: v0.8 — Bounded ELF32 Loader
+
+**Shipped:** 2026-12-10
+**Phases:** 3 | **Plans:** 14
+
+### What Was Built
+- A pure, allocation-free ELF32 flattener with 25 refusal reasons, a 36-row corpus and three fixed sweeps, exported as `Dreamblast::elf` and proven by a synthesized image that flattens, loads and runs to a program-return stop.
+- A `dreamcast-direct-load-elf` boot profile (declared SR/VBR/FPSCR/PR state, 128 KiB retained image, ELF-only reserved-region guard), a 17-row stub citation ledger, and installed/relocated SDK consumers proving ELF-vs-flat machine-state equality.
+- Breadth and closeout: 78 = 56 + 22 suites, a settled sanitizer/Linux budget, triaged debt, public-text corrections, an independent review and fix pass, and exact-artifact qualification at FINAL REF `459cc5a` with annotated local tag `v0.8`.
+
+### What Worked
+- One integrated tracer per phase (flatten → load → consumer equality) caught the loader-evidence-identity gap the unit suites could not.
+- The independent review found real issues (loader outside the evidence identity, a 32-bit offset truncation, stale revision text) and fixing them before FINAL REF cost one freeze refresh rather than a post-release defect.
+- Recording every failed run (two sanitizer attempts, the Linux translated failure) kept the qualification honest without widening a bound.
+
+### What Was Inefficient
+- The loader change in the review fix re-staled phase 25/26 verification twice, forcing two re-verify rounds at closeout. This is the known shared-file churn cost.
+- The shared host was often loaded by another project; the sanitizer run needed three attempts to fit the unchanged 180 s bound.
+- The p25-final line record and the ledger digest quoted in two records drifted after the fix pass and needed a targeted correction.
+
+### Patterns Established
+- Freeze → independent review → fix (reopening the freeze once) → FINAL REF, with a scoped re-review of the fix commits only.
+- Exact-artifact qualification with per-run identity, evidence hashes and a settled bound read from the budget record.
+- A project second brain (`.planning/wiki/`) for cross-project lessons and owner-supplied advice, with neutral provenance.
+
+### Key Lessons
+- Any fix to a shared tree invalidates earlier verification; plan the final re-verify after the last product change.
+- Quote evidence values in one place and reference them; duplicated digests drift after the next fix.
+- The loader is now 333 lines, above its 315 warning; watch it against the 350 stop.
+
+### Cost Observations
+- Model mix and session counts were not measured for this milestone.
+- Notable: Release full check 134 s, sanitizer full 295 s (tests-portable 178.5 s of 180 s), clean-clone portable 133 s, Linux translated run 350 s with one deferred failure; four FINAL REF runs were serial and background-only.
+
+## Milestone: v0.9 — Visible Result: PVR Test Card
+
+**Shipped:** 2026-12-10
+**Phases:** 2 | **Plans:** 8
+
+### What Was Built
+- The existing native scene host ran at a fresh artifact with `window_visible`, exact RGB565 pixels, 75 PCM callbacks / 15,852 consumed frames, reset ×4 and a clean close; the owner observation is recorded separately and remains pending.
+- An original 142-word SH-4 test card (284 bytes, `source_revision` 38,405) writes eight RGB565 bars plus the `(319,239)=0x7e57` sentinel and the four framebuffer registers, proved byte-for-byte against a frozen-spec standard-library oracle (`2b74b7d8…`) with nine named negative controls and the truncation-blindness fix (`fill-truncated` before bytes).
+- A fully gated `dreamblast-testcard-host` displays it under a strict descriptor, with the provider frame equal to the oracle, `reset_generation=1`, and the interactive 484/496/1101 paths untouched; no Core change (3,047/3,500; loader 333/350; API 8).
+- Closeout: the claim/over-claim table, the 80 = 58 + 22 inventory, debt triage (6 fixed / 2 accepted / 14 deferred), the six cheap Info fixes, a measured 240 s sanitizer bound, four qualification lanes at FINAL REF `25e9f4a`, an independent review and a local `v0.9` tag.
+
+### What Worked
+- The independent closeout review caught a real public overclaim ("display is corroboration") and two claim-accuracy errors; fixing them before FINAL REF kept the public claim honest.
+- Measuring the sanitizer stage instead of guessing produced a defensible 240 s bound (198.172 s + 20% headroom) after a load-spike run was correctly rejected.
+- The review-fix loop closed 15 critical/warning findings across three passes without weakening a test; the evidence gates (reset generation, required provider frame, source revision) are stronger than the first draft.
+
+### What Was Inefficient
+- The shared host was heavily loaded by another project (load 37.8), forcing a sanitizer measurement retry and a real `installed_consumer` timeout; the second run at load ~9.6 was clean.
+- Editing two covered records after verification re-staled the phase and required a re-verify round; the same shared-file churn class seen in v0.8.
+- The 29-02/29-03 plan revisions took three checker passes to converge on commit discipline and per-run timeout values.
+
+### Patterns Established
+- Freeze → independent review → fix → re-freeze → four-lane qualification → closure verdict → local tag.
+- Measure a CI bound before changing it; keep the failed measurement as history.
+- A claim table that names a proving test per row and a "does not prove" cell for every non-claim.
+- The owner-observed run is an observation, never a qualification.
+
+### Key Lessons
+- A test-card-sized image (65,536-byte admission bound) is not a retail game; the visible result is real but the boot scope is still direct-load only.
+- Native evidence is corroboration; the portable byte compare is the proof.
+- Any product change after FINAL REF (including a CI bound) reopens the freeze; plan the final re-verify after the last change.
+- The release cadence and CI/CD optimization are now standing owner preferences: release at every milestone end, fail early, cut duplicate builds.
+
+### Cost Observations
+- Release full check 108.956 s (80 suites); sanitizer 344.229 s (tests-portable 198.552 s of 240 s); native test-card 2.026 s; Linux 458.751 s with one deferred translated-tier failure.
+- Four FINAL REF runs were serial and background-only; the shared-host load spike cost one extra sanitizer measurement.
+
 ## Cross-Milestone Trends
 
-All seven milestones support the portable-C/host boundary, independent semantic
+All eight milestones support the portable-C/host boundary, independent semantic
 oracles and installed consumers. All exposed excessive reporting/verification
 overhead; future improvement must measure that delivery path, not only CI time.
 Keep full Dreamcast play visible while selecting independently verifiable slices.
+v0.8 added a cross-project second brain and a visible-result recommendation for the
+next milestone; the owner has not yet seen a real guest run.
+v0.9 built the visible result and prepared the owner-observed run, but the observation
+is still pending; the boot scope remains direct-load only. The next milestone is the
+Deck player plus the retail boot path. The owner added two standing preferences:
+release at every milestone end, and optimize CI/CD for early failure and speed.

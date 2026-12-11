@@ -10,7 +10,7 @@ find_package(Dreamblast CONFIG REQUIRED)
 if(NOT Dreamblast_BUILD_ID STREQUAL Dreamblast_EXPECTED_BUILD_ID)
   message(FATAL_ERROR "Dreamblast package identity mismatch")
 endif()
-if(NOT Dreamblast_API_REVISION STREQUAL "7")
+if(NOT Dreamblast_API_REVISION STREQUAL "8")
   message(FATAL_ERROR "Dreamblast API revision mismatch")
 endif()
 

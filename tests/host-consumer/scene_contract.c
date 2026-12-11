@@ -9,7 +9,7 @@
 #include <sys/stat.h>
 #include <unistd.h>
 
-_Static_assert(DB_API_REVISION == 7U, "The independent host consumer requires API revision 7");
+_Static_assert(DB_API_REVISION == 8U, "The independent host consumer requires API revision 8");
 
 enum { GUEST_BYTES = 484, FRAME_BYTES = 153600, AUDIO_FRAMES = 204 };
 
@@ -113,7 +113,7 @@ static int write_replay_outputs(const char *directory, const uint8_t neutral[FRA
         !write_fresh_file(directory, "pressed.pcm16le", pcm, AUDIO_FRAMES * 4U)) return 0;
     char metadata[2048];
     int length = snprintf(metadata, sizeof(metadata),
-        "{\"schema\":1,\"api_revision\":7,\"profile\":\"dreamcast-direct-load-scene\","
+        "{\"schema\":1,\"api_revision\":8,\"profile\":\"dreamcast-direct-load-scene\","
         "\"consumer_pid\":%ld,\"runs\":[{\"requested_retired\":1597,\"completed_retired\":1597,\"cumulative_retired\":1597},"
         "{\"requested_retired\":1101,\"completed_retired\":1101,\"cumulative_retired\":2698}],"
         "\"snapshots\":[{\"name\":\"neutral\",\"width\":320,\"height\":240,\"stride_bytes\":640,\"format\":\"rgb565le\",\"bytes\":153600,\"retired\":1597},"
@@ -228,6 +228,7 @@ int main(int argc, char **argv)
     db_destroy(machine);
     if (argc == 3 && !write_replay_outputs(argv[2], neutral, pressed, silence, pcm))
         return fail("fresh replay output write failed");
-    (void)puts("PASS: independent scene consumer; revision=7 neutral=1597 pressed=2698 pcm=4..207 reset=no-output");
+    (void)printf("PASS: independent scene consumer; revision=%u neutral=1597 pressed=2698 pcm=4..207 reset=no-output\n",
+                 (unsigned)DB_API_REVISION);
     return 0;
 }

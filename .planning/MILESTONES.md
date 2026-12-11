@@ -1,5 +1,39 @@
 # Project Milestones: Dreamblast
 
+## v0.9 Visible Result — PVR Test Card (Shipped: 2026-12-10)
+
+**Phases completed:** 2 phases, 8 plans, 19 tasks
+
+**Key accomplishments:**
+- Fresh `build-p28-journey` scene-host journey with a passing 78-suite canonical check, validated qualification record, exact RGB565 pixels and a separately prepared owner observation
+- Frozen eight-bar RGB565 pattern spec plus a standard-library oracle that emits the exact 153,600-byte expected frame, including the `(319,239)=0x7e57` sentinel
+- Original 142-word SH-4 test card writing eight RGB565 bars plus the 0x7e57 sentinel and four framebuffer registers, proved byte-for-byte against the frozen oracle and admitted by a pinned provenance suite
+- The admitted test card is proven byte-for-byte against the frozen oracle on the portable tier, every named negative fails with its own reason, and both suites join the canonical inventory at 80 = 58 + 22 with the control ledger re-pinned
+- The admitted eight-bar PVR test card is displayed by a fully gated `dreamblast-testcard-host` whose background self-test matches every bar and the sentinel, reproduces the 153,600-byte oracle digest, resets/replays and closes cleanly — with capture `unavailable` by reason and the interactive 484/496/1101 paths untouched
+
+---
+
+## v0.8 Bounded ELF32 Loader (Shipped: 2026-12-10)
+
+**Phases completed:** 3 phases, 14 plans, 30 tasks
+
+**Key accomplishments:**
+- Pure allocation-free ELF32 flattener with all 25 refusal reasons, exported as Dreamblast::elf, proven end to end by a synthesized image that flattens, loads and runs to a program-return stop
+- A 36-row deterministic corpus plus three fixed sweeps that make every parser refusal attributable and every accepted shape observable, replacing the thin slice with 26 canaried refusal rows, 10 positive rows and 156/96 header-byte sweeps
+- A derived loader provenance suite, a separate 314-line loader bound with four anti-metric-game controls, and the four loader suites registered in one coordinated commit at 56 portable / 77 required
+- A loader-only mutation lane that kills 14 named weakenings of `dbelf_flatten` — one per guarded rule — in their exact group and case, with a passing baseline and eight counted self-controls over plain `cc -O1`
+- Added the dreamcast-direct-load-elf boot profile with a declared SR/VBR/FPSCR/PR boot state, a profile-sized 128 KiB retained image, an ELF-only reserved-region guard, and a green six-group elf_loader_state suite.
+- A 17-row stub citation ledger enforced by one provenance group that rejects missing citations/tests, unresolved or non-unique labels, duplicate ids, and digest or row-count drift
+- An installed/relocated SDK consumer proves the flattened ELF and the objcopy flat binary load to the same machine state, both malformed ELF paths are refused with the documented reason and leave the machine byte-identical, and the canonical inventory is complete at 78 = 56 + 22 with a re-pinned control ledger.
+- Published the direct-load ELF boot state, its two deviations from the SH-4 reset value and the objcopy divergence disposition, and made the key phrases a hard exact-once gate in elf_loader_bound.
+- Synchronized every hard-coded API revision-7 pin to revision 8 across the SDK contract, both consumers, the macOS host, the float-pins fixture and the machine-checked Core sentence, turning the five revision-sensitive suites green under the full tier.
+- Measured canonical check evidence: 78 = 56 + 22 with all five loader suites, derived 25/26/10/14/17 counts, 14/14 mutants, loader 314 / Core 3047 and a 636-entry ledger pin
+- Measured the sanitizer tests stage at 169.795 s of the unchanged 180 s bound with a 1.293 s loader addition, and recorded a check-record-validated Linux run whose 56 suites include the four loader suites and whose only failure is the deferred translated Holly lane
+- Refreshed the stale p25-final record to Core 3047 and froze the eight-file Core/loader artifact by commit and SHA-256, with a review scope ready for the orchestrator's fresh-context pass.
+- Qualified the frozen v0.8 artifact at FINAL REF 459cc5a with clone, Release and sanitizer passes, recorded the known deferred Linux translated-tier timeout, and created the annotated local v0.8 tag.
+
+---
+
 ## v0.7 Holly Interrupts and Progressive Vblank (Shipped: 2026-12-05)
 
 **Phases completed:** 3 phases, 30 plans, 3 tasks

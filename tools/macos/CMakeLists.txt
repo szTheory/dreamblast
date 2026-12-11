@@ -1,12 +1,17 @@
 cmake_minimum_required(VERSION 3.26)
 project(DreamblastSceneHost LANGUAGES C OBJC)
 
-foreach(_required Dreamblast_EXPECTED_PREFIX Dreamblast_EXPECTED_BUILD_ID Dreamblast_GUEST_FILE)
+option(Dreamblast_TESTCARD_ONLY "Build only the admitted test-card targets" OFF)
+set(_required_inputs Dreamblast_EXPECTED_PREFIX Dreamblast_EXPECTED_BUILD_ID)
+if(NOT Dreamblast_TESTCARD_ONLY)
+  list(APPEND _required_inputs Dreamblast_GUEST_FILE)
+endif()
+foreach(_required IN LISTS _required_inputs)
   if(NOT DEFINED ${_required} OR "${${_required}}" STREQUAL "")
     message(FATAL_ERROR "${_required} must be supplied explicitly")
   endif()
 endforeach()
-if(NOT EXISTS "${Dreamblast_GUEST_FILE}")
+if(NOT Dreamblast_TESTCARD_ONLY AND NOT EXISTS "${Dreamblast_GUEST_FILE}")
   message(FATAL_ERROR "Dreamblast guest fixture is missing")
 endif()
 find_package(Dreamblast CONFIG REQUIRED)
@@ -36,20 +41,22 @@ if(_dependencies)
   message(FATAL_ERROR "Unexpected installed link dependencies")
 endif()
 
-set(_host_sources SceneHost.m)
-add_executable(dreamblast-scene-host MACOSX_BUNDLE ${_host_sources} "${Dreamblast_GUEST_FILE}")
-add_executable(dreamblast-host-selftest MACOSX_BUNDLE SceneHost.m host_selftest.m "${Dreamblast_GUEST_FILE}")
 set_source_files_properties(SceneHost.m PROPERTIES COMPILE_OPTIONS "-fobjc-arc")
-target_compile_definitions(dreamblast-scene-host PRIVATE EXPECTED_BUILD_ID="${Dreamblast_EXPECTED_BUILD_ID}")
-target_compile_definitions(dreamblast-host-selftest PRIVATE EXPECTED_BUILD_ID="${Dreamblast_EXPECTED_BUILD_ID}" DB_HOST_SELFTEST=1)
-foreach(_target dreamblast-scene-host dreamblast-host-selftest)
-  target_link_libraries(${_target} PRIVATE Dreamblast::Core "-framework AppKit" "-framework CoreGraphics" "-framework AudioToolbox")
-  set_target_properties(${_target} PROPERTIES C_STANDARD 17 C_STANDARD_REQUIRED YES C_EXTENSIONS NO OBJC_STANDARD 17 OBJC_STANDARD_REQUIRED YES OBJC_EXTENSIONS NO)
-endforeach()
-target_link_libraries(dreamblast-host-selftest PRIVATE "-framework ScreenCaptureKit")
-set_target_properties(dreamblast-scene-host PROPERTIES MACOSX_BUNDLE_GUI_IDENTIFIER "org.dreamblast.local.scene")
-set_target_properties(dreamblast-host-selftest PROPERTIES MACOSX_BUNDLE_GUI_IDENTIFIER "org.dreamblast.local.host-selftest")
-set_source_files_properties("${Dreamblast_GUEST_FILE}" PROPERTIES MACOSX_PACKAGE_LOCATION Resources)
+if(NOT Dreamblast_TESTCARD_ONLY)
+  set(_host_sources SceneHost.m)
+  add_executable(dreamblast-scene-host MACOSX_BUNDLE ${_host_sources} "${Dreamblast_GUEST_FILE}")
+  add_executable(dreamblast-host-selftest MACOSX_BUNDLE SceneHost.m host_selftest.m "${Dreamblast_GUEST_FILE}")
+  target_compile_definitions(dreamblast-scene-host PRIVATE EXPECTED_BUILD_ID="${Dreamblast_EXPECTED_BUILD_ID}")
+  target_compile_definitions(dreamblast-host-selftest PRIVATE EXPECTED_BUILD_ID="${Dreamblast_EXPECTED_BUILD_ID}" DB_HOST_SELFTEST=1)
+  foreach(_target dreamblast-scene-host dreamblast-host-selftest)
+    target_link_libraries(${_target} PRIVATE Dreamblast::Core "-framework AppKit" "-framework CoreGraphics" "-framework AudioToolbox")
+    set_target_properties(${_target} PROPERTIES C_STANDARD 17 C_STANDARD_REQUIRED YES C_EXTENSIONS NO OBJC_STANDARD 17 OBJC_STANDARD_REQUIRED YES OBJC_EXTENSIONS NO)
+  endforeach()
+  target_link_libraries(dreamblast-host-selftest PRIVATE "-framework ScreenCaptureKit")
+  set_target_properties(dreamblast-scene-host PROPERTIES MACOSX_BUNDLE_GUI_IDENTIFIER "org.dreamblast.local.scene")
+  set_target_properties(dreamblast-host-selftest PROPERTIES MACOSX_BUNDLE_GUI_IDENTIFIER "org.dreamblast.local.host-selftest")
+  set_source_files_properties("${Dreamblast_GUEST_FILE}" PROPERTIES MACOSX_PACKAGE_LOCATION Resources)
+endif()
 
 set(_interactive_inputs
   Dreamblast_INTERACTIVE_GUEST_FILE
@@ -125,5 +132,104 @@ endif()
     VERBATIM)
   add_custom_command(TARGET dreamblast-interactive-selftest POST_BUILD
     COMMAND "${CMAKE_COMMAND}" -DBUNDLE=$<TARGET_BUNDLE_DIR:dreamblast-interactive-selftest> -P "${_verify_script}"
+    VERBATIM)
+endif()
+
+set(_testcard_inputs
+  Dreamblast_TESTCARD_GUEST_FILE
+  Dreamblast_TESTCARD_GUEST_BYTES
+  Dreamblast_TESTCARD_GUEST_SHA256)
+set(_testcard_supplied 0)
+foreach(_input IN LISTS _testcard_inputs)
+  if(DEFINED ${_input} AND NOT "${${_input}}" STREQUAL "")
+    math(EXPR _testcard_supplied "${_testcard_supplied} + 1")
+  endif()
+endforeach()
+if(NOT _testcard_supplied EQUAL 0 AND NOT _testcard_supplied EQUAL 3)
+  message(FATAL_ERROR "The test-card guest file, exact byte count and SHA-256 are one descriptor")
+endif()
+if(Dreamblast_TESTCARD_ONLY AND NOT _testcard_supplied EQUAL 3)
+  message(FATAL_ERROR "Dreamblast_TESTCARD_ONLY requires the complete test-card descriptor")
+endif()
+if(_testcard_supplied EQUAL 3)
+  if(NOT DEFINED Dreamblast_TESTCARD_WORK OR "${Dreamblast_TESTCARD_WORK}" STREQUAL "")
+    message(FATAL_ERROR "The test-card descriptor requires an exact workpoint")
+  endif()
+  if(NOT EXISTS "${Dreamblast_TESTCARD_GUEST_FILE}" OR IS_SYMLINK "${Dreamblast_TESTCARD_GUEST_FILE}")
+    message(FATAL_ERROR "The admitted test-card guest must be a regular non-symlink file")
+  endif()
+  if(NOT Dreamblast_TESTCARD_GUEST_BYTES MATCHES "^[0-9]+$")
+    message(FATAL_ERROR "Test-card guest byte count must be an exact integer")
+  endif()
+  if(Dreamblast_TESTCARD_GUEST_BYTES LESS 2 OR Dreamblast_TESTCARD_GUEST_BYTES GREATER 65536)
+    message(FATAL_ERROR "Test-card guest byte count is outside the admitted image limit")
+  endif()
+  math(EXPR _testcard_odd "${Dreamblast_TESTCARD_GUEST_BYTES} % 2")
+  if(_testcard_odd)
+    message(FATAL_ERROR "Test-card SH-4 guest byte count must be even")
+  endif()
+  string(LENGTH "${Dreamblast_TESTCARD_GUEST_SHA256}" _testcard_sha_length)
+  if(NOT _testcard_sha_length EQUAL 64 OR NOT Dreamblast_TESTCARD_GUEST_SHA256 MATCHES "^[0-9a-f]+$")
+    message(FATAL_ERROR "Test-card guest identity must be lowercase SHA-256")
+  endif()
+  if(NOT Dreamblast_TESTCARD_WORK MATCHES "^[0-9]+$")
+    message(FATAL_ERROR "Test-card workpoint must be an exact integer")
+  endif()
+  if(Dreamblast_TESTCARD_WORK LESS 1 OR Dreamblast_TESTCARD_WORK GREATER 1000000)
+    message(FATAL_ERROR "Test-card workpoint is outside the admitted limit")
+  endif()
+  file(SIZE "${Dreamblast_TESTCARD_GUEST_FILE}" _testcard_actual_size)
+  file(SHA256 "${Dreamblast_TESTCARD_GUEST_FILE}" _testcard_actual_sha)
+  if(NOT _testcard_actual_size EQUAL Dreamblast_TESTCARD_GUEST_BYTES OR
+      NOT _testcard_actual_sha STREQUAL Dreamblast_TESTCARD_GUEST_SHA256)
+    message(FATAL_ERROR "Test-card guest bytes differ from the strictly admitted descriptor")
+  endif()
+  get_filename_component(_testcard_guest_name "${Dreamblast_TESTCARD_GUEST_FILE}" NAME)
+  if(NOT _testcard_guest_name STREQUAL "guest.bin")
+    message(FATAL_ERROR "The admitted test-card guest file must be named guest.bin so the bundled app can find it")
+  endif()
+
+  set_source_files_properties("${Dreamblast_TESTCARD_GUEST_FILE}" PROPERTIES MACOSX_PACKAGE_LOCATION Resources)
+  add_executable(dreamblast-testcard-host MACOSX_BUNDLE SceneHost.m "${Dreamblast_TESTCARD_GUEST_FILE}")
+  set_target_properties(dreamblast-testcard-host PROPERTIES MACOSX_BUNDLE_GUI_IDENTIFIER "org.dreamblast.local.testcard")
+  target_compile_definitions(dreamblast-testcard-host PRIVATE
+    EXPECTED_BUILD_ID="${Dreamblast_EXPECTED_BUILD_ID}"
+    DB_TESTCARD_HOST=1
+    DB_TESTCARD_GUEST_BYTES=${Dreamblast_TESTCARD_GUEST_BYTES}
+    DB_TESTCARD_GUEST_SHA256="${Dreamblast_TESTCARD_GUEST_SHA256}"
+    DB_TESTCARD_WORK=${Dreamblast_TESTCARD_WORK})
+  target_link_libraries(dreamblast-testcard-host PRIVATE Dreamblast::Core "-framework AppKit" "-framework CoreGraphics" "-framework AudioToolbox")
+  set_target_properties(dreamblast-testcard-host PROPERTIES C_STANDARD 17 C_STANDARD_REQUIRED YES C_EXTENSIONS NO OBJC_STANDARD 17 OBJC_STANDARD_REQUIRED YES OBJC_EXTENSIONS NO)
+
+  add_executable(dreamblast-testcard-selftest MACOSX_BUNDLE SceneHost.m testcard_selftest.m "${Dreamblast_TESTCARD_GUEST_FILE}")
+  set_target_properties(dreamblast-testcard-selftest PROPERTIES MACOSX_BUNDLE_GUI_IDENTIFIER "org.dreamblast.local.testcard-selftest")
+  target_compile_definitions(dreamblast-testcard-selftest PRIVATE
+    EXPECTED_BUILD_ID="${Dreamblast_EXPECTED_BUILD_ID}"
+    DB_TESTCARD_HOST=1
+    DB_TESTCARD_GUEST_BYTES=${Dreamblast_TESTCARD_GUEST_BYTES}
+    DB_TESTCARD_GUEST_SHA256="${Dreamblast_TESTCARD_GUEST_SHA256}"
+    DB_TESTCARD_WORK=${Dreamblast_TESTCARD_WORK}
+    DB_HOST_SELFTEST=1)
+  target_link_libraries(dreamblast-testcard-selftest PRIVATE Dreamblast::Core "-framework AppKit" "-framework CoreGraphics" "-framework AudioToolbox")
+  set_target_properties(dreamblast-testcard-selftest PROPERTIES C_STANDARD 17 C_STANDARD_REQUIRED YES C_EXTENSIONS NO OBJC_STANDARD 17 OBJC_STANDARD_REQUIRED YES OBJC_EXTENSIONS NO)
+
+  set(_verify_testcard_script "${CMAKE_CURRENT_BINARY_DIR}/verify-testcard-guest.cmake")
+  file(WRITE "${_verify_testcard_script}"
+"file(SIZE \"${Dreamblast_TESTCARD_GUEST_FILE}\" source_size)
+file(SHA256 \"${Dreamblast_TESTCARD_GUEST_FILE}\" source_sha)
+if(NOT source_size EQUAL ${Dreamblast_TESTCARD_GUEST_BYTES} OR NOT source_sha STREQUAL \"${Dreamblast_TESTCARD_GUEST_SHA256}\")
+  message(FATAL_ERROR \"Test-card guest source changed after descriptor admission\")
+endif()
+file(SIZE \"\${BUNDLE}/Contents/Resources/guest.bin\" bundle_size)
+file(SHA256 \"\${BUNDLE}/Contents/Resources/guest.bin\" bundle_sha)
+if(NOT bundle_size EQUAL ${Dreamblast_TESTCARD_GUEST_BYTES} OR NOT bundle_sha STREQUAL \"${Dreamblast_TESTCARD_GUEST_SHA256}\")
+  message(FATAL_ERROR \"Bundled test-card guest differs from descriptor\")
+endif()
+")
+  add_custom_command(TARGET dreamblast-testcard-host POST_BUILD
+    COMMAND "${CMAKE_COMMAND}" -DBUNDLE=$<TARGET_BUNDLE_DIR:dreamblast-testcard-host> -P "${_verify_testcard_script}"
+    VERBATIM)
+  add_custom_command(TARGET dreamblast-testcard-selftest POST_BUILD
+    COMMAND "${CMAKE_COMMAND}" -DBUNDLE=$<TARGET_BUNDLE_DIR:dreamblast-testcard-selftest> -P "${_verify_testcard_script}"
     VERBATIM)
 endif()

@@ -2,8 +2,8 @@
 #include <stdio.h>
 #include <string.h>
 #define CHECK(c) do { if(!(c)) { fprintf(stderr,"consumer contract: %s\n",#c); return 1; } } while(0)
-_Static_assert(DB_API_REVISION==7U,"Expected experimental source API revision7");
-_Static_assert(DB_PIXEL_FORMAT_RGB555_LE==2 && DB_FRAME_MAX_BYTES==UINT32_C(614400),"Expected the revision 7 video symbols");
+_Static_assert(DB_API_REVISION==8U,"Expected experimental source API revision8");
+_Static_assert(DB_PIXEL_FORMAT_RGB555_LE==2 && DB_FRAME_MAX_BYTES==UINT32_C(614400),"Expected the revision 8 video symbols");
 static int equal(const db_snapshot *a,const db_snapshot *b) {
     for(unsigned i=0U;i<16U;++i) if(a->gpr[i]!=b->gpr[i]) return 0;
     return a->pc==b->pc && a->loaded==b->loaded && a->retired==b->retired &&

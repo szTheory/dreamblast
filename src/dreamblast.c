@@ -46,7 +46,7 @@ static uint8_t *image_bytes(db_machine *machine) {
 }
 
 static size_t image_capacity(const db_machine *machine) {
-    return large_ram(machine) ? (size_t)DB_SCENE_IMAGE_MAX : (size_t)DB_RAM_SIZE;
+    return machine->image_capacity;
 }
 
 static int pvr_register(uint32_t address) {
@@ -244,16 +244,17 @@ static void initialize(db_machine *machine) {
         machine->state.gpr[0] = DB_MAILBOX;
         machine->state.gpr[15] = DB_RAM_BASE + DB_RAM_SIZE - 4U;
     }
-    machine->state.t = 0U;
-    machine->sr = DB_SR_INITIAL & ~UINT32_C(1);
-    machine->pr = machine->program != 0U ? DB_PROGRAM_EXIT : 0U;
+    machine->state.t = machine->boot_t;
+    machine->sr = machine->boot_sr;
+    machine->pr = machine->boot_pr;
     machine->mach = 0U;
     machine->macl = 0U;
-    machine->ssr = machine->spc = machine->sgr = machine->vbr = machine->gbr = 0U;
+    machine->ssr = machine->spc = machine->sgr = machine->gbr = 0U;
+    machine->vbr = machine->boot_vbr;
     machine->expevt = machine->intevt = machine->tra = 0U;
     memset(machine->bank, 0, sizeof(machine->bank));
     memset(machine->fr, 0, sizeof(machine->fr));
-    machine->fpscr = DB_FPSCR_INITIAL;
+    machine->fpscr = machine->boot_fpscr;
     machine->fpul = 0U;
     machine->tmu_tcor = machine->tmu_tcnt = UINT32_MAX;
     machine->tmu_str0 = machine->tmu_tcr = machine->tmu_ipra = machine->tmu_armed = 0U;
@@ -265,14 +266,15 @@ static void initialize(db_machine *machine) {
 db_status db_get_profile(const char *profile_id, db_profile *out) {
     if (profile_id == NULL || out == NULL) return DB_INVALID_ARGUMENT;
     const int video = strcmp(profile_id, DB_VIDEO_PROFILE_ID) == 0;
+    const int elf = strcmp(profile_id, DB_ELF_PROFILE_ID) == 0;
     if (strcmp(profile_id, DB_PROFILE_ID) != 0 &&
         strcmp(profile_id, DB_SCENE_PROFILE_ID) != 0 &&
-        strcmp(profile_id, DB_PROGRAM_PROFILE_ID) != 0 && !video) return DB_UNSUPPORTED;
+        strcmp(profile_id, DB_PROGRAM_PROFILE_ID) != 0 && !video && !elf) return DB_UNSUPPORTED;
 
     db_profile profile = {0};
     profile.id = video ? DB_VIDEO_PROFILE_ID : strcmp(profile_id, DB_SCENE_PROFILE_ID) == 0
         ? DB_SCENE_PROFILE_ID : strcmp(profile_id, DB_PROGRAM_PROFILE_ID) == 0
-        ? DB_PROGRAM_PROFILE_ID : DB_PROFILE_ID;
+        ? DB_PROGRAM_PROFILE_ID : elf ? DB_ELF_PROFILE_ID : DB_PROFILE_ID;
     profile.work_unit = "retired-instruction";
     profile.max_budget = DB_MAX_BUDGET;
     profile.little_endian = 1U;
@@ -286,6 +288,10 @@ db_status db_get_profile(const char *profile_id, db_profile *out) {
         profile.vram_size = DB_SCENE_VRAM_SIZE;
         profile.image_max = DB_SCENE_IMAGE_MAX;
         profile.initial_gpr[15] = DB_SCENE_STACK;
+        profile.initial_sr = DB_SR_INITIAL & ~UINT32_C(1);
+        profile.initial_vbr = 0U;
+        profile.initial_fpscr = DB_FPSCR_INITIAL;
+        profile.initial_pr = 0U;
         /* The video profile declares the Holly vblank interrupt and the synthetic SPG schedule on top of the scene profile. */
         if (video) profile.unsupported = "retail-reset,full-exceptions,cycles,FPU,MMU,caches,other-PVR-registers,3D,timing,firmware,media,full-AICA,full-Maple,persistence,interrupts-other-than-TMU0-and-Holly-vblank,TMU1-2,TOCR,input-capture,retail-timing,cycle-accurate,interrupt-latency,TMU0-time-synthetic,other-P4,SLEEP,user-mode,slot-illegal-exception,exception-reset-state,GBR-DBR-BANK,SPG-time-synthetic,SPG-wrap-declared,Holly-sources-other-than-vblank,interlace-PAL,HBlank,SPG-STATUS-bits-10-31,SPG-reset-values,spurious-INTEVT-0";
     } else if (strcmp(profile.id, DB_PROGRAM_PROFILE_ID) == 0) {
@@ -297,6 +303,23 @@ db_status db_get_profile(const char *profile_id, db_profile *out) {
         profile.stack = DB_PROGRAM_STACK;
         profile.image_max = DB_PROGRAM_IMAGE_MAX;
         profile.initial_gpr[15] = DB_PROGRAM_STACK;
+        profile.initial_sr = DB_SR_INITIAL & ~UINT32_C(1);
+        profile.initial_vbr = 0U;
+        profile.initial_fpscr = DB_FPSCR_INITIAL;
+        profile.initial_pr = DB_PROGRAM_EXIT;
+    } else if (strcmp(profile.id, DB_ELF_PROFILE_ID) == 0) {
+        /* Declared direct-load ELF boot state: no device behavior changes, the loader supplies the entry. */
+        profile.unsupported = "BIOS,loader-state,syscalls,system-instructions,interrupts,timers,caches,P2-stores,P2-register-loads,serial-receive,serial-timing,serial-FIFO,flow-control,FPU,MMU,video,audio,input,media,cycles,retail-reset,full-exceptions,firmware,persistence,declared-boot-state,declared-elf-boot-state,declared-exit-sentinel,instant-transmit-capture,general-ELF,sections-symbols";
+        profile.ram_base = DB_SCENE_RAM_BASE;
+        profile.ram_size = DB_SCENE_RAM_SIZE;
+        profile.entry = DB_PROGRAM_ENTRY;
+        profile.stack = DB_PROGRAM_STACK;
+        profile.image_max = DB_ELF_IMAGE_MAX;
+        profile.initial_gpr[15] = DB_PROGRAM_STACK;
+        profile.initial_sr = DB_SR_INITIAL & ~UINT32_C(1);
+        profile.initial_vbr = 0U;
+        profile.initial_fpscr = DB_ELF_FPSCR_INITIAL;
+        profile.initial_pr = DB_PROGRAM_EXIT;
     } else {
         profile.unsupported = "retail-reset,full-ram-map,full-exceptions,cycles,FPU,MMU,caches,devices,firmware,media,video,audio,input,persistence,snapshots";
         profile.ram_base = DB_RAM_BASE;
@@ -306,6 +329,10 @@ db_status db_get_profile(const char *profile_id, db_profile *out) {
         profile.mailbox = DB_MAILBOX;
         profile.initial_gpr[0] = DB_MAILBOX;
         profile.initial_gpr[15] = profile.stack;
+        profile.initial_sr = DB_SR_INITIAL & ~UINT32_C(1);
+        profile.initial_vbr = 0U;
+        profile.initial_fpscr = DB_FPSCR_INITIAL;
+        profile.initial_pr = 0U;
     }
     *out = profile;
     return DB_OK;
@@ -322,10 +349,17 @@ db_status db_create(const char *profile_id, db_machine **out) {
     if (machine == NULL) return DB_RESOURCE_EXHAUSTED;
     machine->video = strcmp(profile.id, DB_VIDEO_PROFILE_ID) == 0 ? 1U : 0U;
     machine->scene = machine->video != 0U || strcmp(profile.id, DB_SCENE_PROFILE_ID) == 0 ? 1U : 0U;
-    machine->program = strcmp(profile.id, DB_PROGRAM_PROFILE_ID) == 0 ? 1U : 0U;
+    machine->elf = strcmp(profile.id, DB_ELF_PROFILE_ID) == 0 ? 1U : 0U;
+    machine->program = (strcmp(profile.id, DB_PROGRAM_PROFILE_ID) == 0 || machine->elf != 0U) ? 1U : 0U;
+    machine->boot_sr = profile.initial_sr;
+    machine->boot_vbr = profile.initial_vbr;
+    machine->boot_fpscr = profile.initial_fpscr;
+    machine->boot_pr = profile.initial_pr;
+    machine->boot_t = profile.initial_t;
+    machine->image_capacity = large_ram(machine) ? (size_t)profile.image_max : (size_t)DB_RAM_SIZE;
     if (large_ram(machine)) {
         machine->scene_ram = calloc(1U, DB_SCENE_RAM_SIZE);
-        machine->scene_image = calloc(1U, DB_SCENE_IMAGE_MAX);
+        machine->scene_image = calloc(1U, machine->image_capacity);
         if (machine->scene != 0U) {
             machine->scene_vram = calloc(1U, DB_SCENE_VRAM_SIZE);
             machine->scene_sound_ram = calloc(1U, DB_AICA_SOUND_SIZE);
@@ -361,6 +395,9 @@ db_status db_load(db_machine *machine, const uint8_t *bytes, size_t length,
         (address & 1U) != 0U || (entry & 1U) != 0U || length > image_capacity(machine) ||
         !span_contains(address, length, ram_base(machine), ram_size(machine)) ||
         entry < address || (uint64_t)(entry - address) >= (uint64_t)length)
+        return DB_INVALID_ARGUMENT;
+    /* The ELF profile owns [ram_base, ram_base + 0x4000) for the loader; a direct caller cannot fill it. */
+    if (machine->elf != 0U && address < ram_base(machine) + UINT32_C(0x4000))
         return DB_INVALID_ARGUMENT;
 
     initialize(machine);

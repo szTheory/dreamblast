@@ -87,6 +87,11 @@ dbelf_status dbelf_flatten(const uint8_t *elf, size_t elf_length,
         (uint64_t)elf_length - (uint64_t)limits->image_max > DBELF_LENGTH_SLACK)
         return refuse(info, DBELF_TOO_LARGE, capped_length(elf_length));
 
+    /* A file longer than the 32-bit reason field can address is refused before
+     * any offset arithmetic, so the record offset and reason stay representable. */
+    if (elf_length > (size_t)UINT32_MAX)
+        return refuse(info, DBELF_TOO_LARGE, capped_length(elf_length));
+
     if (elf[0] != UINT8_C(0x7f) || elf[1] != (uint8_t)'E' ||
         elf[2] != (uint8_t)'L' || elf[3] != (uint8_t)'F')
         return refuse(info, DBELF_BAD_MAGIC, 0U);
@@ -119,19 +124,24 @@ dbelf_status dbelf_flatten(const uint8_t *elf, size_t elf_length,
     dbelf_plan plan;
     plan.segments = 0U;
     for (uint32_t i = 0U; i < phnum; ++i) {
-        const uint32_t record = phoff + i * DBELF_PHDR_SIZE;
-        const uint32_t type = le32(elf + record);
+        /* The record offset is computed in 64 bits so it cannot wrap; the
+         * length cap above proves it is representable in the reason field. */
+        const uint64_t record_wide =
+            (uint64_t)phoff + (uint64_t)i * (uint64_t)DBELF_PHDR_SIZE;
+        const uint32_t record = (uint32_t)record_wide;
+        const size_t at = (size_t)record_wide;
+        const uint32_t type = le32(elf + at);
         if (type == DBELF_PT_DYNAMIC || type == DBELF_PT_INTERP || type == DBELF_PT_TLS)
             return refuse(info, DBELF_UNSUPPORTED_SEGMENT, record);
         if (type != DBELF_PT_LOAD) continue;
 
-        const uint32_t offset = le32(elf + record + 4U);
-        const uint32_t vaddr = le32(elf + record + 8U);
-        const uint32_t paddr = le32(elf + record + 12U);
-        const uint32_t filesz = le32(elf + record + 16U);
-        const uint32_t memsz = le32(elf + record + 20U);
-        const uint32_t seg_flags = le32(elf + record + 24U);
-        const uint32_t align = le32(elf + record + 28U);
+        const uint32_t offset = le32(elf + at + 4U);
+        const uint32_t vaddr = le32(elf + at + 8U);
+        const uint32_t paddr = le32(elf + at + 12U);
+        const uint32_t filesz = le32(elf + at + 16U);
+        const uint32_t memsz = le32(elf + at + 20U);
+        const uint32_t seg_flags = le32(elf + at + 24U);
+        const uint32_t align = le32(elf + at + 28U);
 
         if ((uint64_t)filesz > (uint64_t)memsz)
             return refuse(info, DBELF_FILESZ_GT_MEMSZ, record);
@@ -207,12 +217,15 @@ dbelf_status dbelf_flatten(const uint8_t *elf, size_t elf_length,
         if (end > max_end) max_end = end;
     }
     const uint64_t span = max_end - min_start;
-    if (span > (uint64_t)limits->image_max) {
+    /* Round up to an even length before the cap check, so the accepted length
+     * never exceeds image_max even when the caller supplies an odd cap. */
+    const uint64_t rounded = (span + 1U) & ~(uint64_t)1U;
+    if (rounded > (uint64_t)limits->image_max) {
         info->reason = DBELF_SPAN_TOO_LARGE;
         info->reason_file_offset = 0U;
         return DBELF_REFUSED;
     }
-    const size_t length = ((size_t)span + 1U) & ~(size_t)1U;
+    const size_t length = (size_t)rounded;
     if (out_capacity < length) {
         info->reason = DBELF_SPAN_TOO_LARGE;
         info->reason_file_offset = 0U;

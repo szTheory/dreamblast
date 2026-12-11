@@ -21,6 +21,12 @@ host_check = importlib.util.module_from_spec(SPEC)
 sys.modules[SPEC.name] = host_check
 SPEC.loader.exec_module(host_check)
 
+PVR_TEST_CARD_CTEST = ("pvr_test_card_provenance", "pvr_test_card_contract")
+PVR_TEST_CARD_SCRIPTS = {
+    "pvr_test_card_provenance": "test_pvr_test_card_fixture.py",
+    "pvr_test_card_contract": "test_pvr_test_card_contract.py",
+}
+
 
 class SceneQualificationGuardTests(unittest.TestCase):
     def test_debug_canonical_reuse_identity_remains_json_serializable(self):
@@ -292,11 +298,12 @@ class SceneQualificationGuardTests(unittest.TestCase):
             "paced_provenance", "paced_mutation_lane", "paced_guest_admission", "paced_encoding_crosscheck",
             "evidence_contract", "vector_contract", "float_vector_contract", "float_model", "float_pins", "float_breadth_pins", "float_guest_provenance", "float_guest_admission", "float_guest_contract",
             "fpu_state", "float_literals", "core_bound",
-            "elf_loader_state", "elf_loader_provenance", "elf_loader_bound", "elf_mutation_lane",
+            "elf_loader_state", "elf_loader_provenance", "elf_loader_bound", "elf_mutation_lane", "elf_consumer_contract",
             "integer_vectors", "float_vectors", "outside_program_contract",
             "outside_program_admission", "serial_capture", "outside_program_run", "outside_program_consumers", "serial_mutation_lane", "float_mutation_lane",
             "linux_portable_contract", "throughput_contract", "holly_provenance", "holly_state", "holly_state_probe", "holly_mutation_lane", "holly_encoding_crosscheck",
             "video_guest_admission", "video_guest_contract", "outside_video_model", "outside_video_run",
+            "pvr_test_card_provenance", "pvr_test_card_contract",
         }
         expected_local = {
             "compiled_guest_admission", "compiled_guest_contract", "interactive_guest_admission", "interactive_guest_contract",
@@ -304,7 +311,7 @@ class SceneQualificationGuardTests(unittest.TestCase):
             "paced_guest_contract", "paced_guest_admission", "paced_encoding_crosscheck", "integer_vectors", "float_vectors",
             "float_guest_admission", "float_guest_contract",
             "outside_program_admission", "outside_program_run", "outside_program_consumers", "holly_encoding_crosscheck",
-            "video_guest_admission", "video_guest_contract", "outside_video_run",
+            "video_guest_admission", "video_guest_contract", "outside_video_run", "elf_consumer_contract",
         }
         expected_portable = {
             "guest_semantics", "api_contract", "cpu_diagnostics", "scene_framebuffer", "cpu_provenance",
@@ -317,11 +324,13 @@ class SceneQualificationGuardTests(unittest.TestCase):
             "paced_provenance", "paced_mutation_lane", "evidence_contract", "vector_contract", "float_vector_contract",
             "float_model", "float_pins", "float_breadth_pins", "float_guest_provenance", "fpu_state", "float_literals", "core_bound", "elf_loader_state", "elf_loader_provenance", "elf_loader_bound", "elf_mutation_lane", "outside_program_contract", "serial_capture", "serial_mutation_lane", "float_mutation_lane",
             "linux_portable_contract", "throughput_contract", "holly_provenance", "holly_state", "holly_state_probe", "holly_mutation_lane", "outside_video_model",
+            "pvr_test_card_provenance", "pvr_test_card_contract",
         }
         self.assertEqual(set(required), expected)
         self.assertEqual(len(required), len(expected), "required CTest inventory must be unique")
-        self.assertEqual(len(expected_portable), 56)
-        self.assertEqual(len(expected_local), 21)
+        self.assertEqual(len(expected), 80)
+        self.assertEqual(len(expected_portable), 58)
+        self.assertEqual(len(expected_local), 22)
         self.assertFalse(expected_portable & expected_local, "the tiers must be disjoint")
         self.assertEqual(expected_portable | expected_local, expected, "the tiers must cover the full inventory")
         for tier in ("portable", "local_toolchain"):
@@ -331,6 +340,11 @@ class SceneQualificationGuardTests(unittest.TestCase):
         cmake = (ROOT / "CMakeLists.txt").read_text(encoding="utf-8")
         self.assertRegex(cmake, r"add_test\(NAME host_driver_contract COMMAND \$\{Python3_EXECUTABLE\} -I \$\{CMAKE_CURRENT_SOURCE_DIR\}/tests/test_host_check\.py\)")
         self.assertRegex(cmake, r"add_test\(NAME scene_qualification_contract COMMAND \$\{Python3_EXECUTABLE\} -I \$\{CMAKE_CURRENT_SOURCE_DIR\}/tests/test_scene_qualification\.py\)")
+        for suite in PVR_TEST_CARD_CTEST:
+            self.assertRegex(cmake, r"add_test\(NAME " + suite +
+                r" COMMAND \$\{Python3_EXECUTABLE\} -I \$\{CMAKE_CURRENT_SOURCE_DIR\}/tests/" +
+                PVR_TEST_CARD_SCRIPTS[suite] + r" \$<TARGET_FILE:db-pvr-testcard>\)")
+        self.assertRegex(cmake, r"set_tests_properties\([^)]*pvr_test_card_provenance[^)]*pvr_test_card_contract[^)]*TIMEOUT [1-9][0-9]*\)")
         self.assertRegex(cmake, r"set_tests_properties\([^)]*host_driver_contract[^)]*scene_qualification_contract[^)]*TIMEOUT [1-9][0-9]*\)")
 
     def test_missing_raw_output_is_refused(self):

@@ -31,7 +31,7 @@ API_REVISION = header_api_revision()
 def verification_source_paths(source_root):
     """One bounded source definition shared by the canonical and measurement drivers."""
     root = Path(source_root)
-    declared = ("CMakeLists.txt", ".github/workflows", "cmake", "include", "src", "tests", "tools", "scripts")
+    declared = ("CMakeLists.txt", ".github/workflows", "cmake", "include", "loader", "src", "tests", "tools", "scripts")
     paths = set()
     for relative in declared:
         candidate = root / relative
@@ -58,13 +58,15 @@ def require_public_text(root):
         raise ValueError("public_text: current public text fails its checks")
 
 def core_source_paths(source_root):
-    """The one derived Core source set: public header, every C source and header under src/, build recipe, package config.
+    """The one derived Core and loader source set: public header, every C source and header under src/ and loader/, build recipe, package config.
 
-    Repository-relative posix paths, sorted by name within src/. Every list that names Core inputs derives from this."""
+    Repository-relative posix paths, sorted by name within each tree. Every list that names Core or loader inputs derives from this."""
     root = Path(source_root)
     sources = sorted(path.relative_to(root).as_posix() for path in (root / "src").iterdir()
         if path.is_file() and path.suffix in (".c", ".h"))
-    return ["include/dreamblast/dreamblast.h"] + sources + ["CMakeLists.txt", "cmake/DreamblastConfig.cmake.in"]
+    loader = sorted(path.relative_to(root).as_posix() for path in (root / "loader").iterdir()
+        if path.is_file() and path.suffix in (".c", ".h"))
+    return ["include/dreamblast/dreamblast.h"] + sources + loader + ["CMakeLists.txt", "cmake/DreamblastConfig.cmake.in"]
 
 def _uint(value, maximum=0xffffffff):
     if type(value) is not int or not 0 <= value <= maximum:
@@ -460,12 +462,12 @@ def delivery_wait_from_environment(environ):
     return float(text)
 
 TESTS_TIMEOUT_ENVIRONMENT = 'DREAMBLAST_TESTS_TIMEOUT_SECONDS'
-TESTS_TIMEOUT_DEFAULT = 180
+TESTS_TIMEOUT_DEFAULT = 240
 TESTS_TIMEOUT_MAXIMUM = 900
 TESTS_STAGES = ('tests', 'tests-portable', 'tests-local')
 
 def tests_timeout_from_environment(environ):
-    """The wall bound of one test stage in seconds: 180 when the variable is unset, otherwise whole seconds in 180..900.
+    """The wall bound of one test stage in seconds: 240 when the variable is unset, otherwise whole seconds in 240..900.
 
     Anything else (empty, signed, decimal, spaced, below the default or above the cap) is refused, so a raised bound
     is always an explicit, bounded and recorded choice and the host default never relaxes by accident."""
@@ -477,11 +479,11 @@ def tests_timeout_from_environment(environ):
     return int(text)
 
 def stage_timeout(name, tests_timeout=TESTS_TIMEOUT_DEFAULT):
-    """The bound of one check stage: only the test stages use the selected bound; every other stage keeps 180 seconds."""
+    """The bound of one check stage: only the test stages use the selected bound; every other stage keeps the default bound."""
     return tests_timeout if name in TESTS_STAGES else TESTS_TIMEOUT_DEFAULT
 
 def validate_tests_timeout(value):
-    """A recorded test-stage bound is a whole number of seconds from 180 to 900 (never a bool, string or float)."""
+    """A recorded test-stage bound is a whole number of seconds from 240 to 900 (never a bool, string or float)."""
     if type(value) is not int or not TESTS_TIMEOUT_DEFAULT <= value <= TESTS_TIMEOUT_MAXIMUM:
         raise ValueError('tests timeout: the recorded bound must be whole seconds from ' + str(TESTS_TIMEOUT_DEFAULT) + ' to ' + str(TESTS_TIMEOUT_MAXIMUM))
     return value
@@ -724,6 +726,14 @@ LEDGER_PINS = (
      'added the outside video model and image run lines, the thirteen outside mutant lines and moved the Holly lane and tier results'),
     ('3d8289c42f1f51ffcbe4278ce620a398d668b552f85261eef614402de82e4e74', 631,
      'registered the four bounded ELF32 loader suites and moved the tier contract counts to 56 portable and 77 total'),
+    ('8db5dfb7d8281abdcb53de24f1b41b53de55b2cc035213296dc87e20c2d9c5a3', 636,
+     'registered the elf_consumer_contract local suite and moved the tier contract counts to 56 portable and 78 total'),
+    ('cb5e4b747ae44a2a69e01cec3327fd373078fc9ee04b8010a02e38b3eef9c074', 659,
+     'registered the pvr test card provenance and contract suites and moved the tier contract counts to 58 portable and 80 total'),
+    ('049ef58ff02a1eacf539c7c19690f004ceec458e60e4c2638d9bd86b3ac9b75c', 661,
+     'fixed the Phase 28 Info findings, added the probe-coordinate and header-profile controls, moved the contract pass line to nine controls and re-pinned the ledger'),
+    ('267abffb2dd7ef404a51024f2abf93ffbbe4448734087a6ba07574cc7c00f3c3', 661,
+     'moved the probe-coordinate and header-profile controls to the portable tier so the canonical portable check requires them'),
 )
 
 def validate_ledger_pin(ledger_bytes, ledger, history=LEDGER_PINS):

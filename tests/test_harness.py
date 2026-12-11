@@ -105,7 +105,7 @@ with tempfile.TemporaryDirectory() as directory:
     build=Path(directory)
     (build/'CMakeCache.txt').write_text('CMAKE_BUILD_TYPE:STRING=Release\nDREAMBLAST_TIER:STRING=full\n')
     (build/'identity-Release.txt').write_text('controlled-identity')
-    (build/'targets-Release.json').write_text(json.dumps({name:str(runner) for name in ('benchmark','runner','archive')}))
+    (build/'targets-Release.json').write_text(json.dumps({name:str(runner) for name in ('benchmark','runner','archive','elf_archive')}))
     def controlled_stage(command,**kwargs):
         return subprocess.CompletedProcess(command,0,'[]' if command[0]=='ctest' else '', '')
     with mock.patch.dict(os.environ,{'DREAMBLAST_BUILD_DIR':str(build),'DREAMBLAST_CONFIG':'Release'}), mock.patch.object(subprocess,'run',side_effect=controlled_stage):
@@ -157,9 +157,9 @@ def controlled_check(tier,*,drop_line=None,custom=True,omit_paced=False,paced_ex
         top=Path(directory)
         build=top/'build'
         (build/'evidence').mkdir(parents=True)
-        for name in ('benchmark','runner','archive'):
+        for name in ('benchmark','runner','archive','elf_archive'):
             (top/(name+'.bin')).write_bytes(name.encode())
-        (build/'targets-Release.json').write_text(json.dumps({name:str(top/(name+'.bin')) for name in ('benchmark','runner','archive')}))
+        (build/'targets-Release.json').write_text(json.dumps({name:str(top/(name+'.bin')) for name in ('benchmark','runner','archive','elf_archive')}))
         (build/'identity-Release.txt').write_text('controlled-identity')
         if custom: (build/'CTestCustom.cmake').write_text(CUSTOM)
         cache=['CMAKE_BUILD_TYPE:STRING=Release','DREAMBLAST_TIER:STRING='+tier]
@@ -271,20 +271,20 @@ assert sorted(report['paced_guest'])==['controls_sha256','image_sha256','manifes
 assert all(key in report for key in ('compiled_guest','interactive_guest','paced_guest','float_guest')) and report['executed']==policy['required']
 assert sorted(report['float_guest'])==['controls_sha256','image_sha256','manifest_sha256','observations'] and len(report['float_guest']['observations'])==24
 assert report['float_guest']['observations']==sorted(case['name'] for case in float_cases_for('controlled-identity'))
-# The test stages carry one bounded, recorded wall bound; every other stage keeps 180 s. The host default is 180 s.
-assert report['tests_timeout_seconds']==180 and all(value==180 for _,value in controlled_check.last_timeouts),controlled_check.last_timeouts
+# The test stages carry one bounded, recorded wall bound; every other stage keeps the same default. The host default is 240 s.
+assert report['tests_timeout_seconds']==240 and all(value==240 for _,value in controlled_check.last_timeouts),controlled_check.last_timeouts
 assert {kind for kind,_ in controlled_check.last_timeouts}=={'configure','build','inventory','tests'}
 code,raised,_=controlled_check('full',tests_timeout='600')
 assert code==0 and raised['tests_timeout_seconds']==600,(code,raised.get('error'))
-assert sorted(set(controlled_check.last_timeouts))==[('build',180),('configure',180),('inventory',180),('tests',600)],controlled_check.last_timeouts
+assert sorted(set(controlled_check.last_timeouts))==[('build',240),('configure',240),('inventory',240),('tests',600)],controlled_check.last_timeouts
 assert [stage['name'] for stage in raised['stages'] if stage['name'].startswith('tests')]==['tests-portable','tests-local']
-for bad in ('90','901','6e2',''):
-    refused_at('tests-timeout-environment-'+(bad or 'empty'),'tests_timeout','must be whole seconds from 180 to 900','portable',guard=('compiled_artifact.py','interactive_guest.py','paced_guest.py','float_guest.py'),tests_timeout=bad)
+for bad in ('90','239','901','6e2',''):
+    refused_at('tests-timeout-environment-'+(bad or 'empty'),'tests_timeout','must be whole seconds from 240 to 900','portable',guard=('compiled_artifact.py','interactive_guest.py','paced_guest.py','float_guest.py'),tests_timeout=bad)
 # Hermetic default: a caller that exports a larger bound (the Linux container does) must not change the default-bound result.
 with mock.patch.dict(os.environ,{'DREAMBLAST_TESTS_TIMEOUT_SECONDS':'600'}):
     code,inherited,_=controlled_check('full')
     assert os.environ['DREAMBLAST_TESTS_TIMEOUT_SECONDS']=='600'
-assert code==0 and inherited['tests_timeout_seconds']==180 and all(value==180 for _,value in controlled_check.last_timeouts),controlled_check.last_timeouts
+assert code==0 and inherited['tests_timeout_seconds']==240 and all(value==240 for _,value in controlled_check.last_timeouts),controlled_check.last_timeouts
 # Each damaged variant is refused where it is damaged: the ledger is consulted, the output cap is required, the paced evidence is
 # required with its three exit codes and eight cases, and the tier validator runs on the finished report.
 line=next(entry for entry in ledger['entries'] if entry['suite']=='system_state')['line']

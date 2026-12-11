@@ -436,7 +436,8 @@ def source_controls(texts):
 
 def api_controls(pins, header_text):
     controls = 0
-    revised = header_text.replace('DB_API_REVISION UINT32_C(%d)' % pins['api']['revision'], 'DB_API_REVISION UINT32_C(8)', 1)
+    revised = header_text.replace('DB_API_REVISION UINT32_C(%d)' % pins['api']['revision'],
+                                  'DB_API_REVISION UINT32_C(%d)' % (pins['api']['revision'] + 1), 1)
     assert revised != header_text, 'control setup: revision text not found'
     controls += must_fail('api_revision', lambda: check_api(pins, revised))
     controls += must_fail('api_header', lambda: check_api(pins, header_text + ' '))

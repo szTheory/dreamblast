@@ -1,0 +1,385 @@
+{
+  "schema": 1,
+  "sources": {
+    "A": {
+      "document": "Renesas SH7750/SH7750S/SH7750R Group Hardware Manual",
+      "number": "R01UH0456EJ0702",
+      "revision": "Rev. 7.02",
+      "role": "primary"
+    },
+    "C": {
+      "document": "Marcus Comstedt, PowerVR register page (pvr.html)",
+      "number": null,
+      "revision": "page last modified 2001-04-25",
+      "role": "community reverse engineering, primary"
+    },
+    "K": {
+      "document": "KallistiOS video.c",
+      "number": null,
+      "revision": "9cb0ce9eb1da814d55d7a069c77188daee61be72",
+      "role": "homebrew SDK, primary"
+    },
+    "E": {
+      "document": "Flycast reios.cpp",
+      "number": null,
+      "revision": null,
+      "role": "emulator corroboration"
+    },
+    "S": {
+      "document": "project declaration",
+      "number": null,
+      "revision": null,
+      "role": "declaration"
+    }
+  },
+  "grades": {
+    "M": "manual statement",
+    "C": "community reverse engineering",
+    "E": "emulator corroboration",
+    "K": "KOS or SDK driver",
+    "S": "declared project model, not a hardware claim"
+  },
+  "rows": [
+    {
+      "id": "p4-tra",
+      "address": "0xFF000020",
+      "width": 32,
+      "access": "rw",
+      "behaviour": "A 32-bit store keeps the written value and a 32-bit load returns it; any other width or a load from another profile faults. The stored value is a declaration, not a manual oracle.",
+      "profiles": ["dreamcast-direct-load-scene"],
+      "citation": {
+        "document": "R01UH0456EJ0702",
+        "number": "R01UH0456EJ0702",
+        "revision": "Rev. 7.02",
+        "section": "5",
+        "table": "Table 5.1",
+        "page": "149",
+        "second_reader_reason": "No second reader was consulted; the entry is author-derived from the cited manual table plus the declared 32-bit store/load model."
+      },
+      "grade": "M",
+      "test": "system_state:tra-value-lo"
+    },
+    {
+      "id": "p4-expevt",
+      "address": "0xFF000024",
+      "width": 32,
+      "access": "rw",
+      "behaviour": "A 32-bit store keeps the written value and a 32-bit load returns it; any other width or a load from another profile faults. The stored value is a declaration, not a manual oracle.",
+      "profiles": ["dreamcast-direct-load-scene"],
+      "citation": {
+        "document": "R01UH0456EJ0702",
+        "number": "R01UH0456EJ0702",
+        "revision": "Rev. 7.02",
+        "section": "5",
+        "table": "Table 5.1",
+        "page": "149",
+        "second_reader_reason": "No second reader was consulted; the entry is author-derived from the cited manual table plus the declared 32-bit store/load model."
+      },
+      "grade": "M",
+      "test": "system_state:expevt-value-lo"
+    },
+    {
+      "id": "p4-intevt",
+      "address": "0xFF000028",
+      "width": 32,
+      "access": "rw",
+      "behaviour": "A 32-bit store keeps the written value and a 32-bit load returns it; any other width or a load from another profile faults. The stored value is a declaration, not a manual oracle.",
+      "profiles": ["dreamcast-direct-load-scene"],
+      "citation": {
+        "document": "R01UH0456EJ0702",
+        "number": "R01UH0456EJ0702",
+        "revision": "Rev. 7.02",
+        "section": "5",
+        "table": "Table 5.1",
+        "page": "149",
+        "second_reader_reason": "No second reader was consulted; the entry is author-derived from the cited manual table plus the declared 32-bit store/load model."
+      },
+      "grade": "M",
+      "test": "system_state:intevt-value-lo"
+    },
+    {
+      "id": "tstr",
+      "address": "0xFFD80004",
+      "width": 8,
+      "access": "rw",
+      "behaviour": "An 8-bit register holding the synthetic TMU start bits; the reset value is 0 and a write with unsupported bits stops with DB_STOP_UNSUPPORTED_OPCODE before changing state.",
+      "profiles": ["dreamcast-direct-load-scene"],
+      "citation": {
+        "document": "R01UH0456EJ0702",
+        "number": "R01UH0456EJ0702",
+        "revision": "Rev. 7.02",
+        "section": "12.1.4 Register Configuration",
+        "table": "Table 12.2",
+        "page": "339",
+        "second_reader_reason": "No second reader was consulted; the entry is author-derived from the cited manual register table plus the declared synthetic timer model."
+      },
+      "grade": "M",
+      "test": "timer_state:tstr-address-width"
+    },
+    {
+      "id": "tcor0",
+      "address": "0xFFD80008",
+      "width": 32,
+      "access": "rw",
+      "behaviour": "A 32-bit TMU reload register holding the last written value; the reset value is 0xFFFFFFFF and the model reloads TCNT0 from it on underflow.",
+      "profiles": ["dreamcast-direct-load-scene"],
+      "citation": {
+        "document": "R01UH0456EJ0702",
+        "number": "R01UH0456EJ0702",
+        "revision": "Rev. 7.02",
+        "section": "12.1.4 Register Configuration",
+        "table": "Table 12.2",
+        "page": "339",
+        "second_reader_reason": "No second reader was consulted; the entry is author-derived from the cited manual register table plus the declared synthetic timer model."
+      },
+      "grade": "M",
+      "test": "timer_state:tcor0-address-width"
+    },
+    {
+      "id": "tcnt0",
+      "address": "0xFFD8000C",
+      "width": 32,
+      "access": "rw",
+      "behaviour": "A 32-bit TMU counter register; the reset value is 0xFFFFFFFF and it counts down once per declared prescaler interval while STR0 is set.",
+      "profiles": ["dreamcast-direct-load-scene"],
+      "citation": {
+        "document": "R01UH0456EJ0702",
+        "number": "R01UH0456EJ0702",
+        "revision": "Rev. 7.02",
+        "section": "12.1.4 Register Configuration",
+        "table": "Table 12.2",
+        "page": "339",
+        "second_reader_reason": "No second reader was consulted; the entry is author-derived from the cited manual register table plus the declared synthetic timer model."
+      },
+      "grade": "M",
+      "test": "timer_state:tcnt0-address-width"
+    },
+    {
+      "id": "tcr0",
+      "address": "0xFFD80010",
+      "width": 16,
+      "access": "rw",
+      "behaviour": "A 16-bit TMU control register carrying UNF, UNIE, CKEG and TPSC; the reset value is 0 and an unsupported bit or prescaler value stops with DB_STOP_UNSUPPORTED_OPCODE before changing state.",
+      "profiles": ["dreamcast-direct-load-scene"],
+      "citation": {
+        "document": "R01UH0456EJ0702",
+        "number": "R01UH0456EJ0702",
+        "revision": "Rev. 7.02",
+        "section": "12.1.4 Register Configuration",
+        "table": "Table 12.2",
+        "page": "339",
+        "second_reader_reason": "No second reader was consulted; the entry is author-derived from the cited manual register table plus the declared synthetic timer model."
+      },
+      "grade": "M",
+      "test": "timer_state:tcr0-address-width"
+    },
+    {
+      "id": "ipra",
+      "address": "0xFFD00004",
+      "width": 16,
+      "access": "rw",
+      "behaviour": "A 16-bit interrupt priority register storing all bits as written; only the TMU0 level nibble in bits 15:12 has an effect and the reset value is 0.",
+      "profiles": ["dreamcast-direct-load-scene"],
+      "citation": {
+        "document": "R01UH0456EJ0702",
+        "number": "R01UH0456EJ0702",
+        "revision": "Rev. 7.02",
+        "section": "19.1.4 Register Configuration",
+        "table": "Table 19.2",
+        "page": "827",
+        "second_reader_reason": "No second reader was consulted; the entry is author-derived from the cited manual register table plus the declared interrupt-priority model."
+      },
+      "grade": "M",
+      "test": "timer_state:ipra_f000"
+    },
+    {
+      "id": "ccr",
+      "address": "0xFF00001C",
+      "width": 32,
+      "access": "w",
+      "behaviour": "A 32-bit store of 0x090D from the uncached alias is accepted and has no other effect because no cache is modelled; the cached alias and any other value are refused. A load is not offered.",
+      "profiles": [
+        "dreamcast-direct-load-program"
+      ],
+      "citation": {
+        "document": "R01UH0456EJ0702",
+        "number": "R01UH0456EJ0702",
+        "revision": "Rev. 7.02",
+        "section": "4.2 (1) Cache Control Register (CCR)",
+        "table": "Table 4.4",
+        "page": "113-116",
+        "second_reader_reason": "No second reader was consulted; the entry is author-derived from the cited manual section plus the declared store-only model."
+      },
+      "grade": "M",
+      "test": "serial_capture:ccr-read"
+    },
+    {
+      "id": "cable-long",
+      "address": "0xFF80002C",
+      "width": 32,
+      "access": "rw",
+      "behaviour": "A 32-bit store is accepted and a 32-bit load returns the last written value, which is 0 after reset; any other width or a load from another profile faults.",
+      "profiles": [
+        "dreamcast-direct-load-video"
+      ],
+      "citation": {
+        "document": "pvr.html",
+        "number": null,
+        "revision": "page last modified 2001-04-25",
+        "section": "A05F802C cable port",
+        "table": null,
+        "page": null,
+        "second_reader_reason": "Community reverse-engineering page only; no second reader was consulted and no hardware measurement was made."
+      },
+      "grade": "C",
+      "test": "holly_state:cable-long-last-written"
+    },
+    {
+      "id": "cable-word",
+      "address": "0xFF800030",
+      "width": 16,
+      "access": "r",
+      "behaviour": "A 16-bit load returns 0 and any store is refused; other widths and a load from another profile fault.",
+      "profiles": [
+        "dreamcast-direct-load-video"
+      ],
+      "citation": {
+        "document": "pvr.html",
+        "number": null,
+        "revision": "page last modified 2001-04-25",
+        "section": "A05F8030 cable port word",
+        "table": null,
+        "page": null,
+        "second_reader_reason": "Community reverse-engineering page only; no second reader was consulted and no hardware measurement was made."
+      },
+      "grade": "C",
+      "test": "holly_state:cable-word-reads-zero"
+    },
+    {
+      "id": "sysinfo",
+      "address": "0x8C0000B0",
+      "width": 32,
+      "access": "r",
+      "behaviour": "The word is zero after load and after reset because RAM starts zeroed; a call through it faults at 0.",
+      "profiles": [
+        "dreamcast-direct-load-elf"
+      ],
+      "citation": {
+        "document": "project declaration",
+        "number": null,
+        "revision": null,
+        "section": "declared ELF boot model",
+        "table": null,
+        "page": null,
+        "second_reader_reason": "Declared project model: the six syscall slots are plain RAM zeroed by load and reset, no device is modelled, and the loader refuses segments in the reserved region."
+      },
+      "grade": "S",
+      "test": "elf_loader_state:sl-sysinfo"
+    },
+    {
+      "id": "romfont",
+      "address": "0x8C0000B4",
+      "width": 32,
+      "access": "r",
+      "behaviour": "The word is zero after load and after reset because RAM starts zeroed; no font device is installed.",
+      "profiles": [
+        "dreamcast-direct-load-elf"
+      ],
+      "citation": {
+        "document": "project declaration",
+        "number": null,
+        "revision": null,
+        "section": "declared ELF boot model",
+        "table": null,
+        "page": null,
+        "second_reader_reason": "Declared project model: the six syscall slots are plain RAM zeroed by load and reset, no device is modelled, and the loader refuses segments in the reserved region."
+      },
+      "grade": "S",
+      "test": "elf_loader_state:sl-romfont"
+    },
+    {
+      "id": "flashrom",
+      "address": "0x8C0000B8",
+      "width": 32,
+      "access": "r",
+      "behaviour": "The word is zero after load and after reset because RAM starts zeroed; no flash device is installed.",
+      "profiles": [
+        "dreamcast-direct-load-elf"
+      ],
+      "citation": {
+        "document": "project declaration",
+        "number": null,
+        "revision": null,
+        "section": "declared ELF boot model",
+        "table": null,
+        "page": null,
+        "second_reader_reason": "Declared project model: the six syscall slots are plain RAM zeroed by load and reset, no device is modelled, and the loader refuses segments in the reserved region."
+      },
+      "grade": "S",
+      "test": "elf_loader_state:sl-flashrom"
+    },
+    {
+      "id": "gd-misc",
+      "address": "0x8C0000BC",
+      "width": 32,
+      "access": "r",
+      "behaviour": "The word is zero after load and after reset because RAM starts zeroed; no GD-ROM device is installed.",
+      "profiles": [
+        "dreamcast-direct-load-elf"
+      ],
+      "citation": {
+        "document": "project declaration",
+        "number": null,
+        "revision": null,
+        "section": "declared ELF boot model",
+        "table": null,
+        "page": null,
+        "second_reader_reason": "Declared project model: the six syscall slots are plain RAM zeroed by load and reset, no device is modelled, and the loader refuses segments in the reserved region."
+      },
+      "grade": "S",
+      "test": "elf_loader_state:sl-gd-misc"
+    },
+    {
+      "id": "gd2",
+      "address": "0x8C0000C0",
+      "width": 32,
+      "access": "r",
+      "behaviour": "The word is zero after load and after reset because RAM starts zeroed; no GD-ROM device is installed.",
+      "profiles": [
+        "dreamcast-direct-load-elf"
+      ],
+      "citation": {
+        "document": "project declaration",
+        "number": null,
+        "revision": null,
+        "section": "declared ELF boot model",
+        "table": null,
+        "page": null,
+        "second_reader_reason": "Declared project model: the six syscall slots are plain RAM zeroed by load and reset, no device is modelled, and the loader refuses segments in the reserved region."
+      },
+      "grade": "S",
+      "test": "elf_loader_state:sl-gd2"
+    },
+    {
+      "id": "menu",
+      "address": "0x8C0000E0",
+      "width": 32,
+      "access": "r",
+      "behaviour": "The word is zero after load and after reset because RAM starts zeroed; no menu or BIOS device is installed.",
+      "profiles": [
+        "dreamcast-direct-load-elf"
+      ],
+      "citation": {
+        "document": "project declaration",
+        "number": null,
+        "revision": null,
+        "section": "declared ELF boot model",
+        "table": null,
+        "page": null,
+        "second_reader_reason": "Declared project model: the six syscall slots are plain RAM zeroed by load and reset, no device is modelled, and the loader refuses segments in the reserved region."
+      },
+      "grade": "S",
+      "test": "elf_loader_state:sl-menu"
+    }
+  ]
+}

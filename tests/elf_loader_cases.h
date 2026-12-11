@@ -403,6 +403,18 @@ static inline size_t elf_case_p_second_image(uint8_t *b, size_t c) {
     return elf_case_build_single(b, c, patches, 3U, 0U);
 }
 
+/* Standard-layout non-empty .bss: the valid 24-byte file-backed text at
+ * ELF_CASE_LOAD_ADDRESS plus a filesz-0, memsz-0x80 PT_LOAD at 0x8C020000. The
+ * 128-byte tail is unwritten, so the flattened span is 0x10080 (65,664) bytes:
+ * larger than the 65,536-byte scene/program capacity and inside the ELF profile's
+ * 131,072-byte window. */
+static inline size_t elf_case_p_std_bss(uint8_t *b, size_t c) {
+    static const elf_seg_spec second = {
+        0x98U, 0x8c020000U, 0x8c020000U, 0U, 0x80U, 6U, 4U
+    };
+    return elf_case_build_pair(b, c, &second, ELF_CASE_ENTRY);
+}
+
 static const elf_positive_case elf_case_positive_rows[] = {
     {"single", elf_case_p_single, ELF_CASE_LOAD_ADDRESS, ELF_CASE_ENTRY, 1U,
      ELF_CASE_FLAGS, ELF_CASE_IMAGE_LENGTH, 0U},

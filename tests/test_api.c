@@ -131,8 +131,8 @@ int main(void) {
     CHECK(db_reset(m) == DB_OK && db_inspect(m, &s) == DB_OK && s.pending_branch == 0U && s.branch_target == 0U && s.retired == 0U);
     CHECK(db_run(m, 3U, &r) == DB_OK && db_inspect(m, &s) == DB_OK && s.gpr[1] == 5U && s.gpr[2] == 11U);
     CHECK(diagnostic_device_faults(m) == 0);
-    /* Revision 7 contract: stop values, the serial drain stub and the three additive video symbols. */
-    CHECK(DB_API_REVISION == 7U && DB_PIXEL_FORMAT_RGB555_LE == 2 && DB_FRAME_MAX_BYTES == UINT32_C(614400) &&
+    /* Revision 8 contract: stop values, the serial drain stub and the three additive video symbols. */
+    CHECK(DB_API_REVISION == 8U && DB_PIXEL_FORMAT_RGB555_LE == 2 && DB_FRAME_MAX_BYTES == UINT32_C(614400) &&
           strcmp(DB_VIDEO_PROFILE_ID, "dreamcast-direct-load-video") == 0 && DB_STOP_AICA_FAULT == 7 && DB_STOP_PROGRAM_RETURN == 8 && DB_STOP_SERIAL_FULL == 9);
     {
         db_serial_snapshot ser = {1U, 2U, 3U, 4U, 5U}; const db_serial_snapshot ser0 = ser; uint8_t sink = 0xa5U;
@@ -146,6 +146,15 @@ int main(void) {
         CHECK(db_load(loaded_scene, guest, sizeof(guest), DB_SCENE_ENTRY, DB_SCENE_ENTRY) == DB_OK);
         CHECK(db_drain_serial(loaded_scene, NULL, 0U, &ser) == DB_UNSUPPORTED && memcmp(&ser, &ser0, sizeof(ser)) == 0);
         db_destroy(loaded_scene);
+        /* The ELF profile shares the program profile's device map, so transmit capture drains. */
+        db_machine *loaded_elf = NULL;
+        CHECK(db_create(DB_ELF_PROFILE_ID, &loaded_elf) == DB_OK);
+        CHECK(db_load(loaded_elf, guest, sizeof(guest), DB_PROGRAM_ENTRY, DB_PROGRAM_ENTRY) == DB_OK);
+        ser = ser0;
+        CHECK(db_drain_serial(loaded_elf, NULL, 0U, &ser) == DB_OK &&
+              ser.copied == 0U && ser.pending == 0U && ser.bit_rate_register == 0U &&
+              ser.start_offset == 0U && ser.end_offset == 0U);
+        db_destroy(loaded_elf);
     }
     db_destroy(m); db_destroy(NULL);
     puts("PASS: api_contract profile, copied ownership, bounded work/access and refusal continuation");

@@ -358,17 +358,17 @@ def envelope_for(check):
 def timeout_controls(tmp, sandbox):
     # The container raises the test stage bound only through the check's own bounded variable, and the outer bound covers it.
     assert 'export DREAMBLAST_TESTS_TIMEOUT_SECONDS=%d\n' % linux.CONTAINER_TESTS_TIMEOUT_SECONDS in linux._CONTAINER_SCRIPT
-    assert 180 <= linux.CONTAINER_TESTS_TIMEOUT_SECONDS <= 900
-    assert linux.CONTAINER_BOUND_SECONDS >= 3 * 180 + linux.CONTAINER_TESTS_TIMEOUT_SECONDS + 60
+    assert 240 <= linux.CONTAINER_TESTS_TIMEOUT_SECONDS <= 900
+    assert linux.CONTAINER_BOUND_SECONDS >= 3 * 240 + linux.CONTAINER_TESTS_TIMEOUT_SECONDS + 60
     assert 'CONTAINER_BOUND_SECONDS' in __import__('inspect').getsource(linux._run)
     report('container-raises-only-the-tests-bound-and-the-outer-bound-covers-it', 'passed')
 
     # The recorded bound is part of the identity check: absent or whole seconds within the check's own range.
     base = {'tier': 'portable', 'outcome': 'failed'}
-    for value in (180, 600, 900):
+    for value in (240, 600, 900):
         linux._check_identity(dict(base, tests_timeout_seconds=value), False)
     linux._check_identity(base, False)
-    for bad in (901, 179, True, '600', 600.0, None):
+    for bad in (901, 239, 179, True, '600', 600.0, None):
         try:
             linux._check_identity(dict(base, tests_timeout_seconds=bad), False)
         except linux.Refusal as error:
@@ -380,9 +380,9 @@ def timeout_controls(tmp, sandbox):
     # A check report without its JUnit file names the stage that stopped, never a bare invalid-evidence code.
     for label, check, code, fragments in (
             ('check-without-junit-records-the-stage-timeout',
-             {'tier': 'portable', 'outcome': 'failed', 'failure_stage': 'tests', 'tests_timeout_seconds': 180,
-              'error': 'TimeoutExpired: Command timed out after 179.99 seconds'},
-             'container_timeout', ('stage tests', '180 s bound', 'no JUnit')),
+             {'tier': 'portable', 'outcome': 'failed', 'failure_stage': 'tests', 'tests_timeout_seconds': 600,
+              'error': 'TimeoutExpired: Command timed out after 599.99 seconds'},
+             'container_timeout', ('stage tests', '600 s bound', 'no JUnit')),
             ('check-without-junit-records-its-failure-stage',
              {'tier': 'portable', 'outcome': 'failed', 'failure_stage': 'build', 'error': 'RuntimeError: build command failed'},
              'invalid_runtime_evidence', ('stage build', 'no JUnit'))):
