@@ -1301,7 +1301,7 @@ static int b5_program_case(const b5_case *test) {
     machine->state.t = 1U;
     machine->sr = UINT32_C(0x400003f0);
     machine->pr = UINT32_C(0x89abcdef);
-    CHECK(db_run(machine, count, &result) == DB_OK);
+    CHECK(db_run(machine, (uint32_t)count, &result) == DB_OK);
     if (result.stop != DB_STOP_BUDGET) report_stop(&result);
     CHECK(result.stop == DB_STOP_BUDGET && result.retired == count && result.cumulative_retired == count);
     CHECK(result.pc == UINT32_C(0x8C010000) + (uint32_t)(2U * count));

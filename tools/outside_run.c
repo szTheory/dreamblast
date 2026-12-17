@@ -242,7 +242,7 @@ int main(int argc, char **argv) {
     db_run_result second = {DB_STOP_BUDGET, 0U, 0U, 0U, 0U, 0U, 0U};
     if ((seen & 64U) != 0U && db_run(machine, then, &second) != DB_OK) { db_destroy(machine); return failure(profile, "run", 3); }
     static uint8_t serial[SERIAL_BUFFER];
-    db_serial_snapshot drained, held;
+    db_serial_snapshot drained = {0}, held;
     const db_status query_status = db_drain_serial(machine, NULL, 0U, &held);
     const db_status serial_status = query_status == DB_OK ? db_drain_serial(machine, serial, sizeof serial, &drained) : query_status;
     if (serial_status != DB_OK && serial_status != DB_UNSUPPORTED) { db_destroy(machine); return failure(profile, "drain", 5); }
