@@ -5,9 +5,12 @@ import copy
 import importlib.util
 import json
 import os
+import signal
+import subprocess
 import sys
 import tempfile
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parent.parent
 SPEC = importlib.util.spec_from_file_location("gcc_torture", ROOT / "tools/gcc_torture.py")
@@ -27,6 +30,42 @@ def expect(image, expected, runner, budget=64, chunk=7):
     require(observed["outcome"] == expected,
             f"expected {expected}, got {observed.get('outcome')}: {observed}")
     return observed
+
+
+def cleanup_group():
+    """Darwin answers EPERM, not ESRCH, for a group holding only unreaped children."""
+    real_killpg = os.killpg
+    for refused in (signal.SIGTERM, signal.SIGKILL):
+        answers = []
+
+        def zombie_once(pgid, sig):
+            if sig == refused and sig not in answers:
+                answers.append(sig)
+                raise PermissionError(1, "Operation not permitted")
+            real_killpg(pgid, sig)
+
+        with mock.patch.object(os, "killpg", zombie_once):
+            try:
+                DRIVER.run_child([sys.executable, "-I", "-c", "print('x' * 4096)"],
+                                 cwd=ROOT, timeout=5, output_limit=16)
+            except DRIVER.Refusal as error:
+                require(error.reason == "harness_output_bound", "cleanup changed the refusal")
+            else:
+                raise AssertionError("output bound was not refused")
+        require(answers == [refused], "cleanup control did not run")
+    sleeper = subprocess.Popen([sys.executable, "-I", "-c", "import time; time.sleep(30)"],
+                               start_new_session=True)
+    try:
+        with mock.patch.object(os, "killpg", side_effect=PermissionError(1, "Operation not permitted")):
+            try:
+                DRIVER._kill_group(sleeper, 0.05)
+            except PermissionError:
+                pass
+            else:
+                raise AssertionError("an unsignalable live group was reported as killed")
+    finally:
+        sleeper.kill()
+        sleeper.wait()
 
 
 def protocol_group(runner):
@@ -54,6 +93,8 @@ def protocol_group(runner):
         require(error.reason == "bad_protocol", "malformed output got the wrong classification")
     else:
         raise AssertionError("malformed output was accepted")
+
+    cleanup_group()
 
     missing = ROOT / "build-p18/gcc/no-such-image.bin"
     refused = DRIVER.run_child([runner, "--image", missing, "--size", "1", "--budget", "1", "--chunk", "1"],

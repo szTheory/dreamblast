@@ -8,6 +8,7 @@ import subprocess
 import sys
 import tempfile
 import xml.etree.ElementTree as ET
+from unittest import mock
 if not __debug__:
     raise RuntimeError('Assertions must be enabled')
 root = Path(__file__).resolve().parent.parent
@@ -39,6 +40,25 @@ child('raise SystemExit(17)')
 child("print('not-json')")
 child("import os; os.write(1,b'x'*65537)",detail='output-limit')
 child("import os; os.write(1,b'x'*40000); os.write(2,b'y'*40000)",detail='output-limit')
+# Darwin answers EPERM for a group holding only exited, unreaped children. One
+# such answer must not replace the verdict; a lasting one must not look like a kill.
+real_killpg=os.killpg
+answers=[]
+def zombie_then_real(pgid,sig):
+    answers.append(sig)
+    if len(answers)==1: raise PermissionError(1,'Operation not permitted')
+    real_killpg(pgid,sig)
+with mock.patch.object(os,'killpg',zombie_then_real):
+    child("import os; os.write(1,b'x'*65537)",detail='output-limit')
+assert len(answers)>=2,answers
+sleeper=subprocess.Popen([sys.executable,'-I','-c','import time; time.sleep(30)'],start_new_session=True)
+try:
+    with mock.patch.object(os,'killpg',side_effect=PermissionError(1,'Operation not permitted')):
+        try: helpers['kill_owned_group'](sleeper,0.05)
+        except PermissionError: pass
+        else: raise AssertionError('an unsignalable live group was reported as killed')
+finally:
+    sleeper.kill(); sleeper.wait()
 verdict=helpers['evaluate'](['/nonexistent-dreamblast-runner'],42,6,identity)
 assert verdict['outcome']=='harness-error'
 record={'schema':1,'status':'match','profile':'dreamcast-direct-load-diagnostic','api_revision':helpers['header_api_revision'](),'build_identity':identity,
@@ -99,7 +119,6 @@ with tempfile.TemporaryDirectory() as temp:
     except ValueError: pass
     else: raise RuntimeError('Duplicate JUnit case accepted')
 assert helpers['evaluate']([str(runner)],42,1000001,identity)['outcome']=='refused'
-from unittest import mock
 driver=runpy.run_path(str(root/'tools/check.py'))
 with tempfile.TemporaryDirectory() as directory:
     build=Path(directory)

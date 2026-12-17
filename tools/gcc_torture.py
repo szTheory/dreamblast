@@ -942,20 +942,39 @@ def run_child(argv, cwd, timeout=CHILD_TIMEOUT, output_limit=MAX_OUTPUT_BYTES):
                                        bytes(streams[process.stdout]), bytes(streams[process.stderr]))
 
 
+def _kill_group(process, timeout=2.0):
+    """SIGKILL the group this child leads.
+
+    Darwin answers EPERM, not ESRCH, while the group holds only exited, unreaped
+    processes: reap ours and ask again. EPERM that outlasts the bound is raised,
+    so a live process that cannot be signalled is never reported as killed."""
+    deadline = time.monotonic() + timeout
+    while True:
+        try:
+            os.killpg(process.pid, signal.SIGKILL)
+            return
+        except ProcessLookupError:
+            return
+        except PermissionError:
+            process.poll()
+            if time.monotonic() >= deadline:
+                raise
+            time.sleep(0.01)
+
+
 def _terminate_group(process):
     try:
         os.killpg(process.pid, signal.SIGTERM)
     except ProcessLookupError:
         return
+    except PermissionError:
+        pass  # Perhaps only unreaped members; reap below and let SIGKILL decide.
     try:
         process.wait(timeout=1)
     except subprocess.TimeoutExpired:
         pass
     # Reap descendants which ignore TERM even if the group leader already exited.
-    try:
-        os.killpg(process.pid, signal.SIGKILL)
-    except ProcessLookupError:
-        pass
+    _kill_group(process)
     try:
         process.wait(timeout=5)
     except subprocess.TimeoutExpired:

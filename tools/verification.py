@@ -142,6 +142,26 @@ def classify(returncode, stdout, stderr, expected, budget, identity, no_progress
     except (ValueError, KeyError, TypeError, RecursionError) as error:
         return {'outcome': 'harness-error', 'detail': 'invalid-record: ' + str(error)}
 
+def kill_owned_group(process, timeout=2.0):
+    """SIGKILL the group this child leads.
+
+    Darwin answers EPERM, not ESRCH, while the group holds only exited, unreaped
+    processes: reap ours and ask again. EPERM that outlasts the bound is raised,
+    so a live process that cannot be signalled is never reported as killed."""
+    deadline = time.monotonic() + timeout
+    while True:
+        try:
+            os.killpg(process.pid, signal.SIGKILL)
+            return
+        except ProcessLookupError:
+            return
+        except PermissionError:
+            process.poll()
+            if time.monotonic() >= deadline:
+                raise
+            time.sleep(0.01)
+
+
 def evaluate(command, expected, budget, identity, timeout=5.0, no_progress_pc=None):
     """POSIX owned-child runner with combined output and monotonic wall bounds."""
     try:
@@ -161,10 +181,7 @@ def evaluate(command, expected, budget, identity, timeout=5.0, no_progress_pc=No
     output = {'stdout': bytearray(), 'stderr': bytearray()}
     deadline = time.monotonic() + timeout
     def terminate():
-        try:
-            os.killpg(process.pid, signal.SIGKILL)
-        except ProcessLookupError:
-            pass
+        kill_owned_group(process)
         process.wait(timeout=2)
     try:
         process = subprocess.Popen(command, stdout=subprocess.PIPE, stderr=subprocess.PIPE, bufsize=0, start_new_session=True)
