@@ -1,4 +1,5 @@
 /build*/
-/.planning/research/.cache/
+# Planning notes are kept privately and never tracked here.
+/.planning
 .DS_Store
 __pycache__/

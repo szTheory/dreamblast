@@ -289,6 +289,32 @@ refuse('workflow-flag-native', 'portable flag placement', check_workflow,
 counted('workflow-flag-placement')
 
 
+# The release cannot publish without the macOS and Windows jobs, and pull requests require one Linux aggregate.
+release = (ROOT / '.github/workflows/release.yml').read_text(encoding='utf-8')
+platforms = (ROOT / '.github/workflows/platforms.yml').read_text(encoding='utf-8')
+
+
+def check_platform_gates(release_text, check_text, platform_text):
+    assert 'uses: ./.github/workflows/platforms.yml' in release_text and re.search(r'(?m)^    needs: platforms$', release_text), \
+        'platform gate: release does not depend on the platform jobs'
+    assert re.search(r'(?m)^  ci-required:\n(?:    .*\n)*?    needs: \[required-fast\]$', check_text), 'platform gate: no Linux aggregate'
+    assert re.search(r'(?m)^    needs: \[changed, macos, windows\]$', platform_text), 'platform gate: a platform job is not gated'
+    assert '[ "$MACOS" = success ] && [ "$WINDOWS" = success ]' in platform_text, 'platform gate: a skipped platform job passes'
+
+
+check_platform_gates(release, workflow, platforms)
+for label, edit in (('release-ungated', (release.replace('    needs: platforms\n', ''), workflow, platforms)),
+                    ('no-aggregate', (release, workflow.replace('  ci-required:', '  other:'), platforms)),
+                    ('windows-ungated', (release, workflow, platforms.replace('needs: [changed, macos, windows]', 'needs: [changed, macos]'))),
+                    ('skip-passes', (release, workflow, platforms.replace('[ "$WINDOWS" = success ]', 'true')))):
+    try:
+        check_platform_gates(*edit)
+    except AssertionError as error:
+        assert 'platform gate' in str(error)
+    else:
+        raise AssertionError('planted platform gate failure passed: ' + label)
+print('CONTROL platform-gates passed')
+
 
 # 11. Cheap first and the cost table. The order and the table are validated on every report, each refusal for its own reason.
 def altered(tier, edit):

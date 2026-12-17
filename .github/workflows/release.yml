@@ -12,7 +12,13 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  platforms:
+    permissions:
+      contents: read
+    uses: ./.github/workflows/platforms.yml
+
   release:
+    needs: platforms
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:

@@ -3,6 +3,10 @@
 The owner selected **Dreamblast** as the name for a Sega Dreamcast emulator.
 Keep this spelling. Name selection is not trademark clearance.
 
+Planning notes are kept privately, mounted at `.planning/`, which this repository
+ignores. A clone without them builds and tests; the steps below need them. Never
+track them, or owner-specific data, in this repository.
+
 Before first GSD kickoff, read `.planning/bootstrap/START-HERE.md`,
 `PROJECT-SEED.md`, `EMULATOR-DNA.md`, `.planning/AUTONOMY.md` and the actual
 `.planning/config.json`. Let the installed GSD workflow create PROJECT.md,

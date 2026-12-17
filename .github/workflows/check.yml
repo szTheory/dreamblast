@@ -53,6 +53,18 @@ jobs:
       # local history and fetched corpus, so it stays in the local canonical check.
       - name: Run the portable suites
         run: ctest --test-dir "$DREAMBLAST_BUILD_DIR" --output-on-failure -E '^vector_contract$'
+  # The one check branch protection requires, so renaming or adding a Linux job
+  # never strands a pull request.
+  ci-required:
+    if: ${{ always() && (github.event_name != 'workflow_dispatch' || inputs.run_checks) }}
+    needs: [required-fast]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Require every Linux job to have passed
+        env:
+          RESULT: ${{ needs.required-fast.result }}
+        run: test "$RESULT" = success
   native-host:
     if: ${{ inputs.run_native_host && vars.DREAMBLAST_NATIVE_CI_ENABLED == 'true' }}
     runs-on: macos-15

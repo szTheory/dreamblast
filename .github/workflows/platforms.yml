@@ -1,0 +1,90 @@
+name: Platform checks
+
+# macOS and Windows are not required on pull requests. They run weekly when main
+# has changed, on demand, on pull requests that change build or platform files,
+# and as part of every release, which cannot publish without them.
+"on":
+  schedule:
+    - cron: '17 5 * * 1'
+  workflow_dispatch:
+  workflow_call:
+  pull_request:
+    branches: [main]
+    paths: ['.github/workflows/platforms.yml', 'CMakeLists.txt', 'cmake/**']
+
+permissions:
+  contents: read
+
+jobs:
+  changed:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      run: ${{ steps.age.outputs.run }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # Only the weekly run skips, and only when main has no commit from the last eight days.
+      - id: age
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ "$GITHUB_EVENT_NAME" = schedule ] && [ -z "$(git log -1 --since='8 days ago' --format=%H)" ]; then
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          fi
+
+  macos:
+    needs: changed
+    if: needs.changed.outputs.run == 'true'
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Configure the portable tier
+        run: cmake -S . -B build -DBUILD_TESTING=ON -DDREAMBLAST_TIER=portable -DCMAKE_BUILD_TYPE=Release
+      - name: Build the portable tier
+        run: cmake --build build --config Release --parallel 3
+      - name: Run the portable suites
+        run: ctest --test-dir build --output-on-failure --no-tests=error -E '^vector_contract$' --parallel 3
+
+  windows:
+    needs: changed
+    if: needs.changed.outputs.run == 'true'
+    runs-on: windows-2025
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Configure the portable tier
+        run: cmake -S . -B build -DBUILD_TESTING=ON -DDREAMBLAST_TIER=portable
+      - name: Build the portable tier
+        run: cmake --build build --config Release --parallel 4
+      - name: Run the portable suites
+        run: ctest --test-dir build -C Release --output-on-failure --no-tests=error -E '^vector_contract$' --parallel 4
+
+  platform-gate:
+    if: always()
+    needs: [changed, macos, windows]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Require every platform job to have passed
+        shell: bash
+        env:
+          CHANGED: ${{ needs.changed.result }}
+          RUN: ${{ needs.changed.outputs.run }}
+          MACOS: ${{ needs.macos.result }}
+          WINDOWS: ${{ needs.windows.result }}
+        run: |
+          set -euo pipefail
+          [ "$CHANGED" = success ]
+          if [ "$RUN" = false ]; then exit 0; fi
+          [ "$MACOS" = success ] && [ "$WINDOWS" = success ]
