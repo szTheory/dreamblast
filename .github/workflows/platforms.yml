@@ -25,12 +25,16 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      # Only the weekly run skips, and only when main has no commit from the last eight days.
+      # Only the weekly run skips, and only when nothing was pushed in the last eight days.
+      # Commit dates are not used: a release snapshot backdates them.
       - id: age
         shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          if [ "$GITHUB_EVENT_NAME" = schedule ] && [ -z "$(git log -1 --since='8 days ago' --format=%H)" ]; then
+          pushed=$(gh api "repos/$GITHUB_REPOSITORY" --jq .pushed_at)
+          if [ "$GITHUB_EVENT_NAME" = schedule ] && [ "$(date -u -d "$pushed" +%s)" -lt "$(date -u -d '8 days ago' +%s)" ]; then
             echo "run=false" >> "$GITHUB_OUTPUT"
           else
             echo "run=true" >> "$GITHUB_OUTPUT"
@@ -59,6 +63,8 @@ jobs:
     runs-on: windows-2025
     timeout-minutes: 20
     steps:
+      # Source digests are over LF bytes.
+      - run: git config --global core.autocrlf false
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
@@ -67,8 +73,9 @@ jobs:
         run: cmake -S . -B build -DBUILD_TESTING=ON -DDREAMBLAST_TIER=portable
       - name: Build the portable tier
         run: cmake --build build --config Release --parallel 4
-      - name: Run the portable suites
-        run: ctest --test-dir build -C Release --output-on-failure --no-tests=error -E '^vector_contract$' --parallel 4
+      # The native C suites only: the Python harnesses use POSIX process calls, and no Windows product ships.
+      - name: Run the native suites
+        run: ctest --test-dir build -C Release --output-on-failure --no-tests=error -R '^(api_contract|cpu_diagnostics|compiled_cpu_support|scene_framebuffer|interactive_devices|audio_counter_boundary|system_state|fpu_state|float_literals|system_state_probe|timer_state_probe|timer_state|holly_state|holly_state_probe|serial_capture|paced_state|elf_loader_state)$' --parallel 4
 
   platform-gate:
     if: always()

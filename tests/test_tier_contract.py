@@ -300,12 +300,20 @@ def check_platform_gates(release_text, check_text, platform_text):
     assert re.search(r'(?m)^  ci-required:\n(?:    .*\n)*?    needs: \[required-fast\]$', check_text), 'platform gate: no Linux aggregate'
     assert re.search(r'(?m)^    needs: \[changed, macos, windows\]$', platform_text), 'platform gate: a platform job is not gated'
     assert '[ "$MACOS" = success ] && [ "$WINDOWS" = success ]' in platform_text, 'platform gate: a skipped platform job passes'
+    assert '[ "$CHANGED" = success ]' in platform_text, 'platform gate: a failed change probe passes'
+    assert 'continue-on-error' not in platform_text + release_text, 'platform gate: a failing job is tolerated'
+    assert not re.search(r'(?m)^  (?:release|publish):\n(?:    .*\n|\n)*?    if:', release_text), 'platform gate: a release job is conditional'
+    assert re.search(r'(?m)^  ci-required:\n(?:    .*\n)*?    if: \$\{\{ always\(\) \}\}$', check_text), 'platform gate: the aggregate can be skipped'
 
 
 check_platform_gates(release, workflow, platforms)
 for label, edit in (('release-ungated', (release.replace('    needs: platforms\n', ''), workflow, platforms)),
                     ('no-aggregate', (release, workflow.replace('  ci-required:', '  other:'), platforms)),
                     ('windows-ungated', (release, workflow, platforms.replace('needs: [changed, macos, windows]', 'needs: [changed, macos]'))),
+                    ('release-conditional', (release.replace('  release:\n', '  release:\n    if: always()\n'), workflow, platforms)),
+                    ('tolerated-failure', (release, workflow, platforms.replace('  windows:\n', '  windows:\n    continue-on-error: true\n'))),
+                    ('probe-ignored', (release, workflow, platforms.replace('[ "$CHANGED" = success ]', 'true'))),
+                    ('aggregate-skippable', (release, workflow.replace('if: ${{ always() }}', 'if: ${{ false }}'), platforms)),
                     ('skip-passes', (release, workflow, platforms.replace('[ "$WINDOWS" = success ]', 'true')))):
     try:
         check_platform_gates(*edit)

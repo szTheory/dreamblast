@@ -56,7 +56,8 @@ jobs:
   # The one check branch protection requires, so renaming or adding a Linux job
   # never strands a pull request.
   ci-required:
-    if: ${{ always() && (github.event_name != 'workflow_dispatch' || inputs.run_checks) }}
+    # Never conditional: GitHub treats a skipped required check as passed.
+    if: ${{ always() }}
     needs: [required-fast]
     runs-on: ubuntu-24.04
     timeout-minutes: 5
