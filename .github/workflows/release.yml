@@ -1,0 +1,130 @@
+name: Release
+
+"on":
+  push:
+    tags: ['v*']
+
+# Least privilege at the workflow level: only the publish job may write.
+permissions:
+  contents: read
+
+# A release must never be cancelled mid-upload; same-tag runs serialise.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  platforms:
+    permissions:
+      contents: read
+    uses: ./.github/workflows/platforms.yml
+
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      # One configure/build inside the pinned ubuntu:22.04 image produces the
+      # library, player and libretro assets and runs the portable suites from the
+      # same build directory. Hosted smoke lane: vector_contract needs the
+      # retained v0.5 corpus and stays in the local canonical check.
+      - name: Build and test the release assets
+        shell: bash
+        run: |
+          set -euo pipefail
+          sh tools/release/container.sh sh -c 'set -eu; tag=$1; sh tools/release/build-release.sh --tag "$tag" --output "$PWD/build-release/out" --build-dir "$PWD/build-release/build" --base-image-id "$DREAMBLAST_BASE_IMAGE_ID" --motion tests/fixtures/sh4/compiled_motion.bin --tests --junit "$PWD/build-release/ctest.xml"' sh "$GITHUB_REF_NAME"
+      - name: Verify the release checksums
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd build-release/out
+          sha256sum -c SHA256SUMS
+      # Run the shipped player self-test before any upload. The player resolves
+      # libSDL2-2.0.so.0 from the runtime; the pinned image carries the
+      # documented SDL2 2.30.11, so the exact tarball bytes are tested there
+      # instead of relying on an unpinned host package.
+      - name: Run the shipped player self-test
+        shell: bash
+        run: |
+          set -euo pipefail
+          sh tools/release/container.sh sh -c 'set -eu; tag=$1; root="dreamblast-player-${tag}-linux-x86_64"; rm -rf build-release/player-check; mkdir -p build-release/player-check; tar -xzf "build-release/out/${root}.tar.gz" -C build-release/player-check; "build-release/player-check/${root}/dreamblast-player" --self-test --image "build-release/player-check/${root}/samples/testcard.bin" --oracle "build-release/player-check/${root}/samples/testcard-frame.bin" --report build-release/player-check/report.json; grep -q "\"status\":\"passed\"" build-release/player-check/report.json; grep -q "\"oracle_match\":true" build-release/player-check/report.json' sh "$GITHUB_REF_NAME"
+      # The public notes say the published SDK tarball boots a disc, so those
+      # exact bytes are unpacked and booted before any upload.
+      - name: Boot a disc with the shipped SDK
+        shell: bash
+        run: |
+          set -euo pipefail
+          sh tools/release/container.sh python3 -I tools/release/check_library.py --assets build-release/out
+      # Same rule for the libretro core: load the .so and .info that will be published.
+      - name: Run the shipped libretro core
+        shell: bash
+        run: |
+          set -euo pipefail
+          sh tools/release/container.sh sh -c 'set -eu; tag=$1; dir=$(mktemp -d); tar -xzf "build-release/out/dreamblast-libretro-${tag}-prerelease-linux-x86_64.tar.gz" -C "$dir"; (cd "$dir" && sha256sum -c SHA256SUMS); python3 -I tools/libretro_harness.py --core "$dir/dreamblast_libretro.so" --stage run --image tests/fixtures/sh4/compiled_motion.bin --expect motion --info "$dir/dreamblast_libretro.info" >"$dir/report.json"; grep -E "\"status\": ?\"passed\"" "$dir/report.json"' sh "$GITHUB_REF_NAME"
+      - name: Upload the release assets
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: release-assets
+          path: build-release/out/*
+          if-no-files-found: error
+          retention-days: 7
+
+  publish:
+    needs: [build, platforms]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Download the release assets
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: release-assets
+          path: dist
+      - name: Verify the downloaded checksums
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd dist
+          sha256sum -c SHA256SUMS
+      - name: Generate the reviewed release notes with exact checksums
+        shell: bash
+        run: |
+          set -euo pipefail
+          sh tools/release/release-notes.sh \
+            --notes "docs/releases/${GITHUB_REF_NAME}.md" \
+            --sums dist/SHA256SUMS \
+            --output "$RUNNER_TEMP/release-notes.md"
+      # Publish all five assets in one step so a re-run converges: update the
+      # same tag's assets with --clobber, otherwise create it with --verify-tag.
+      - name: Create or update the GitHub release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd dist
+          assets=(
+            "dreamblast-${GITHUB_REF_NAME}-linux-x86_64.tar.gz"
+            "dreamblast-player-${GITHUB_REF_NAME}-linux-x86_64.tar.gz"
+            "dreamblast-libretro-${GITHUB_REF_NAME}-prerelease-linux-x86_64.tar.gz"
+            "SHA256SUMS"
+            "BOOT-SCOPE.md"
+          )
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" "${assets[@]}" --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" "${assets[@]}" \
+              --verify-tag \
+              --title "$GITHUB_REF_NAME" \
+              --notes-file "$RUNNER_TEMP/release-notes.md"
+          fi

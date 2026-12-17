@@ -1,0 +1,10 @@
+# Dreamblast original SH-4 mailbox diagnostic v1.
+# Owner-authorized local diagnostic work; public licensing remains undecided.
+# Renesas SH-4 Software Manual Rev.6: MOV 9.57, ADD 7.4, NOP 9.68.
+# R0 is the diagnostic profile's RAM mailbox pointer, not an MMIO service.
+E114 # MOV #20,R1
+E216 # MOV #22,R2
+6313 # MOV R1,R3
+332C # ADD R2,R3
+2032 # MOV.L R3,@R0
+0009 # NOP

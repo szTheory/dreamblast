@@ -1,0 +1,53 @@
+{
+  "behavior": {
+    "bar": {
+      "axis": "vertical",
+      "step_pixels": 2,
+      "step_polls": 60,
+      "x_max": 318,
+      "x_min": 0
+    },
+    "button_probe": {
+      "active_low": true,
+      "neutral": 65535,
+      "x": 0,
+      "y": 238
+    },
+    "format": "RGB565 little-endian",
+    "height": 240,
+    "marker": {
+      "value": 32343,
+      "x": 319,
+      "y": 239
+    },
+    "neutral_color": 2016,
+    "pressed_color": 63488,
+    "stride_bytes": 640,
+    "width": 320
+  },
+  "fixture_id": "dreamblast-original-compiled-motion-v1",
+  "image": {
+    "bss_end": 2348941312,
+    "bss_start": 2348941312,
+    "bytes": 248,
+    "entry": 2348875776,
+    "load": 2348875776,
+    "sha256": "042d6e6420a592b3c7e532127fa14dd52117d185fdb097a94213b527af605df2"
+  },
+  "instruction_evidence": "All loop state is held in function locals, so the linked image has no BSS; ordinary GCC prologue forms retain the qualified Phase 9 instruction semantics.",
+  "profile": "dreamcast-direct-load-scene",
+  "reference": "https://www.renesas.com/en/document/mas/sh-4-software-manual",
+  "rights": {
+    "assets": "none",
+    "code": "original-local-authorized",
+    "generated_binary": "owner-authorized-2026-12-11",
+    "redistribution": "owner-authorized-2026-12-11",
+    "runtime": "none-linked"
+  },
+  "schema": 1,
+  "source_sha256": {
+    "tests/consumer/motion.c": "d689baf167d4efb8c93776c8a8be000318448f5bc6430cc6aa09782acce34465",
+    "tests/fixtures/sh4/compiled.ld": "b6e4c893f461af95acf1dc4fb8ace2050dc79e023b15c6f273eb027d4f9895dd",
+    "tests/fixtures/sh4/compiled_motion.c": "2e5c479b0b14ea8d48904df1f811dc266cf6a2b1ba44592afcfde26a7440150c"
+  }
+}

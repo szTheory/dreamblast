@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "baseline": {"rows": 174, "scene_words": 32708, "program_words": 56074, "diagnostic_words": 14865, "rows_sha256": "a90d2ab53222d5d2cd5cb4a8b300ef973e5635b4050f0f62e5dc1153be3a3b5a", "measured_with": "tools/vectors.py decode_rows and row_profile_coverage over the src/db_cpu.c row table before any breadth row exists"},
+  "batches": {
+    "a": {"rows": 5, "words": 640, "cumulative_rows": 179, "cumulative_scene_words": 33348, "cumulative_program_words": 56714, "cumulative_diagnostic_words": 14865},
+    "b": {"rows": 2, "words": 272, "cumulative_rows": 181, "cumulative_scene_words": 33620, "cumulative_program_words": 56986, "cumulative_diagnostic_words": 14865},
+    "c": {"rows": 1, "words": 256, "cumulative_rows": 182, "cumulative_scene_words": 33876, "cumulative_program_words": 57242, "cumulative_diagnostic_words": 14865}
+  },
+  "rows": [
+    {"batch": "a", "label": "fcmp", "mask": "0xF00E", "match": "0xF004", "variant_mask": "0x0001", "profiles": ["DB_ROW_PROGRAM", "DB_ROW_SCENE"], "op": "DB_OP_FPU", "words": 512, "forms": [{"name": "FCMP/EQ", "extra": "0x0000", "asm": "FCMP/EQ FR{m},FR{n}", "n_role": "fpr_left", "m_role": "fpr_right"}, {"name": "FCMP/GT", "extra": "0x0001", "asm": "FCMP/GT FR{m},FR{n}", "n_role": "fpr_left", "m_role": "fpr_right"}]},
+    {"batch": "a", "label": "fsts-flds", "mask": "0xF0EF", "match": "0xF00D", "variant_mask": "0x0010", "profiles": ["DB_ROW_PROGRAM", "DB_ROW_SCENE"], "op": "DB_OP_FPU", "words": 32, "forms": [{"name": "FSTS", "extra": "0x0000", "asm": "FSTS FPUL,FR{n}", "n_role": "fpr_dest", "m_role": "fixed"}, {"name": "FLDS", "extra": "0x0010", "asm": "FLDS FR{n},FPUL", "n_role": "fpr_source", "m_role": "fixed"}]},
+    {"batch": "a", "label": "float-ftrc", "mask": "0xF0EF", "match": "0xF02D", "variant_mask": "0x0010", "profiles": ["DB_ROW_PROGRAM", "DB_ROW_SCENE"], "op": "DB_OP_FPU", "words": 32, "forms": [{"name": "FLOAT", "extra": "0x0000", "asm": "FLOAT FPUL,FR{n}", "n_role": "fpr_dest", "m_role": "fixed"}, {"name": "FTRC", "extra": "0x0010", "asm": "FTRC FR{n},FPUL", "n_role": "fpr_source", "m_role": "fixed"}]},
+    {"batch": "a", "label": "fneg-fabs", "mask": "0xF0EF", "match": "0xF04D", "variant_mask": "0x0010", "profiles": ["DB_ROW_PROGRAM", "DB_ROW_SCENE"], "op": "DB_OP_FPU", "words": 32, "forms": [{"name": "FNEG", "extra": "0x0000", "asm": "FNEG FR{n}", "n_role": "fpr_dest_and_source", "m_role": "fixed"}, {"name": "FABS", "extra": "0x0010", "asm": "FABS FR{n}", "n_role": "fpr_dest_and_source", "m_role": "fixed"}]},
+    {"batch": "a", "label": "fldi", "mask": "0xF0EF", "match": "0xF08D", "variant_mask": "0x0010", "profiles": ["DB_ROW_PROGRAM", "DB_ROW_SCENE"], "op": "DB_OP_FPU", "words": 32, "forms": [{"name": "FLDI0", "extra": "0x0000", "asm": "FLDI0 FR{n}", "n_role": "fpr_dest", "m_role": "fixed"}, {"name": "FLDI1", "extra": "0x0010", "asm": "FLDI1 FR{n}", "n_role": "fpr_dest", "m_role": "fixed"}]},
+    {"batch": "b", "label": "fdiv", "mask": "0xF00F", "match": "0xF003", "variant_mask": "0x0000", "profiles": ["DB_ROW_PROGRAM", "DB_ROW_SCENE"], "op": "DB_OP_FPU", "words": 256, "forms": [{"name": "FDIV", "extra": "0x0000", "asm": "FDIV FR{m},FR{n}", "n_role": "fpr_dest_and_left", "m_role": "fpr_right"}]},
+    {"batch": "b", "label": "fsqrt", "mask": "0xF0FF", "match": "0xF06D", "variant_mask": "0x0000", "profiles": ["DB_ROW_PROGRAM", "DB_ROW_SCENE"], "op": "DB_OP_FPU", "words": 16, "forms": [{"name": "FSQRT", "extra": "0x0000", "asm": "FSQRT FR{n}", "n_role": "fpr_dest_and_source", "m_role": "fixed"}]},
+    {"batch": "c", "label": "fmac", "mask": "0xF00F", "match": "0xF00E", "variant_mask": "0x0000", "profiles": ["DB_ROW_PROGRAM", "DB_ROW_SCENE"], "op": "DB_OP_FPU", "words": 256, "forms": [{"name": "FMAC", "extra": "0x0000", "asm": "FMAC FR0,FR{m},FR{n}", "n_role": "fpr_dest_and_addend", "m_role": "fpr_multiplier"}]}
+  ],
+  "words": [
+    {"asm": "FDIV FR1,FR0", "row": "fdiv", "form": "FDIV", "word": "0xF013", "n": 0, "m": 1, "n_reg": "FR0", "m_reg": "FR1"},
+    {"asm": "FCMP/EQ FR1,FR0", "row": "fcmp", "form": "FCMP/EQ", "word": "0xF014", "n": 0, "m": 1, "n_reg": "FR0", "m_reg": "FR1"},
+    {"asm": "FCMP/GT FR1,FR0", "row": "fcmp", "form": "FCMP/GT", "word": "0xF015", "n": 0, "m": 1, "n_reg": "FR0", "m_reg": "FR1"},
+    {"asm": "FMAC FR0,FR1,FR2", "row": "fmac", "form": "FMAC", "word": "0xF21E", "n": 2, "m": 1, "n_reg": "FR2", "m_reg": "FR1"},
+    {"asm": "FSTS FPUL,FR3", "row": "fsts-flds", "form": "FSTS", "word": "0xF30D", "n": 3, "m": null, "n_reg": "FR3", "m_reg": null},
+    {"asm": "FLDS FR3,FPUL", "row": "fsts-flds", "form": "FLDS", "word": "0xF31D", "n": 3, "m": null, "n_reg": "FR3", "m_reg": null},
+    {"asm": "FLOAT FPUL,FR3", "row": "float-ftrc", "form": "FLOAT", "word": "0xF32D", "n": 3, "m": null, "n_reg": "FR3", "m_reg": null},
+    {"asm": "FTRC FR3,FPUL", "row": "float-ftrc", "form": "FTRC", "word": "0xF33D", "n": 3, "m": null, "n_reg": "FR3", "m_reg": null},
+    {"asm": "FNEG FR3", "row": "fneg-fabs", "form": "FNEG", "word": "0xF34D", "n": 3, "m": null, "n_reg": "FR3", "m_reg": null},
+    {"asm": "FABS FR3", "row": "fneg-fabs", "form": "FABS", "word": "0xF35D", "n": 3, "m": null, "n_reg": "FR3", "m_reg": null},
+    {"asm": "FSQRT FR3", "row": "fsqrt", "form": "FSQRT", "word": "0xF36D", "n": 3, "m": null, "n_reg": "FR3", "m_reg": null},
+    {"asm": "FLDI0 FR3", "row": "fldi", "form": "FLDI0", "word": "0xF38D", "n": 3, "m": null, "n_reg": "FR3", "m_reg": null},
+    {"asm": "FLDI1 FR3", "row": "fldi", "form": "FLDI1", "word": "0xF39D", "n": 3, "m": null, "n_reg": "FR3", "m_reg": null},
+    {"asm": "FDIV FR0,FR1", "row": "fdiv", "form": "FDIV", "word": "0xF103", "n": 1, "m": 0, "n_reg": "FR1", "m_reg": "FR0", "swapped_control_for": "0xF013"},
+    {"asm": "FCMP/GT FR0,FR1", "row": "fcmp", "form": "FCMP/GT", "word": "0xF105", "n": 1, "m": 0, "n_reg": "FR1", "m_reg": "FR0", "swapped_control_for": "0xF015"},
+    {"asm": "FMAC FR0,FR2,FR1", "row": "fmac", "form": "FMAC", "word": "0xF12E", "n": 1, "m": 2, "n_reg": "FR1", "m_reg": "FR2", "swapped_control_for": "0xF21E"}
+  ]
+}

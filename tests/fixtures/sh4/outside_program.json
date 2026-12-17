@@ -1,0 +1,64 @@
+{
+  "id": "outside-program-serial-example-v1",
+  "page": {
+    "observed_date": "2026-12-01",
+    "observed_sha256": "b0a7058c254311f7c709e7e6b09390c16a3d6eccefa3dd1a534971427fcfedf0",
+    "required_phrases": [
+      "is in the Public Domain",
+      "no copyright claim",
+      "no license that restricts its usage"
+    ],
+    "url": "https://mc.pp.se/dc/sw.html"
+  },
+  "recipe": {
+    "as_flags": [
+      "-little"
+    ],
+    "ld_flags": [
+      "-EL",
+      "-Ttext",
+      "0x8c010000"
+    ],
+    "objcopy_flags": [
+      "-O",
+      "binary",
+      "-j",
+      ".text"
+    ]
+  },
+  "rights": {
+    "basis": "The author's page says the example is in the public domain, with no copyright claim and no license that restricts its usage. The hash pin identifies the bytes that were reviewed; it does not authenticate the author.",
+    "committed_content": "none: only size, hashes, this quote and the recipe are recorded",
+    "legal_effect": "unknown in every jurisdiction",
+    "observed_date": "2026-12-01",
+    "owner_approval_date": "2026-12-01"
+  },
+  "schema": 1,
+  "source": {
+    "name": "serial.s",
+    "sha256": "268dc470ce9b9c0d6eb87001c354159d84fb74d1af86def7afc0d2415ac872f6",
+    "sha256_prefix": "268dc470",
+    "sha256_suffix": "72f6",
+    "size": 3365,
+    "url": "https://mc.pp.se/dc/files/serial.s"
+  },
+  "text": {
+    "sha256": "1c91915db3fadcbe9030eaceb61e9d728c9ea22886b815af099b71c312a3c2d9",
+    "size": 448
+  },
+  "toolchain": {
+    "binutils_version": "2.47",
+    "target": "sh-elf",
+    "tools": {
+      "as": {
+        "sha256": "98c6f42b026e386526e10b528cd932e510052e6747a20c788bd48edaf15ad3d0"
+      },
+      "ld": {
+        "sha256": "0f83f58c07dc87aa52057167c4434dd338c73543d63aa15ad71f03b45329d6a6"
+      },
+      "objcopy": {
+        "sha256": "2e4f5755ebcef645e7e8cbf56109faa6788da06a65b6cbe032b67b3af6cd514c"
+      }
+    }
+  }
+}

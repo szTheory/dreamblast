@@ -1,0 +1,116 @@
+name: Dreamblast diagnostic checks
+"on":
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      run_checks:
+        description: Run the approved two-profile diagnostic check
+        required: true
+        default: false
+        type: boolean
+      run_native_host:
+        description: Run the optional macOS AppKit and Audio Queue qualification
+        required: true
+        default: false
+        type: boolean
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  required-fast:
+    if: ${{ github.event_name != 'workflow_dispatch' || inputs.run_checks }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: gcc-release
+            compiler: gcc
+            build_type: Release
+            sanitizers: "OFF"
+            player: "ON"
+          - name: clang-sanitizers
+            compiler: clang
+            build_type: Debug
+            sanitizers: "ON"
+            player: "OFF"
+    env:
+      DREAMBLAST_BUILD_DIR: build-${{ matrix.name }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      # The contract scripts need no build and fail the job first; the same scripts
+      # run again in the portable suites below.
+      - name: Run the cheap contract scripts
+        run: python3 -I tests/test_evidence_contract.py --group public && python3 -I tests/test_evidence_contract.py --group release && python3 -I tests/test_core_bound.py && python3 -I tests/test_loader_bound.py && python3 -I tests/test_linux_portable.py && python3 -I tests/test_tier_contract.py && python3 -I tests/test_scene_qualification.py
+      # The player is the only SDL2 consumer and the only package install; the
+      # sanitizer cell installs nothing and still builds the libretro core.
+      - name: Install SDL2 for the player
+        if: matrix.player == 'ON'
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libsdl2-dev
+      - name: Configure the portable tier
+        run: cmake -S . -B "$DREAMBLAST_BUILD_DIR" -DBUILD_TESTING=ON -DDREAMBLAST_TIER=portable -DCMAKE_C_COMPILER=${{ matrix.compiler }} -DCMAKE_BUILD_TYPE=${{ matrix.build_type }} -DDREAMBLAST_SANITIZERS=${{ matrix.sanitizers }} -DDREAMBLAST_PLAYER=${{ matrix.player }} -DDREAMBLAST_LIBRETRO=ON
+      - name: Build the portable tier
+        run: cmake --build "$DREAMBLAST_BUILD_DIR" --config ${{ matrix.build_type }} --parallel ${{ matrix.name == 'gcc-release' && 4 || 2 }}
+      # Cheap first: the synthetic disc suites run seconds after the build, and the same
+      # suites run again in the full portable run below, which stays the single source of truth.
+      - name: Run the disc boot lane (synthetic discs)
+        run: ctest --test-dir "$DREAMBLAST_BUILD_DIR" --output-on-failure --no-tests=error -R '^disc_' --parallel ${{ matrix.name == 'gcc-release' && 4 || 2 }}
+      # Hosted smoke lane: the v0.5 integer-breadth vector_contract needs the retained
+      # local history and fetched corpus, so it stays in the local canonical check.
+      - name: Run the portable suites (hosted smoke lane, not Deck qualification)
+        run: ctest --test-dir "$DREAMBLAST_BUILD_DIR" --output-on-failure --no-tests=error -E '^vector_contract$' --parallel ${{ matrix.name == 'gcc-release' && 4 || 2 }} --output-junit "$RUNNER_TEMP/ctest-${{ matrix.name }}.xml"
+      # The suite step keeps its own exit status; this always-on step only
+      # publishes counts and timings and never masks a real failure.
+      - name: Summarize the JUnit results
+        if: always()
+        run: GITHUB_MATRIX_NAME="${{ matrix.name }}" python3 -I tools/ci/junit_summary.py "$RUNNER_TEMP/ctest-${{ matrix.name }}.xml" >> "$GITHUB_STEP_SUMMARY"
+      - name: Run the player headless self-test
+        if: matrix.player == 'ON'
+        run: |
+          set -euo pipefail
+          python3 -I tools/encode_pvr_test_card.py --source tests/test_pvr_test_card.c --case case_pvr_test_card_words --output "$DREAMBLAST_BUILD_DIR/testcard.bin"
+          python3 -I tools/test_card_oracle.py --spec tests/fixtures/sh4/test_card_pattern.json --output "$DREAMBLAST_BUILD_DIR/testcard-frame.bin"
+          "$DREAMBLAST_BUILD_DIR/tools/linux/dreamblast-player" --self-test --image "$DREAMBLAST_BUILD_DIR/testcard.bin" --oracle "$DREAMBLAST_BUILD_DIR/testcard-frame.bin" --report "$DREAMBLAST_BUILD_DIR/selftest-report.json"
+          python3 -I -c "import json, os; d = json.load(open(os.path.join(os.environ['DREAMBLAST_BUILD_DIR'], 'selftest-report.json'))); assert d['status'] == 'passed' and d['oracle_match'] is True"
+      # The sanitizer cell still compiles the core, but loading an ASan-instrumented
+      # shared object through Python ctypes is unreliable, so the run stays here.
+      - name: Run the libretro motion smoke
+        if: matrix.player == 'ON'
+        run: |
+          set -euo pipefail
+          python3 -I tools/libretro_harness.py --core "$DREAMBLAST_BUILD_DIR/libretro/dreamblast_libretro.so" --stage run --image tests/fixtures/sh4/compiled_motion.bin --expect motion --info "$DREAMBLAST_BUILD_DIR/libretro/dreamblast_libretro.info" | python3 -I -c "import json, sys; d = json.load(sys.stdin); assert d['status'] == 'passed'"
+  # The one check branch protection requires, so renaming or adding a Linux job
+  # never strands a pull request.
+  ci-required:
+    # Never conditional: GitHub treats a skipped required check as passed.
+    if: ${{ always() }}
+    needs: [required-fast]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Require every Linux job to have passed
+        env:
+          RESULT: ${{ needs.required-fast.result }}
+        run: test "$RESULT" = success
+  native-host:
+    if: ${{ inputs.run_native_host && vars.DREAMBLAST_NATIVE_CI_ENABLED == 'true' }}
+    runs-on: macos-15
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # Requires CMake and Python, foreground AppKit/LaunchServices, and real Audio Queue callback support; runner label does not guarantee these.
+      - name: Native AppKit and Audio Queue qualification
+        run: python3 -I tools/check_host.py --stage all --build-dir build

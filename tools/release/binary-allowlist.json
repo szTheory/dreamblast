@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "entries": [
+    {
+      "path": "tests/fixtures/sh4/compiled_motion.bin",
+      "sha256": "042d6e6420a592b3c7e532127fa14dd52117d185fdb097a94213b527af605df2",
+      "rights": "tests/fixtures/sh4/compiled_motion.json#rights"
+    },
+    {
+      "path": "test-motion.bin",
+      "sha256": "042d6e6420a592b3c7e532127fa14dd52117d185fdb097a94213b527af605df2",
+      "rights": "tests/fixtures/sh4/compiled_motion.json#rights"
+    },
+    {
+      "path": "samples/testcard.bin",
+      "sha256": "50580e9066287ee5f337f7392f0bb1ebd2a8b333280030c7a221590161d07fc1",
+      "rights": "tests/fixtures/sh4/pvr_test_card.json#rights"
+    },
+    {
+      "path": "samples/testcard-frame.bin",
+      "sha256": "2b74b7d8c318ca7fef8a4692e9df1e56de7086ea8db0cff2f06fab55a4433c7e",
+      "rights": "tests/fixtures/sh4/pvr_test_card.json#rights"
+    }
+  ]
+}

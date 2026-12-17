@@ -1,0 +1,310 @@
+{
+  "schema": 1,
+  "fixture_id": "dreamblast-sh4-float-literals-v1",
+  "generated_by": "tools/float_guest.py literals from tools/float_model.py (exact rational reference)",
+  "differing_pairs": [
+    {
+      "op": "add",
+      "operands": [
+        "0x3fdc167e",
+        "0x338427df"
+      ],
+      "toward_zero": "0x3fdc167e",
+      "nearest": "0x3fdc167f"
+    },
+    {
+      "op": "mul",
+      "operands": [
+        "0x3fe51c2c",
+        "0x3faa96f5"
+      ],
+      "toward_zero": "0x4018abce",
+      "nearest": "0x4018abcf"
+    },
+    {
+      "op": "div",
+      "operands": [
+        "0x4114b925",
+        "0x40e8d5c7"
+      ],
+      "toward_zero": "0x3fa38511",
+      "nearest": "0x3fa38512"
+    },
+    {
+      "op": "sqrt",
+      "operands": [
+        "0x3fc29912"
+      ],
+      "toward_zero": "0x3f9dd30a",
+      "nearest": "0x3f9dd30b"
+    },
+    {
+      "op": "fmac",
+      "operands": [
+        "0x3fa1fb04",
+        "0x3f8991f1",
+        "0xbf99384d"
+      ],
+      "toward_zero": "0x3e26f864",
+      "nearest": "0x3e26f865"
+    },
+    {
+      "op": "float",
+      "operands": [
+        "0x01000003"
+      ],
+      "toward_zero": "0x4b800001",
+      "nearest": "0x4b800002"
+    },
+    {
+      "op": "contraction",
+      "operands": [
+        "0x3fd53459",
+        "0x3fcde795",
+        "0xc030f1af"
+      ],
+      "toward_zero": "0xbdaebcc0",
+      "nearest": "0xbdaebca0"
+    }
+  ],
+  "oracle": {
+    "rounding_phases": 3,
+    "fpscr_phase_values": [
+      "0x00040000",
+      "0x00040001",
+      "0x00040000"
+    ],
+    "tile_size": 16,
+    "frame_base": "0xa5000000",
+    "row_pixels": 320,
+    "background_rgb565": "0x0000",
+    "tiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "size": 16,
+        "source": "nearest.add",
+        "source_address": "0x8c030010",
+        "half": "low",
+        "rgb565": "0x167f"
+      },
+      {
+        "x": 16,
+        "y": 0,
+        "size": 16,
+        "source": "nearest.mul",
+        "source_address": "0x8c030018",
+        "half": "low",
+        "rgb565": "0xabcf"
+      },
+      {
+        "x": 32,
+        "y": 0,
+        "size": 16,
+        "source": "toward_zero.add",
+        "source_address": "0x8c03001c",
+        "half": "low",
+        "rgb565": "0x167e"
+      },
+      {
+        "x": 48,
+        "y": 0,
+        "size": 16,
+        "source": "toward_zero.mul",
+        "source_address": "0x8c030024",
+        "half": "low",
+        "rgb565": "0xabce"
+      }
+    ],
+    "results": [
+      {
+        "phase": "nearest",
+        "fpscr": "0x00040000",
+        "results": {
+          "add": {
+            "address": "0x8c030010",
+            "bits": "0x3fdc167f",
+            "operands": [
+              "0x3fdc167e",
+              "0x338427df"
+            ]
+          },
+          "sub": {
+            "address": "0x8c030014",
+            "bits": "0x3fdc167d",
+            "operands": [
+              "0x3fdc167e",
+              "0x338427df"
+            ]
+          },
+          "mul": {
+            "address": "0x8c030018",
+            "bits": "0x4018abcf",
+            "operands": [
+              "0x3fe51c2c",
+              "0x3faa96f5"
+            ]
+          },
+          "div": {
+            "address": "0x8c03003c",
+            "bits": "0x3fa38512",
+            "operands": [
+              "0x4114b925",
+              "0x40e8d5c7"
+            ]
+          },
+          "sqrt": {
+            "address": "0x8c030040",
+            "bits": "0x3f9dd30b",
+            "operands": [
+              "0x3fc29912"
+            ]
+          },
+          "fmac": {
+            "address": "0x8c030044",
+            "bits": "0x3e26f865",
+            "operands": [
+              "0x3fa1fb04",
+              "0x3f8991f1",
+              "0xbf99384d"
+            ]
+          },
+          "float": {
+            "address": "0x8c030048",
+            "bits": "0x4b800002",
+            "operands": [
+              "0x01000003"
+            ]
+          },
+          "contraction": {
+            "address": "0x8c03004c",
+            "bits": "0xbdaebca0",
+            "operands": [
+              "0x3fd53459",
+              "0x3fcde795",
+              "0xc030f1af"
+            ]
+          },
+          "ftrc": {
+            "address": "0x8c030050",
+            "bits": "0xfffff09f",
+            "operands": [
+              "0xc57615fd"
+            ]
+          },
+          "fneg": {
+            "address": "0x8c030054",
+            "bits": "0xc000ead7",
+            "operands": [
+              "0x4000ead7"
+            ]
+          },
+          "fabs": {
+            "address": "0x8c030058",
+            "bits": "0x412b11e5",
+            "operands": [
+              "0xc12b11e5"
+            ]
+          },
+          "compare": {
+            "address": "0x8c03005c",
+            "bits": "0x00000035",
+            "operands": [
+              "0x41074b9c",
+              "0x407abf58"
+            ]
+          },
+          "bits": {
+            "address": "0x8c030060",
+            "bits": "0x3fb4a5f3",
+            "operands": [
+              "0x3fb4a5f3"
+            ]
+          }
+        }
+      },
+      {
+        "phase": "toward_zero",
+        "fpscr": "0x00040001",
+        "results": {
+          "add": {
+            "address": "0x8c03001c",
+            "bits": "0x3fdc167e",
+            "operands": [
+              "0x3fdc167e",
+              "0x338427df"
+            ]
+          },
+          "sub": {
+            "address": "0x8c030020",
+            "bits": "0x3fdc167d",
+            "operands": [
+              "0x3fdc167e",
+              "0x338427df"
+            ]
+          },
+          "mul": {
+            "address": "0x8c030024",
+            "bits": "0x4018abce",
+            "operands": [
+              "0x3fe51c2c",
+              "0x3faa96f5"
+            ]
+          },
+          "div": {
+            "address": "0x8c030028",
+            "bits": "0x3fa38511",
+            "operands": [
+              "0x4114b925",
+              "0x40e8d5c7"
+            ]
+          },
+          "sqrt": {
+            "address": "0x8c03002c",
+            "bits": "0x3f9dd30a",
+            "operands": [
+              "0x3fc29912"
+            ]
+          },
+          "fmac": {
+            "address": "0x8c030030",
+            "bits": "0x3e26f864",
+            "operands": [
+              "0x3fa1fb04",
+              "0x3f8991f1",
+              "0xbf99384d"
+            ]
+          },
+          "float": {
+            "address": "0x8c030034",
+            "bits": "0x4b800001",
+            "operands": [
+              "0x01000003"
+            ]
+          },
+          "contraction": {
+            "address": "0x8c030038",
+            "bits": "0xbdaebcc0",
+            "operands": [
+              "0x3fd53459",
+              "0x3fcde795",
+              "0xc030f1af"
+            ]
+          }
+        }
+      }
+    ],
+    "completion_address": "0x8c030000",
+    "completion_value": "0xc0170001",
+    "max_retired": 16384,
+    "retired": 4710
+  },
+  "derivation": {
+    "operands": "chosen by a deterministic search over the model for operands whose results differ between round to nearest and round toward zero, whose low halfwords are nonzero, pairwise different and at least 0x1000",
+    "results": "each result is the model output for the stated operands, mode and flush after rounding, never read from a Core",
+    "tiles": "each tile colour is the low halfword (the first two bytes in the little-endian store) of the named stored result, so the guest needs no float-to-integer conversion",
+    "fpscr": "H'00040000 is round to nearest with denormal flush and H'00040001 is round toward zero with denormal flush",
+    "max_retired": "a preamble of at most 217 listing words (offsets 0x000 to 0x1b0, including the conditional compare path) plus four tile loops of 16 rows by 16 pixels at 4 instructions per pixel and about 6 per row, 4 x 16 x 70 = 4480, so about 4700 in all; the consumer counts exactly 4710 and the oracle pins that count; doubled about 9400, rounded up to the power of two 16384, which is therefore kept as the bound",
+    "retired": "the number of retired instructions from reset until the completion word shows, counted by stepping the reviewed image one instruction at a time; a change of the guest path length must change this pin on purpose"
+  }
+}
