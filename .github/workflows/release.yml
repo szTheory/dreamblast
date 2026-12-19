@@ -1,0 +1,174 @@
+name: Release
+
+"on":
+  push:
+    tags: ['v*']
+  # A rehearsal runs the whole job graph without a tag; only a tag push publishes.
+  workflow_dispatch:
+
+# Least privilege at the workflow level: only the publish job may write.
+permissions:
+  contents: read
+
+# A release must never be cancelled mid-upload; same-tag runs serialise.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  platforms:
+    permissions:
+      contents: read
+    uses: ./.github/workflows/platforms.yml
+
+  # The check workflow, including the clang-sanitizers cell of required-fast.
+  checks:
+    permissions:
+      contents: read
+    uses: ./.github/workflows/check.yml
+
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      # One tag for every later step: the pushed tag, or the project tag when a
+      # rehearsal runs on a branch (build-release.sh accepts only the project tag).
+      - name: Resolve the release tag
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ "$GITHUB_REF_TYPE" = tag ]; then
+            tag=$GITHUB_REF_NAME
+          else
+            REPO_ROOT=$PWD
+            . tools/release/version.sh
+            tag=$DB_TAG
+          fi
+          echo "RELEASE_TAG=$tag" >> "$GITHUB_ENV"
+      # One configure/build inside the pinned ubuntu:22.04 image produces the
+      # library, player and libretro assets and runs the portable suites from the
+      # same build directory. Hosted smoke lane: vector_contract needs the
+      # retained v0.5 corpus and stays in the local canonical check.
+      - name: Build and test the release assets
+        shell: bash
+        run: |
+          set -euo pipefail
+          sh tools/release/container.sh sh -c 'set -eu; tag=$1; sh tools/release/build-release.sh --tag "$tag" --output "$PWD/build-release/out" --build-dir "$PWD/build-release/build" --base-image-id "$DREAMBLAST_BASE_IMAGE_ID" --motion tests/fixtures/sh4/compiled_motion.bin --tests --junit "$PWD/build-release/ctest.xml"' sh "$RELEASE_TAG"
+      - name: Verify the release checksums
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd build-release/out
+          sha256sum -c SHA256SUMS
+      # Run the shipped player self-test before any upload. The player resolves
+      # libSDL2-2.0.so.0 from the runtime; the pinned image carries the
+      # documented SDL2 2.30.11, so the exact tarball bytes are tested there
+      # instead of relying on an unpinned host package.
+      - name: Run the shipped player self-test
+        shell: bash
+        run: |
+          set -euo pipefail
+          sh tools/release/container.sh sh -c 'set -eu; tag=$1; root="dreamblast-player-${tag}-linux-x86_64"; rm -rf build-release/player-check; mkdir -p build-release/player-check; tar -xzf "build-release/out/${root}.tar.gz" -C build-release/player-check; "build-release/player-check/${root}/dreamblast-player" --self-test --image "build-release/player-check/${root}/samples/testcard.bin" --oracle "build-release/player-check/${root}/samples/testcard-frame.bin" --report build-release/player-check/report.json; grep -q "\"status\":\"passed\"" build-release/player-check/report.json; grep -q "\"oracle_match\":true" build-release/player-check/report.json' sh "$RELEASE_TAG"
+      # The public notes say the published SDK tarball boots a disc, so those
+      # exact bytes are unpacked and booted before any upload.
+      - name: Boot a disc with the shipped SDK
+        shell: bash
+        run: |
+          set -euo pipefail
+          sh tools/release/container.sh python3 -I tools/release/check_library.py --assets build-release/out
+      # Same rule for the libretro core: load the .so and .info that will be published.
+      - name: Run the shipped libretro core
+        shell: bash
+        run: |
+          set -euo pipefail
+          sh tools/release/container.sh sh -c 'set -eu; tag=$1; dir=$(mktemp -d); tar -xzf "build-release/out/dreamblast-libretro-${tag}-prerelease-linux-x86_64.tar.gz" -C "$dir"; (cd "$dir" && sha256sum -c SHA256SUMS); for stage in run input admission disc; do set -- --core "$dir/dreamblast_libretro.so" --stage "$stage" --image tests/fixtures/sh4/compiled_motion.bin --info "$dir/dreamblast_libretro.info" --budget-seconds 120; if [ "$stage" = run ]; then set -- "$@" --expect motion; fi; timeout 180 python3 -I tools/libretro_harness.py "$@" >"$dir/report-$stage.json"; grep -E "\"status\": ?\"passed\"" "$dir/report-$stage.json"; done' sh "$RELEASE_TAG"
+      - name: Upload the release assets
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: release-assets
+          path: build-release/out/*
+          if-no-files-found: error
+          retention-days: 7
+
+  publish:
+    needs: [build, platforms, checks]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      # One tag for every later step: the pushed tag, or the project tag when a
+      # rehearsal runs on a branch (build-release.sh accepts only the project tag).
+      - name: Resolve the release tag
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ "$GITHUB_REF_TYPE" = tag ]; then
+            tag=$GITHUB_REF_NAME
+          else
+            REPO_ROOT=$PWD
+            . tools/release/version.sh
+            tag=$DB_TAG
+          fi
+          echo "RELEASE_TAG=$tag" >> "$GITHUB_ENV"
+      - name: Download the release assets
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: release-assets
+          path: dist
+      - name: Verify the downloaded checksums
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd dist
+          sha256sum -c SHA256SUMS
+      - name: Check the release asset set
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I tools/release/check_assets.py --assets dist
+      - name: Generate the reviewed release notes with exact checksums
+        shell: bash
+        run: |
+          set -euo pipefail
+          sh tools/release/release-notes.sh \
+            --notes "docs/releases/${RELEASE_TAG}.md" \
+            --sums dist/SHA256SUMS \
+            --output "$RUNNER_TEMP/release-notes.md"
+      # Publish every checked asset in one step so a re-run converges: update the
+      # same tag's assets with --clobber, otherwise create it with --verify-tag.
+      # The names come from the SHA256SUMS that the set check accepted, so the
+      # uploaded set is the checked set plus the checksum file itself.
+      - name: Rehearsal publishes nothing
+        if: ${{ !(github.event_name == 'push' && github.ref_type == 'tag') }}
+        shell: bash
+        run: echo "A rehearsal creates or updates no GitHub release."
+      - name: Create or update the GitHub release
+        if: github.event_name == 'push' && github.ref_type == 'tag'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd dist
+          mapfile -t assets < <(sed -n 's/^[0-9a-f]\{64\} [ *]//p' SHA256SUMS)
+          [ "${#assets[@]}" -gt 0 ] || { echo "release: SHA256SUMS names no asset" >&2; exit 1; }
+          assets+=(SHA256SUMS)
+          if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
+            gh release upload "$RELEASE_TAG" "${assets[@]}" --clobber
+          else
+            gh release create "$RELEASE_TAG" "${assets[@]}" \
+              --verify-tag \
+              --title "$RELEASE_TAG" \
+              --notes-file "$RUNNER_TEMP/release-notes.md"
+          fi

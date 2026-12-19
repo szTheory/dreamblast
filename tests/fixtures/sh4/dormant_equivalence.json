@@ -1,0 +1,517 @@
+{
+  "schema": 1,
+  "label": "regression evidence captured from the pre-change Core; not an independent oracle",
+  "captured_with": {
+    "core_source": "src/dreamblast.c",
+    "core_source_sha256": "96cd7fb0dc56c28d54f30a7130045aed0b19ffaa42434051eaf3d6274e88bd1d",
+    "header": "include/dreamblast/dreamblast.h",
+    "header_sha256": "85dbfdc317fb0c47d54535246da0e463213385fd7d40b67934bbc542c895ffb4"
+  },
+  "programs": [
+    {
+      "id": "scene_framebuffer.two_page",
+      "group": "words",
+      "tier": "portable",
+      "source": "tests/test_scene_framebuffer.c",
+      "encoder": "tools/encode_scene_fixture.py",
+      "case": "case_two_page_guest_words",
+      "profile": "scene",
+      "load": 2348875776,
+      "entry": 2348875776,
+      "budget": 614440,
+      "steps": 614440,
+      "input_schedule": [],
+      "audio_frames": 0,
+      "image_bytes": 172,
+      "image_sha256": "55f318bccd7ccb7fb8c0f40ee6c2fd48f2061cd035a7d4e791f52c2dd76fa912",
+      "expected": [
+        "obs mode=bulk stop=0 requested=614440 retired=614440 cumulative=614440 pc=8c010058 fault=00000000 opcode=0009 gpr=a05f8050,00040000,00000000,0001c6d6,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,8cfffffc snap_pc=8c010058 loaded=1 snap_retired=614440 t=1 pending=0 target=00000000 ram=2dad07db59a3e38a vram=8a86bd699cdcbdfd sound=7ab6a128b6a22325 pvr=00000005,00000009,00040000,0013bc9f maple=00000000,00000000,00000000,00000000 aica=e7d16c6b24f5c8f5 fb=0:c36b898790a4ee6a:262144:153609:614440 pcm=-",
+        "obs mode=step stop=0 requested=1 retired=1 cumulative=614440 pc=8c010058 fault=00000000 opcode=0009 gpr=a05f8050,00040000,00000000,0001c6d6,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,8cfffffc snap_pc=8c010058 loaded=1 snap_retired=614440 t=1 pending=0 target=00000000 ram=2dad07db59a3e38a vram=8a86bd699cdcbdfd sound=7ab6a128b6a22325 pvr=00000005,00000009,00040000,0013bc9f maple=00000000,00000000,00000000,00000000 aica=e7d16c6b24f5c8f5 fb=0:c36b898790a4ee6a:262144:153609:614440 pcm=-"
+      ]
+    },
+    {
+      "id": "scene_framebuffer.pvr_setup",
+      "group": "words",
+      "tier": "portable",
+      "source": "tests/test_scene_framebuffer.c",
+      "encoder": "tools/encode_scene_fixture.py",
+      "case": "case_pvr_setup_words",
+      "profile": "scene",
+      "load": 2348875776,
+      "entry": 2348875776,
+      "budget": 64,
+      "steps": 64,
+      "input_schedule": [],
+      "audio_frames": 0,
+      "image_bytes": 56,
+      "image_sha256": "b747699f4771485d8e618d1f670e5c1478cf44b7ac5b264c90c337934aaa8790",
+      "expected": [
+        "obs mode=bulk stop=1 requested=64 retired=12 cumulative=12 pc=8c010018 fault=00000000 opcode=8044 gpr=a05f8050,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,8cfffffc snap_pc=8c010018 loaded=1 snap_retired=12 t=0 pending=0 target=00000000 ram=c0c45afd90cc2f93 vram=637a2df54e222325 sound=7ab6a128b6a22325 pvr=00000005,00000009,00000000,0013bc9f maple=00000000,00000000,00000000,00000000 aica=e7d16c6b24f5c8f5 fb=0:1100fdb97cd50325:0:4:12 pcm=-",
+        "obs mode=step stop=1 requested=1 retired=0 cumulative=12 pc=8c010018 fault=00000000 opcode=8044 gpr=a05f8050,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,8cfffffc snap_pc=8c010018 loaded=1 snap_retired=12 t=0 pending=0 target=00000000 ram=c0c45afd90cc2f93 vram=637a2df54e222325 sound=7ab6a128b6a22325 pvr=00000005,00000009,00000000,0013bc9f maple=00000000,00000000,00000000,00000000 aica=e7d16c6b24f5c8f5 fb=0:1100fdb97cd50325:0:4:12 pcm=-"
+      ]
+    },
+    {
+      "id": "interactive_devices.guest",
+      "group": "words",
+      "tier": "portable",
+      "source": "tests/test_interactive_devices.c",
+      "encoder": "tools/encode_interactive_fixture.py",
+      "case": "case_interactive_guest_words",
+      "profile": "scene",
+      "load": 2348875776,
+      "entry": 2348875776,
+      "budget": 3000,
+      "steps": 3000,
+      "input_schedule": [
+        {
+          "at": 0,
+          "buttons": 0,
+          "right_trigger": 0,
+          "left_trigger": 0,
+          "stick_x": 128,
+          "stick_y": 128
+        },
+        {
+          "at": 700,
+          "buttons": 4,
+          "right_trigger": 18,
+          "left_trigger": 231,
+          "stick_x": 53,
+          "stick_y": 193
+        }
+      ],
+      "audio_frames": 256,
+      "image_bytes": 484,
+      "image_sha256": "0c5b37780d23a3facda1e374508569818337db3ae19244419d47f57a73b48007",
+      "expected": [
+        "obs mode=bulk stop=0 requested=2300 retired=2300 cumulative=3000 pc=8c0100f4 fault=00000000 opcode=7002 gpr=a500aa8a,0000f800,0000000c,0000000c,00000260,a05f6c18,00000001,a0700024,00000f00,00000000,8c800008,00000000,00000000,00000000,00000000,8cfffffc snap_pc=8c0100f4 loaded=1 snap_retired=3000 t=0 pending=0 target=00000000 ram=f88a37d457862cb0 vram=14dfa557dcf17b25 sound=1b57747b4d12f565 pvr=00000005,00000009,00000000,0013bc9f maple=0c700000,00000000,00000001,00000001 aica=f447ac7a830ac1cc fb=0:75553df624a45b25:0:585:3000 pcm=256:a1ac4727486ff865:0:256",
+        "obs mode=step stop=0 requested=1 retired=1 cumulative=3000 pc=8c0100f4 fault=00000000 opcode=7002 gpr=a500aa8a,0000f800,0000000c,0000000c,00000260,a05f6c18,00000001,a0700024,00000f00,00000000,8c800008,00000000,00000000,00000000,00000000,8cfffffc snap_pc=8c0100f4 loaded=1 snap_retired=3000 t=0 pending=0 target=00000000 ram=f88a37d457862cb0 vram=14dfa557dcf17b25 sound=1b57747b4d12f565 pvr=00000005,00000009,00000000,0013bc9f maple=0c700000,00000000,00000001,00000001 aica=f447ac7a830ac1cc fb=0:75553df624a45b25:0:585:3000 pcm=256:a1ac4727486ff865:0:256"
+      ]
+    },
+    {
+      "id": "compiled_cpu.literal",
+      "group": "words",
+      "tier": "portable",
+      "source": "tests/test_compiled_cpu.c",
+      "encoder": null,
+      "case": "literal",
+      "profile": "scene",
+      "load": 2348875776,
+      "entry": 2348875776,
+      "budget": 64,
+      "steps": 64,
+      "input_schedule": [],
+      "audio_frames": 0,
+      "image_bytes": 10,
+      "image_sha256": "789122a97422dae1848e590a9f723eafb69caaca500b89d7346ee4453cddc92b",
+      "expected": [
+        "obs mode=bulk stop=1 requested=64 retired=4 cumulative=4 pc=8c010008 fault=00000000 opcode=8001 gpr=00000000,ffff8001,ffff8001,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,8cfffffc snap_pc=8c010008 loaded=1 snap_retired=4 t=0 pending=0 target=00000000 ram=26815eff4b233e55 vram=637a2df54e222325 sound=7ab6a128b6a22325 pvr=00000000,00000000,00000000,00000000 maple=00000000,00000000,00000000,00000000 aica=e7d16c6b24f5c8f5 fb=5 pcm=-",
+        "obs mode=step stop=1 requested=1 retired=0 cumulative=4 pc=8c010008 fault=00000000 opcode=8001 gpr=00000000,ffff8001,ffff8001,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,8cfffffc snap_pc=8c010008 loaded=1 snap_retired=4 t=0 pending=0 target=00000000 ram=26815eff4b233e55 vram=637a2df54e222325 sound=7ab6a128b6a22325 pvr=00000000,00000000,00000000,00000000 maple=00000000,00000000,00000000,00000000 aica=e7d16c6b24f5c8f5 fb=5 pcm=-"
+      ]
+    },
+    {
+      "id": "compiled_cpu.tst",
+      "group": "words",
+      "tier": "portable",
+      "source": "tests/test_compiled_cpu.c",
+      "encoder": null,
+      "case": "tst",
+      "profile": "scene",
+      "load": 2348875776,
+      "entry": 2348875776,
+      "budget": 64,
+      "steps": 64,
+      "input_schedule": [],
+      "audio_frames": 0,
+      "image_bytes": 8,
+      "image_sha256": "04047b8a35f44215166821da9480117b64f2b27466dda7ad718db9690bc672b1",
+      "expected": [
+        "obs mode=bulk stop=1 requested=64 retired=4 cumulative=4 pc=8c010008 fault=00000000 opcode=0000 gpr=ffffff80,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,8cfffffc snap_pc=8c010008 loaded=1 snap_retired=4 t=1 pending=0 target=00000000 ram=b27fa4834ae49d04 vram=637a2df54e222325 sound=7ab6a128b6a22325 pvr=00000000,00000000,00000000,00000000 maple=00000000,00000000,00000000,00000000 aica=e7d16c6b24f5c8f5 fb=5 pcm=-",
+        "obs mode=step stop=1 requested=1 retired=0 cumulative=4 pc=8c010008 fault=00000000 opcode=0000 gpr=ffffff80,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,8cfffffc snap_pc=8c010008 loaded=1 snap_retired=4 t=1 pending=0 target=00000000 ram=b27fa4834ae49d04 vram=637a2df54e222325 sound=7ab6a128b6a22325 pvr=00000000,00000000,00000000,00000000 maple=00000000,00000000,00000000,00000000 aica=e7d16c6b24f5c8f5 fb=5 pcm=-"
+      ]
+    },
+    {
+      "id": "compiled_cpu.bt",
+      "group": "words",
+      "tier": "portable",
+      "source": "tests/test_compiled_cpu.c",
+      "encoder": null,
+      "case": "bt",
+      "profile": "scene",
+      "load": 2348875776,
+      "entry": 2348875776,
+      "budget": 64,
+      "steps": 64,
+      "input_schedule": [],
+      "audio_frames": 0,
+      "image_bytes": 12,
+      "image_sha256": "0dbb14c0d9c318ea267bb54aefff1be4d2567520dbdc7a72c6b201037b164bd8",
+      "expected": [
+        "obs mode=bulk stop=1 requested=64 retired=4 cumulative=4 pc=8c01000c fault=00000000 opcode=0000 gpr=00000000,00000000,0000000b,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,8cfffffc snap_pc=8c01000c loaded=1 snap_retired=4 t=1 pending=0 target=00000000 ram=bcc91195f1ba8870 vram=637a2df54e222325 sound=7ab6a128b6a22325 pvr=00000000,00000000,00000000,00000000 maple=00000000,00000000,00000000,00000000 aica=e7d16c6b24f5c8f5 fb=5 pcm=-",
+        "obs mode=step stop=1 requested=1 retired=0 cumulative=4 pc=8c01000c fault=00000000 opcode=0000 gpr=00000000,00000000,0000000b,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,8cfffffc snap_pc=8c01000c loaded=1 snap_retired=4 t=1 pending=0 target=00000000 ram=bcc91195f1ba8870 vram=637a2df54e222325 sound=7ab6a128b6a22325 pvr=00000000,00000000,00000000,00000000 maple=00000000,00000000,00000000,00000000 aica=e7d16c6b24f5c8f5 fb=5 pcm=-"
+      ]
+    },
+    {
+      "id": "compiled_cpu.bt_not",
+      "group": "words",
+      "tier": "portable",
+      "source": "tests/test_compiled_cpu.c",
+      "encoder": null,
+      "case": "bt_not",
+      "profile": "scene",
+      "load": 2348875776,
+      "entry": 2348875776,
+      "budget": 64,
+      "steps": 64,
+      "input_schedule": [],
+      "audio_frames": 0,
+      "image_bytes": 8,
+      "image_sha256": "4a8a75d33ff5078eca73e660b24c09676ed402e2a9db1b9d63a08132b240efac",
+      "expected": [
+        "obs mode=bulk stop=1 requested=64 retired=4 cumulative=4 pc=8c010008 fault=00000000 opcode=0000 gpr=ffffff80,00000007,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,8cfffffc snap_pc=8c010008 loaded=1 snap_retired=4 t=0 pending=0 target=00000000 ram=9c49536859bd2c43 vram=637a2df54e222325 sound=7ab6a128b6a22325 pvr=00000000,00000000,00000000,00000000 maple=00000000,00000000,00000000,00000000 aica=e7d16c6b24f5c8f5 fb=5 pcm=-",
+        "obs mode=step stop=1 requested=1 retired=0 cumulative=4 pc=8c010008 fault=00000000 opcode=0000 gpr=ffffff80,00000007,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,8cfffffc snap_pc=8c010008 loaded=1 snap_retired=4 t=0 pending=0 target=00000000 ram=9c49536859bd2c43 vram=637a2df54e222325 sound=7ab6a128b6a22325 pvr=00000000,00000000,00000000,00000000 maple=00000000,00000000,00000000,00000000 aica=e7d16c6b24f5c8f5 fb=5 pcm=-"
+      ]
+    },
+    {
+      "id": "compiled_cpu.bt_min",
+      "group": "words",
+      "tier": "portable",
+      "source": "tests/test_compiled_cpu.c",
+      "encoder": null,
+      "case": "bt_min",
+      "profile": "scene",
+      "load": 2348875776,
+      "entry": 2348875776,
+      "budget": 64,
+      "steps": 64,
+      "input_schedule": [],
+      "audio_frames": 0,
+      "image_bytes": 4,
+      "image_sha256": "1a9a7d62daeab46fb4347c12800001c8f4a53a00e9cfa820d3ce41e82af094d0",
+      "expected": [
+        "obs mode=bulk stop=1 requested=64 retired=2 cumulative=2 pc=8c00ff06 fault=00000000 opcode=0000 gpr=00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,8cfffffc snap_pc=8c00ff06 loaded=1 snap_retired=2 t=1 pending=0 target=00000000 ram=dfb61c44953b7cf2 vram=637a2df54e222325 sound=7ab6a128b6a22325 pvr=00000000,00000000,00000000,00000000 maple=00000000,00000000,00000000,00000000 aica=e7d16c6b24f5c8f5 fb=5 pcm=-",
+        "obs mode=step stop=1 requested=1 retired=0 cumulative=2 pc=8c00ff06 fault=00000000 opcode=0000 gpr=00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,8cfffffc snap_pc=8c00ff06 loaded=1 snap_retired=2 t=1 pending=0 target=00000000 ram=dfb61c44953b7cf2 vram=637a2df54e222325 sound=7ab6a128b6a22325 pvr=00000000,00000000,00000000,00000000 maple=00000000,00000000,00000000,00000000 aica=e7d16c6b24f5c8f5 fb=5 pcm=-"
+      ]
+    },
+    {
+      "id": "compiled_cpu.bt_max",
+      "group": "words",
+      "tier": "portable",
+      "source": "tests/test_compiled_cpu.c",
+      "encoder": null,
+      "case": "bt_max",
+      "profile": "scene",
+      "load": 2348875776,
+      "entry": 2348875776,
+      "budget": 64,
+      "steps": 64,
+      "input_schedule": [],
+      "audio_frames": 0,
+      "image_bytes": 4,
+      "image_sha256": "fd3a5d86b13cfd525922da6fc92c5460a37cf9da0157c68057f5fde98bf9548c",
+      "expected": [
+        "obs mode=bulk stop=1 requested=64 retired=2 cumulative=2 pc=8c010104 fault=00000000 opcode=0000 gpr=00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,8cfffffc snap_pc=8c010104 loaded=1 snap_retired=2 t=1 pending=0 target=00000000 ram=d54a8fa00309edc5 vram=637a2df54e222325 sound=7ab6a128b6a22325 pvr=00000000,00000000,00000000,00000000 maple=00000000,00000000,00000000,00000000 aica=e7d16c6b24f5c8f5 fb=5 pcm=-",
+        "obs mode=step stop=1 requested=1 retired=0 cumulative=2 pc=8c010104 fault=00000000 opcode=0000 gpr=00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,8cfffffc snap_pc=8c010104 loaded=1 snap_retired=2 t=1 pending=0 target=00000000 ram=d54a8fa00309edc5 vram=637a2df54e222325 sound=7ab6a128b6a22325 pvr=00000000,00000000,00000000,00000000 maple=00000000,00000000,00000000,00000000 aica=e7d16c6b24f5c8f5 fb=5 pcm=-"
+      ]
+    },
+    {
+      "id": "compiled_cpu.bfs",
+      "group": "words",
+      "tier": "portable",
+      "source": "tests/test_compiled_cpu.c",
+      "encoder": null,
+      "case": "bfs",
+      "profile": "scene",
+      "load": 2348875776,
+      "entry": 2348875776,
+      "budget": 64,
+      "steps": 64,
+      "input_schedule": [],
+      "audio_frames": 0,
+      "image_bytes": 12,
+      "image_sha256": "77e203b14aaa1edfbe3ec1fdea61217689715f09d40fbd428e8292e8e2500bcc",
+      "expected": [
+        "obs mode=bulk stop=1 requested=64 retired=5 cumulative=5 pc=8c01000c fault=00000000 opcode=0000 gpr=00000001,00000000,0000000b,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,8cfffffc snap_pc=8c01000c loaded=1 snap_retired=5 t=1 pending=0 target=00000000 ram=26806fd91ec032ee vram=637a2df54e222325 sound=7ab6a128b6a22325 pvr=00000000,00000000,00000000,00000000 maple=00000000,00000000,00000000,00000000 aica=e7d16c6b24f5c8f5 fb=5 pcm=-",
+        "obs mode=step stop=1 requested=1 retired=0 cumulative=5 pc=8c01000c fault=00000000 opcode=0000 gpr=00000001,00000000,0000000b,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,8cfffffc snap_pc=8c01000c loaded=1 snap_retired=5 t=1 pending=0 target=00000000 ram=26806fd91ec032ee vram=637a2df54e222325 sound=7ab6a128b6a22325 pvr=00000000,00000000,00000000,00000000 maple=00000000,00000000,00000000,00000000 aica=e7d16c6b24f5c8f5 fb=5 pcm=-"
+      ]
+    },
+    {
+      "id": "compiled_cpu.bfs_not",
+      "group": "words",
+      "tier": "portable",
+      "source": "tests/test_compiled_cpu.c",
+      "encoder": null,
+      "case": "bfs_not",
+      "profile": "scene",
+      "load": 2348875776,
+      "entry": 2348875776,
+      "budget": 64,
+      "steps": 64,
+      "input_schedule": [],
+      "audio_frames": 0,
+      "image_bytes": 12,
+      "image_sha256": "bfd062235f04851dffe7d3907f112e5341bce95027ae3510de6c36bd4b5296c3",
+      "expected": [
+        "obs mode=bulk stop=1 requested=64 retired=6 cumulative=6 pc=8c01000c fault=00000000 opcode=0000 gpr=00000000,00000007,0000000b,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,8cfffffc snap_pc=8c01000c loaded=1 snap_retired=6 t=1 pending=0 target=00000000 ram=118d3321698245e2 vram=637a2df54e222325 sound=7ab6a128b6a22325 pvr=00000000,00000000,00000000,00000000 maple=00000000,00000000,00000000,00000000 aica=e7d16c6b24f5c8f5 fb=5 pcm=-",
+        "obs mode=step stop=1 requested=1 retired=0 cumulative=6 pc=8c01000c fault=00000000 opcode=0000 gpr=00000000,00000007,0000000b,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,8cfffffc snap_pc=8c01000c loaded=1 snap_retired=6 t=1 pending=0 target=00000000 ram=118d3321698245e2 vram=637a2df54e222325 sound=7ab6a128b6a22325 pvr=00000000,00000000,00000000,00000000 maple=00000000,00000000,00000000,00000000 aica=e7d16c6b24f5c8f5 fb=5 pcm=-"
+      ]
+    },
+    {
+      "id": "compiled_cpu.bad_slot",
+      "group": "words",
+      "tier": "portable",
+      "source": "tests/test_compiled_cpu.c",
+      "encoder": null,
+      "case": "bad_slot",
+      "profile": "scene",
+      "load": 2348875776,
+      "entry": 2348875776,
+      "budget": 64,
+      "steps": 64,
+      "input_schedule": [],
+      "audio_frames": 0,
+      "image_bytes": 4,
+      "image_sha256": "98ce865663a163f6974f8d83bb990e6f7b7f057fbcf37792fe61e1baaad65150",
+      "expected": [
+        "obs mode=bulk stop=5 requested=64 retired=1 cumulative=1 pc=8c010002 fault=00000000 opcode=8900 gpr=00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,8cfffffc snap_pc=8c010002 loaded=1 snap_retired=1 t=0 pending=1 target=8c010004 ram=863a2c89a40f0e0b vram=637a2df54e222325 sound=7ab6a128b6a22325 pvr=00000000,00000000,00000000,00000000 maple=00000000,00000000,00000000,00000000 aica=e7d16c6b24f5c8f5 fb=5 pcm=-",
+        "obs mode=step stop=5 requested=1 retired=0 cumulative=1 pc=8c010002 fault=00000000 opcode=8900 gpr=00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,8cfffffc snap_pc=8c010002 loaded=1 snap_retired=1 t=0 pending=1 target=8c010004 ram=863a2c89a40f0e0b vram=637a2df54e222325 sound=7ab6a128b6a22325 pvr=00000000,00000000,00000000,00000000 maple=00000000,00000000,00000000,00000000 aica=e7d16c6b24f5c8f5 fb=5 pcm=-"
+      ]
+    },
+    {
+      "id": "compiled_cpu.literal_slot",
+      "group": "words",
+      "tier": "portable",
+      "source": "tests/test_compiled_cpu.c",
+      "encoder": null,
+      "case": "literal_slot",
+      "profile": "scene",
+      "load": 2348875776,
+      "entry": 2348875776,
+      "budget": 64,
+      "steps": 64,
+      "input_schedule": [],
+      "audio_frames": 0,
+      "image_bytes": 4,
+      "image_sha256": "43d9b121ee4350dec8985c9489a46d0bdce94975133755d690f5c50d0fe58f5c",
+      "expected": [
+        "obs mode=bulk stop=5 requested=64 retired=1 cumulative=1 pc=8c010002 fault=00000000 opcode=9100 gpr=00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,8cfffffc snap_pc=8c010002 loaded=1 snap_retired=1 t=0 pending=1 target=8c010004 ram=31e61beeec6dedc3 vram=637a2df54e222325 sound=7ab6a128b6a22325 pvr=00000000,00000000,00000000,00000000 maple=00000000,00000000,00000000,00000000 aica=e7d16c6b24f5c8f5 fb=5 pcm=-",
+        "obs mode=step stop=5 requested=1 retired=0 cumulative=1 pc=8c010002 fault=00000000 opcode=9100 gpr=00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,8cfffffc snap_pc=8c010002 loaded=1 snap_retired=1 t=0 pending=1 target=8c010004 ram=31e61beeec6dedc3 vram=637a2df54e222325 sound=7ab6a128b6a22325 pvr=00000000,00000000,00000000,00000000 maple=00000000,00000000,00000000,00000000 aica=e7d16c6b24f5c8f5 fb=5 pcm=-"
+      ]
+    },
+    {
+      "id": "compiled_cpu.fault_slot",
+      "group": "words",
+      "tier": "portable",
+      "source": "tests/test_compiled_cpu.c",
+      "encoder": null,
+      "case": "fault_slot",
+      "profile": "scene",
+      "load": 2348875776,
+      "entry": 2348875776,
+      "budget": 64,
+      "steps": 64,
+      "input_schedule": [],
+      "audio_frames": 0,
+      "image_bytes": 4,
+      "image_sha256": "d609d03109b927a0e2a0c1410222bd33883c0a7c157ace08b9fc59236430ceef",
+      "expected": [
+        "obs mode=bulk stop=3 requested=64 retired=1 cumulative=1 pc=8c010002 fault=00000000 opcode=2102 gpr=00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,8cfffffc snap_pc=8c010002 loaded=1 snap_retired=1 t=0 pending=1 target=8c010004 ram=a46dc9541b440145 vram=637a2df54e222325 sound=7ab6a128b6a22325 pvr=00000000,00000000,00000000,00000000 maple=00000000,00000000,00000000,00000000 aica=e7d16c6b24f5c8f5 fb=5 pcm=-",
+        "obs mode=step stop=3 requested=1 retired=0 cumulative=1 pc=8c010002 fault=00000000 opcode=2102 gpr=00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,8cfffffc snap_pc=8c010002 loaded=1 snap_retired=1 t=0 pending=1 target=8c010004 ram=a46dc9541b440145 vram=637a2df54e222325 sound=7ab6a128b6a22325 pvr=00000000,00000000,00000000,00000000 maple=00000000,00000000,00000000,00000000 aica=e7d16c6b24f5c8f5 fb=5 pcm=-"
+      ]
+    },
+    {
+      "id": "compiled_cpu.push",
+      "group": "words",
+      "tier": "portable",
+      "source": "tests/test_compiled_cpu.c",
+      "encoder": null,
+      "case": "push",
+      "profile": "scene",
+      "load": 2348875776,
+      "entry": 2348875776,
+      "budget": 64,
+      "steps": 64,
+      "input_schedule": [],
+      "audio_frames": 0,
+      "image_bytes": 4,
+      "image_sha256": "752d5714c6d4bb7691991c1860f393f806a98ddef32d457ed322990324e842d4",
+      "expected": [
+        "obs mode=bulk stop=1 requested=64 retired=2 cumulative=2 pc=8c010004 fault=00000000 opcode=0000 gpr=00000000,00000000,00000001,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,8cfffff8 snap_pc=8c010004 loaded=1 snap_retired=2 t=0 pending=0 target=00000000 ram=d57c07910aed3aa0 vram=637a2df54e222325 sound=7ab6a128b6a22325 pvr=00000000,00000000,00000000,00000000 maple=00000000,00000000,00000000,00000000 aica=e7d16c6b24f5c8f5 fb=5 pcm=-",
+        "obs mode=step stop=1 requested=1 retired=0 cumulative=2 pc=8c010004 fault=00000000 opcode=0000 gpr=00000000,00000000,00000001,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,8cfffff8 snap_pc=8c010004 loaded=1 snap_retired=2 t=0 pending=0 target=00000000 ram=d57c07910aed3aa0 vram=637a2df54e222325 sound=7ab6a128b6a22325 pvr=00000000,00000000,00000000,00000000 maple=00000000,00000000,00000000,00000000 aica=e7d16c6b24f5c8f5 fb=5 pcm=-"
+      ]
+    },
+    {
+      "id": "compiled_cpu.push_same",
+      "group": "words",
+      "tier": "portable",
+      "source": "tests/test_compiled_cpu.c",
+      "encoder": null,
+      "case": "push_same",
+      "profile": "scene",
+      "load": 2348875776,
+      "entry": 2348875776,
+      "budget": 64,
+      "steps": 64,
+      "input_schedule": [],
+      "audio_frames": 0,
+      "image_bytes": 2,
+      "image_sha256": "8ccb07d9dc23e04a9e2ba6a6132df26d9e426df512d4a1bacb2a73f3a23f584c",
+      "expected": [
+        "obs mode=bulk stop=1 requested=64 retired=1 cumulative=1 pc=8c010002 fault=00000000 opcode=0000 gpr=00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,8cfffff8 snap_pc=8c010002 loaded=1 snap_retired=1 t=0 pending=0 target=00000000 ram=c383cbeb82225a04 vram=637a2df54e222325 sound=7ab6a128b6a22325 pvr=00000000,00000000,00000000,00000000 maple=00000000,00000000,00000000,00000000 aica=e7d16c6b24f5c8f5 fb=5 pcm=-",
+        "obs mode=step stop=1 requested=1 retired=0 cumulative=1 pc=8c010002 fault=00000000 opcode=0000 gpr=00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,8cfffff8 snap_pc=8c010002 loaded=1 snap_retired=1 t=0 pending=0 target=00000000 ram=c383cbeb82225a04 vram=637a2df54e222325 sound=7ab6a128b6a22325 pvr=00000000,00000000,00000000,00000000 maple=00000000,00000000,00000000,00000000 aica=e7d16c6b24f5c8f5 fb=5 pcm=-"
+      ]
+    },
+    {
+      "id": "compiled_cpu.bad_push",
+      "group": "words",
+      "tier": "portable",
+      "source": "tests/test_compiled_cpu.c",
+      "encoder": null,
+      "case": "bad_push",
+      "profile": "scene",
+      "load": 2348875776,
+      "entry": 2348875776,
+      "budget": 64,
+      "steps": 64,
+      "input_schedule": [],
+      "audio_frames": 0,
+      "image_bytes": 4,
+      "image_sha256": "5ab547d7bc800b448638493e86ac6fb7a71b190b4172fcdb27c6140f3620f0c8",
+      "expected": [
+        "obs mode=bulk stop=3 requested=64 retired=1 cumulative=1 pc=8c010002 fault=fffffffd opcode=2116 gpr=00000000,00000001,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,8cfffffc snap_pc=8c010002 loaded=1 snap_retired=1 t=0 pending=0 target=00000000 ram=be2b0a52a41790f6 vram=637a2df54e222325 sound=7ab6a128b6a22325 pvr=00000000,00000000,00000000,00000000 maple=00000000,00000000,00000000,00000000 aica=e7d16c6b24f5c8f5 fb=5 pcm=-",
+        "obs mode=step stop=3 requested=1 retired=0 cumulative=1 pc=8c010002 fault=fffffffd opcode=2116 gpr=00000000,00000001,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,8cfffffc snap_pc=8c010002 loaded=1 snap_retired=1 t=0 pending=0 target=00000000 ram=be2b0a52a41790f6 vram=637a2df54e222325 sound=7ab6a128b6a22325 pvr=00000000,00000000,00000000,00000000 maple=00000000,00000000,00000000,00000000 aica=e7d16c6b24f5c8f5 fb=5 pcm=-"
+      ]
+    },
+    {
+      "id": "compiled_cpu.store",
+      "group": "words",
+      "tier": "portable",
+      "source": "tests/test_compiled_cpu.c",
+      "encoder": null,
+      "case": "store",
+      "profile": "scene",
+      "load": 2348875776,
+      "entry": 2348875776,
+      "budget": 64,
+      "steps": 64,
+      "input_schedule": [],
+      "audio_frames": 0,
+      "image_bytes": 20,
+      "image_sha256": "02d370185b3f7711ff1c3857ca33ca9943bbe8b1ad9bfeb3f5cb0b188f757ddd",
+      "expected": [
+        "obs mode=bulk stop=1 requested=64 retired=8 cumulative=8 pc=8c010010 fault=00000000 opcode=0100 gpr=00000000,8c040100,ffffffff,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,8cfffffc snap_pc=8c010010 loaded=1 snap_retired=8 t=0 pending=0 target=00000000 ram=9b8b921ceae0cdee vram=637a2df54e222325 sound=7ab6a128b6a22325 pvr=00000000,00000000,00000000,00000000 maple=00000000,00000000,00000000,00000000 aica=e7d16c6b24f5c8f5 fb=5 pcm=-",
+        "obs mode=step stop=1 requested=1 retired=0 cumulative=8 pc=8c010010 fault=00000000 opcode=0100 gpr=00000000,8c040100,ffffffff,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,8cfffffc snap_pc=8c010010 loaded=1 snap_retired=8 t=0 pending=0 target=00000000 ram=9b8b921ceae0cdee vram=637a2df54e222325 sound=7ab6a128b6a22325 pvr=00000000,00000000,00000000,00000000 maple=00000000,00000000,00000000,00000000 aica=e7d16c6b24f5c8f5 fb=5 pcm=-"
+      ]
+    },
+    {
+      "id": "compiled_cpu.bad_store",
+      "group": "words",
+      "tier": "portable",
+      "source": "tests/test_compiled_cpu.c",
+      "encoder": null,
+      "case": "bad_store",
+      "profile": "scene",
+      "load": 2348875776,
+      "entry": 2348875776,
+      "budget": 64,
+      "steps": 64,
+      "input_schedule": [],
+      "audio_frames": 0,
+      "image_bytes": 6,
+      "image_sha256": "ca6dd2d9713ea0b0a4113eb3bdebc63c6da7c611490909b9ea9e320bd1961fa0",
+      "expected": [
+        "obs mode=bulk stop=3 requested=64 retired=2 cumulative=2 pc=8c010004 fault=0000003d opcode=112f gpr=00000000,00000001,00000001,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,8cfffffc snap_pc=8c010004 loaded=1 snap_retired=2 t=0 pending=0 target=00000000 ram=db6bb474056f9b04 vram=637a2df54e222325 sound=7ab6a128b6a22325 pvr=00000000,00000000,00000000,00000000 maple=00000000,00000000,00000000,00000000 aica=e7d16c6b24f5c8f5 fb=5 pcm=-",
+        "obs mode=step stop=3 requested=1 retired=0 cumulative=2 pc=8c010004 fault=0000003d opcode=112f gpr=00000000,00000001,00000001,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,8cfffffc snap_pc=8c010004 loaded=1 snap_retired=2 t=0 pending=0 target=00000000 ram=db6bb474056f9b04 vram=637a2df54e222325 sound=7ab6a128b6a22325 pvr=00000000,00000000,00000000,00000000 maple=00000000,00000000,00000000,00000000 aica=e7d16c6b24f5c8f5 fb=5 pcm=-"
+      ]
+    },
+    {
+      "id": "diagnostic.mailbox",
+      "group": "words",
+      "tier": "portable",
+      "source": "tests/fixtures/sh4/mailbox.words",
+      "encoder": "tools/encode_fixture.py",
+      "case": null,
+      "profile": "diagnostic",
+      "load": 2348875776,
+      "entry": 2348875776,
+      "budget": 64,
+      "steps": 64,
+      "input_schedule": [],
+      "audio_frames": 0,
+      "image_bytes": 12,
+      "image_sha256": "62dc4b756baaf82cd1b50449410f6aca3a94565e04383da237ae0b1b1483504d",
+      "expected": [
+        "obs mode=bulk stop=1 requested=64 retired=6 cumulative=6 pc=8c01000c fault=00000000 opcode=0000 gpr=8c010014,00000014,00000016,0000002a,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,8c0100fc snap_pc=8c01000c loaded=1 snap_retired=6 t=0 pending=0 target=00000000 ram=e6a298ffa9bcab18 vram=- sound=- pvr=- maple=- aica=- fb=- pcm=-",
+        "obs mode=step stop=1 requested=1 retired=0 cumulative=6 pc=8c01000c fault=00000000 opcode=0000 gpr=8c010014,00000014,00000016,0000002a,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,8c0100fc snap_pc=8c01000c loaded=1 snap_retired=6 t=0 pending=0 target=00000000 ram=e6a298ffa9bcab18 vram=- sound=- pvr=- maple=- aica=- fb=- pcm=-"
+      ]
+    },
+    {
+      "id": "compiled_guest.static_172",
+      "group": "compiled",
+      "tier": "local",
+      "source": "manifest:compiled",
+      "encoder": null,
+      "case": null,
+      "profile": "scene",
+      "load": 2348875776,
+      "entry": 2348875776,
+      "budget": 3000,
+      "steps": 3000,
+      "input_schedule": [
+        {
+          "at": 0,
+          "buttons": 4,
+          "right_trigger": 0,
+          "left_trigger": 0,
+          "stick_x": 128,
+          "stick_y": 128
+        }
+      ],
+      "audio_frames": 0,
+      "image_bytes": 172,
+      "image_sha256": "4af23063b51d23b4c88049e29d4a226460f814550990cdb2cd7f532fad998b87",
+      "expected": [
+        "obs mode=bulk stop=0 requested=3000 retired=3000 cumulative=3000 pc=8c01005c fault=00000000 opcode=0009 gpr=0000fffb,8c030000,c0170001,00000280,00000000,0000f800,00000000,a50025a0,00000000,00000000,00000000,00000000,00000000,00000000,00000000,8cfffffc snap_pc=8c01005c loaded=1 snap_retired=3000 t=1 pending=0 target=00000000 ram=fcc51e8379db3027 vram=436a42eb73a17b25 sound=7ab6a128b6a22325 pvr=00000005,00000009,00000000,0013bc9f maple=0c700000,00000000,00000001,00000001 aica=e7d16c6b24f5c8f5 fb=0:1d1cc4bbbb545b25:0:260:3000 pcm=-",
+        "obs mode=step stop=0 requested=1 retired=1 cumulative=3000 pc=8c01005c fault=00000000 opcode=0009 gpr=0000fffb,8c030000,c0170001,00000280,00000000,0000f800,00000000,a50025a0,00000000,00000000,00000000,00000000,00000000,00000000,00000000,8cfffffc snap_pc=8c01005c loaded=1 snap_retired=3000 t=1 pending=0 target=00000000 ram=fcc51e8379db3027 vram=436a42eb73a17b25 sound=7ab6a128b6a22325 pvr=00000005,00000009,00000000,0013bc9f maple=0c700000,00000000,00000001,00000001 aica=e7d16c6b24f5c8f5 fb=0:1d1cc4bbbb545b25:0:260:3000 pcm=-"
+      ]
+    },
+    {
+      "id": "compiled_guest.interactive_216",
+      "group": "compiled",
+      "tier": "local",
+      "source": "manifest:interactive",
+      "encoder": null,
+      "case": null,
+      "profile": "scene",
+      "load": 2348875776,
+      "entry": 2348875776,
+      "budget": 6000,
+      "steps": 6000,
+      "input_schedule": [
+        {
+          "at": 0,
+          "buttons": 0,
+          "right_trigger": 0,
+          "left_trigger": 0,
+          "stick_x": 128,
+          "stick_y": 128
+        },
+        {
+          "at": 2000,
+          "buttons": 4,
+          "right_trigger": 18,
+          "left_trigger": 231,
+          "stick_x": 53,
+          "stick_y": 193
+        }
+      ],
+      "audio_frames": 0,
+      "image_bytes": 216,
+      "image_sha256": "f43c3ce1707586e77ef7bea61cbba9e66a45c52040b4e5b46c0425e65dc02d72",
+      "expected": [
+        "obs mode=bulk stop=0 requested=4000 retired=4000 cumulative=6000 pc=8c010068 fault=00000000 opcode=26e1 gpr=e712fffb,00000005,0000000d,a500a800,8c030008,00000000,a500a81e,00000001,00000001,00000000,8c030000,8c030004,a05f6c18,8c800008,0000f800,8cffffe0 snap_pc=8c010068 loaded=1 snap_retired=6000 t=0 pending=0 target=00000000 ram=66284ff4af7808f7 vram=14dfa557dcf17b25 sound=7ab6a128b6a22325 pvr=00000005,00000009,00000000,0013bc9f maple=0c700000,00000000,00000001,00000001 aica=e7d16c6b24f5c8f5 fb=0:75553df624a45b25:0:1348:6000 pcm=-",
+        "obs mode=step stop=0 requested=1 retired=1 cumulative=6000 pc=8c010068 fault=00000000 opcode=26e1 gpr=e712fffb,00000005,0000000d,a500a800,8c030008,00000000,a500a81e,00000001,00000001,00000000,8c030000,8c030004,a05f6c18,8c800008,0000f800,8cffffe0 snap_pc=8c010068 loaded=1 snap_retired=6000 t=0 pending=0 target=00000000 ram=66284ff4af7808f7 vram=14dfa557dcf17b25 sound=7ab6a128b6a22325 pvr=00000005,00000009,00000000,0013bc9f maple=0c700000,00000000,00000001,00000001 aica=e7d16c6b24f5c8f5 fb=0:75553df624a45b25:0:1348:6000 pcm=-"
+      ]
+    }
+  ]
+}

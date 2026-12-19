@@ -1,0 +1,607 @@
+{
+ "schema": 1,
+ "fixture_id": "dreamblast-sh4-timer-v1",
+ "profile": "dreamcast-direct-load-scene",
+ "sources": {
+  "literals": {
+   "path": "tests/fixtures/sh4/timer_literals.json",
+   "sha256": "c5cb1e6c977ef67b62c389633155462475a7b6f0139fd8a2b4cac2bceab02575"
+  },
+  "shared_arrays": [
+   {
+    "name": "case_timer_tracer_words",
+    "words": 556,
+    "data_words": 476,
+    "suite_sha256": "01c083e2601bc746cfe14f65c4d3913269639867097bc29e779ed47d7ed1b296",
+    "consumer_sha256": "01c083e2601bc746cfe14f65c4d3913269639867097bc29e779ed47d7ed1b296"
+   }
+  ],
+  "suite_only": [
+   {
+    "name": "suite_timer_coalesce_cases",
+    "kind": "text",
+    "suite_sha256": "771ae23a5b191fbebf8b3984d2b776913b746576fb7cfbb213b6ce89557caccf"
+   },
+   {
+    "name": "suite_timer_control_reasons",
+    "kind": "text",
+    "suite_sha256": "abb8dc3348400dd6b53d249cbad209cb5d8b688dff9d45163fc36cde6ec0eed1"
+   },
+   {
+    "name": "suite_timer_count_cases",
+    "kind": "text",
+    "suite_sha256": "0738eb8ab9436c9de06940123a8b6366fee090b044cfd4198fcfd709d0054fd1"
+   },
+   {
+    "name": "suite_timer_count_words",
+    "kind": "words",
+    "words": 88,
+    "data_words": 28,
+    "suite_sha256": "c5025acb419c7903a586b006256d118c68d3499fcd4e40c42d4bf978f163e1b0"
+   },
+   {
+    "name": "suite_timer_diag_cases",
+    "kind": "text",
+    "suite_sha256": "24bb259ad77ac39c720678a4fbf2a0a7d81fc9826d6bb3d948d7df3030df157b"
+   },
+   {
+    "name": "suite_timer_dormant_words",
+    "kind": "words",
+    "words": 44,
+    "data_words": 17,
+    "suite_sha256": "05f4c84e238c6a341567b3e71b7ecd3314459651dfe331ddeaf8b6fb6905fd50"
+   },
+   {
+    "name": "suite_timer_drive_words",
+    "kind": "words",
+    "words": 176,
+    "data_words": 88,
+    "suite_sha256": "932ab3fc16475eaea7fe668e6b2cf2ef96c4e1acb02c682a8ca011c6ecb73e25"
+   },
+   {
+    "name": "suite_timer_form_rows",
+    "kind": "text",
+    "suite_sha256": "6d2d908fe67492c50badaa9fc915d8d85568c12e989f6d6a360b967f39a9a257"
+   },
+   {
+    "name": "suite_timer_freeze_expected",
+    "kind": "text",
+    "suite_sha256": "95fffb461f57ea9bf146dd70fd7e3a79e59bdf45dc7acdbaa0e0abe86766b6cc"
+   },
+   {
+    "name": "suite_timer_freeze_words",
+    "kind": "words",
+    "words": 72,
+    "data_words": 12,
+    "suite_sha256": "450b77701c16fda3e84dc79c4d28fa0493eeccad3c7edf5c5102147f58bc7a6f"
+   },
+   {
+    "name": "suite_timer_isolation_cases",
+    "kind": "text",
+    "suite_sha256": "37f99a7d4b067b67a3cb7bbcc3f848f3e1db13ece8d21bbc23aa3e9a71470017"
+   },
+   {
+    "name": "suite_timer_jump_words",
+    "kind": "words",
+    "words": 176,
+    "data_words": 108,
+    "suite_sha256": "96b16f34e050d0942dbc2da49b894a8758b06c314304f926919b36dd3080395c"
+   },
+   {
+    "name": "suite_timer_matrix_cases",
+    "kind": "text",
+    "suite_sha256": "cd4bd70eea7f80dea85d0b72f69fbb23287627893eea5746df5cc64626f108b7"
+   },
+   {
+    "name": "suite_timer_model_cases",
+    "kind": "text",
+    "suite_sha256": "2e5053c6e8f4c2ec1d8f76528b4d4fd9d513079a2c93c971b2931aa0c1ae5c24"
+   },
+   {
+    "name": "suite_timer_p4_cases",
+    "kind": "p4-rows",
+    "rows": 76,
+    "suite_sha256": "d8bc133735f07d794228317b9c232147fb136b1c08a76c89c553392cec89cd0b"
+   },
+   {
+    "name": "suite_timer_period_cases",
+    "kind": "text",
+    "suite_sha256": "a913b6cc5da3ea3f3c8614a1e9f9459785767518c2370e3fb27b36ddba1ef144"
+   },
+   {
+    "name": "suite_timer_rb_expected",
+    "kind": "text",
+    "suite_sha256": "033425d75811b81dc5544895f65d064d562978550567c6ae5c671c4ec134e3af"
+   },
+   {
+    "name": "suite_timer_rb_words",
+    "kind": "words",
+    "words": 140,
+    "data_words": 94,
+    "suite_sha256": "03b5e4f282992e8ad4959329726f47b743e15259ee4217058bf6d99f52077a7b"
+   },
+   {
+    "name": "suite_timer_refusal_rows",
+    "kind": "text",
+    "suite_sha256": "f7c766ed4c0fad0dcbc6eb14a0570c607d2ad2882fc09813fe054094ca3da3c5"
+   },
+   {
+    "name": "suite_timer_regs_expected",
+    "kind": "text",
+    "suite_sha256": "33b9fa411311fcc1b9ebc7d2824409adc36bf6013d3d205bf739c4100ebb08bc"
+   },
+   {
+    "name": "suite_timer_regs_words",
+    "kind": "words",
+    "words": 54,
+    "data_words": 20,
+    "suite_sha256": "05e76bd094be2d04d23a35370b7e8a16bb645cb9008df349e2d77379dc76172e"
+   },
+   {
+    "name": "suite_timer_resync_expected",
+    "kind": "text",
+    "suite_sha256": "f7d7865f2035db5676c29a15df7c518353262063315ec71346967c3b44578dd9"
+   },
+   {
+    "name": "suite_timer_resync_tcor_expected",
+    "kind": "text",
+    "suite_sha256": "fef60e9ba0285463ce3a0769c9ddf45e0020ebd19864560beb3f4f90a0c12b88"
+   },
+   {
+    "name": "suite_timer_resync_tcor_words",
+    "kind": "words",
+    "words": 50,
+    "data_words": 13,
+    "suite_sha256": "30e4b6c239e1944250e92631b003731e128b0d417666a033bc5a4956dc1f7a02"
+   },
+   {
+    "name": "suite_timer_resync_words",
+    "kind": "words",
+    "words": 172,
+    "data_words": 15,
+    "suite_sha256": "1037eb6d7d4d03edb9d74b1d257926c2d88721e0e245d40177670ee3a97b76ef"
+   },
+   {
+    "name": "suite_timer_slot_bfs_expected",
+    "kind": "text",
+    "suite_sha256": "ad0f4a597a83b298883c73e14d7fd1edfb0891f34cdc9145081894e40defae4b"
+   },
+   {
+    "name": "suite_timer_slot_bfs_words",
+    "kind": "words",
+    "words": 176,
+    "data_words": 93,
+    "suite_sha256": "736d6f9775c5e590e531a846fa39ab42fe8f45611fdcfe36a3a60e53130bc5c2"
+   },
+   {
+    "name": "suite_timer_slot_bra_expected",
+    "kind": "text",
+    "suite_sha256": "aa9a29e319296fd6c1cc4327434d8846547bd023434698c52b8fdafae96adf9c"
+   },
+   {
+    "name": "suite_timer_slot_bra_words",
+    "kind": "words",
+    "words": 176,
+    "data_words": 93,
+    "suite_sha256": "6de6fff3aef2b19ad99c9e64c51b35c9d371f06fde1c614d5b69e76d69d4f026"
+   },
+   {
+    "name": "suite_timer_stopped_expected",
+    "kind": "text",
+    "suite_sha256": "c60becf5ca178c3af2657b40675b2f86b5c4cb7f0adbfdbed76f00f1fdd74983"
+   },
+   {
+    "name": "suite_timer_stopped_words",
+    "kind": "words",
+    "words": 80,
+    "data_words": 16,
+    "suite_sha256": "b78889b614eafeceffc1c396ce51c0d390b3f35ebc69c85555003d168787a1e8"
+   },
+   {
+    "name": "suite_timer_tracer_expected",
+    "kind": "text",
+    "suite_sha256": "8acac552f43e183943e99d85a116b3f7281dea0c2a6089a4dfe5af4c04dda571"
+   },
+   {
+    "name": "suite_timer_zero_cases",
+    "kind": "text",
+    "suite_sha256": "97bbacd04afc6e9ab7818c1cb22263b99650beaf9aebac0c9ee79b24200aaee0"
+   }
+  ]
+ },
+ "decode_table": {
+  "system_rows": "mask and match of each entry of tests/fixtures/sh4/system_literals.json, resolved by id",
+  "core_subset": [
+   {
+    "name": "core:add",
+    "mask": "F00F",
+    "match": "300C",
+    "profiles": [
+     "diagnostic",
+     "scene"
+    ],
+    "citation": "f7c0729 src/dreamblast.c db_run decode chain: ADD Rm,Rn arm"
+   },
+   {
+    "name": "core:add-imm",
+    "mask": "F000",
+    "match": "7000",
+    "profiles": [
+     "diagnostic",
+     "scene"
+    ],
+    "citation": "f7c0729 src/dreamblast.c db_run decode chain: ADD #imm,Rn arm"
+   },
+   {
+    "name": "core:bf",
+    "mask": "FF00",
+    "match": "8B00",
+    "profiles": [
+     "diagnostic",
+     "scene"
+    ],
+    "citation": "f7c0729 src/dreamblast.c db_run decode chain: BF disp arm"
+   },
+   {
+    "name": "core:bf-s",
+    "mask": "FF00",
+    "match": "8F00",
+    "profiles": [
+     "diagnostic",
+     "scene"
+    ],
+    "citation": "f7c0729 src/dreamblast.c db_run decode chain: BF/S disp arm"
+   },
+   {
+    "name": "core:bra",
+    "mask": "F000",
+    "match": "A000",
+    "profiles": [
+     "diagnostic",
+     "scene"
+    ],
+    "citation": "f7c0729 src/dreamblast.c db_run decode chain: BRA disp arm"
+   },
+   {
+    "name": "core:dt",
+    "mask": "F0FF",
+    "match": "4010",
+    "profiles": [
+     "diagnostic",
+     "scene"
+    ],
+    "citation": "f7c0729 src/dreamblast.c db_run decode chain: DT Rn arm"
+   },
+   {
+    "name": "core:extu-w",
+    "mask": "F00F",
+    "match": "600D",
+    "profiles": [
+     "diagnostic",
+     "scene"
+    ],
+    "citation": "f7c0729 src/dreamblast.c db_run decode chain: EXTU.W Rm,Rn arm"
+   },
+   {
+    "name": "core:jmp",
+    "mask": "F0FF",
+    "match": "402B",
+    "profiles": [
+     "diagnostic",
+     "scene"
+    ],
+    "citation": "f7c0729 src/dreamblast.c db_run decode chain: JMP @Rn arm"
+   },
+   {
+    "name": "core:mov-b-load",
+    "mask": "F00F",
+    "match": "6000",
+    "profiles": [
+     "diagnostic",
+     "scene"
+    ],
+    "citation": "f7c0729 src/dreamblast.c db_run decode chain: MOV.B @Rm,Rn load arm"
+   },
+   {
+    "name": "core:mov-b-store",
+    "mask": "F00F",
+    "match": "2000",
+    "profiles": [
+     "diagnostic",
+     "scene"
+    ],
+    "citation": "f7c0729 src/dreamblast.c db_run decode chain: MOV.B Rm,@Rn store arm"
+   },
+   {
+    "name": "core:mov-imm",
+    "mask": "F000",
+    "match": "E000",
+    "profiles": [
+     "diagnostic",
+     "scene"
+    ],
+    "citation": "f7c0729 src/dreamblast.c db_run decode chain: MOV #imm,Rn arm"
+   },
+   {
+    "name": "core:mov-l-disp-store",
+    "mask": "F000",
+    "match": "1000",
+    "profiles": [
+     "diagnostic",
+     "scene"
+    ],
+    "citation": "f7c0729 src/dreamblast.c db_run decode chain: MOV.L Rm,@(disp,Rn) store arm"
+   },
+   {
+    "name": "core:mov-l-load",
+    "mask": "F00F",
+    "match": "6002",
+    "profiles": [
+     "diagnostic",
+     "scene"
+    ],
+    "citation": "f7c0729 src/dreamblast.c db_run decode chain: MOV.L @Rm,Rn load arm"
+   },
+   {
+    "name": "core:mov-l-pcrel",
+    "mask": "F000",
+    "match": "D000",
+    "profiles": [
+     "diagnostic",
+     "scene"
+    ],
+    "citation": "f7c0729 src/dreamblast.c db_run decode chain: MOV.L @(disp,PC),Rn literal arm"
+   },
+   {
+    "name": "core:mov-l-store",
+    "mask": "F00F",
+    "match": "2002",
+    "profiles": [
+     "diagnostic",
+     "scene"
+    ],
+    "citation": "f7c0729 src/dreamblast.c db_run decode chain: MOV.L Rm,@Rn store arm"
+   },
+   {
+    "name": "core:mov-w-load",
+    "mask": "F00F",
+    "match": "6001",
+    "profiles": [
+     "diagnostic",
+     "scene"
+    ],
+    "citation": "f7c0729 src/dreamblast.c db_run decode chain: MOV.W @Rm,Rn load arm"
+   },
+   {
+    "name": "core:mov-w-store",
+    "mask": "F00F",
+    "match": "2001",
+    "profiles": [
+     "diagnostic",
+     "scene"
+    ],
+    "citation": "f7c0729 src/dreamblast.c db_run decode chain: MOV.W Rm,@Rn store arm"
+   },
+   {
+    "name": "core:nop",
+    "mask": "FFFF",
+    "match": "0009",
+    "profiles": [
+     "diagnostic",
+     "scene"
+    ],
+    "citation": "f7c0729 src/dreamblast.c db_run decode chain: NOP arm"
+   },
+   {
+    "name": "core:tst",
+    "mask": "F00F",
+    "match": "2008",
+    "profiles": [
+     "diagnostic",
+     "scene"
+    ],
+    "citation": "f7c0729 src/dreamblast.c db_run decode chain: TST Rm,Rn arm"
+   }
+  ]
+ },
+ "time_model": {
+  "divisors": [
+   16,
+   64,
+   256
+  ],
+  "tpsc": [
+   0,
+   1,
+   2
+  ],
+  "period": "TCOR + 1 ticks",
+  "anchor": "store index + 1",
+  "kind": "S",
+  "cycle_accurate": false
+ },
+ "controls": [
+  {
+   "name": "wrong-vector",
+   "reason": "stop:DB_STOP_UNSUPPORTED_OPCODE pc=0x8C010600 opcode=0x0000"
+  },
+  {
+   "name": "wrong-expected-value",
+   "reason": "mismatch:intevt observed=0x00000400"
+  },
+  {
+   "name": "missing-output",
+   "reason": "missing-output"
+  },
+  {
+   "name": "wrong-divisor",
+   "reason": "mismatch:first-entry-delta observed=0x00000040"
+  },
+  {
+   "name": "masked",
+   "reason": "no-entry ipra=0x8000 imask=8 bl=0 tcr=0x0120"
+  },
+  {
+   "name": "blocked",
+   "reason": "no-entry ipra=0x8000 imask=7 bl=1 tcr=0x0120"
+  },
+  {
+   "name": "uncleared-unf",
+   "reason": "excess-entries observed=3 expected=2"
+  },
+  {
+   "name": "split-budget",
+   "reason": "split-diverged at=due-boundary field=retired delta=-1"
+  }
+ ],
+ "p4_baseline": {
+  "label": "regression evidence captured from the pre-timer Core; not an independent oracle",
+  "group": "p4-neighbours",
+  "core": "src/dreamblast.c as committed before any TMU0 behaviour: the Phase 12 Core plus one added line, the explicit system-memory refusal in db_read_memory; include/ identical to commit f7c0729",
+  "core_source_sha256": "812a005f12577d5323b34e4e88cfc51062b8de08d12984aac75e1cd2d8cfcd49",
+  "sha256_role": "provenance metadata only; nothing later compares it with the tree",
+  "command": "cc -std=c17 -Wall -Wextra -Wpedantic -Werror -Iinclude -Ibuild-v04/generated/Release tests/test_timer_state.c build-v04/pre-timer-dreamblast.c -o build-v04/pre-timer-suite && build-v04/pre-timer-suite --group p4-neighbours",
+  "exit_code": 0,
+  "lines": [
+   "P4 scene 0x6210 0xFFD80000 stop=DB_STOP_LOAD_FAULT fault=0xFFD80000 retired=0",
+   "P4 scene 0x2120 0xFFD80000 stop=DB_STOP_STORE_FAULT fault=0xFFD80000 retired=0",
+   "P4 scene 0x6212 0xFFD80014 stop=DB_STOP_LOAD_FAULT fault=0xFFD80014 retired=0",
+   "P4 scene 0x2122 0xFFD80014 stop=DB_STOP_STORE_FAULT fault=0xFFD80014 retired=0",
+   "P4 scene 0x6212 0xFFD80018 stop=DB_STOP_LOAD_FAULT fault=0xFFD80018 retired=0",
+   "P4 scene 0x2122 0xFFD80018 stop=DB_STOP_STORE_FAULT fault=0xFFD80018 retired=0",
+   "P4 scene 0x6211 0xFFD8001C stop=DB_STOP_LOAD_FAULT fault=0xFFD8001C retired=0",
+   "P4 scene 0x2121 0xFFD8001C stop=DB_STOP_STORE_FAULT fault=0xFFD8001C retired=0",
+   "P4 scene 0x6210 0xFE100004 stop=DB_STOP_LOAD_FAULT fault=0xFE100004 retired=0",
+   "P4 scene 0x2120 0xFE100004 stop=DB_STOP_STORE_FAULT fault=0xFE100004 retired=0",
+   "P4 scene 0x6211 0xFFD00000 stop=DB_STOP_LOAD_FAULT fault=0xFFD00000 retired=0",
+   "P4 scene 0x2121 0xFFD00000 stop=DB_STOP_STORE_FAULT fault=0xFFD00000 retired=0",
+   "P4 scene 0x6211 0xFFD00008 stop=DB_STOP_LOAD_FAULT fault=0xFFD00008 retired=0",
+   "P4 scene 0x2121 0xFFD00008 stop=DB_STOP_STORE_FAULT fault=0xFFD00008 retired=0",
+   "P4 scene 0x6211 0xFFD0000C stop=DB_STOP_LOAD_FAULT fault=0xFFD0000C retired=0",
+   "P4 scene 0x2121 0xFFD0000C stop=DB_STOP_STORE_FAULT fault=0xFFD0000C retired=0",
+   "P4 scene 0x6210 0x1FD80004 stop=DB_STOP_LOAD_FAULT fault=0x1FD80004 retired=0",
+   "P4 scene 0x2120 0x1FD80004 stop=DB_STOP_STORE_FAULT fault=0x1FD80004 retired=0",
+   "P4 scene 0x6212 0x1FD80008 stop=DB_STOP_LOAD_FAULT fault=0x1FD80008 retired=0",
+   "P4 scene 0x2122 0x1FD80008 stop=DB_STOP_STORE_FAULT fault=0x1FD80008 retired=0",
+   "P4 scene 0x6212 0x1FD8000C stop=DB_STOP_LOAD_FAULT fault=0x1FD8000C retired=0",
+   "P4 scene 0x2122 0x1FD8000C stop=DB_STOP_STORE_FAULT fault=0x1FD8000C retired=0",
+   "P4 scene 0x6211 0x1FD80010 stop=DB_STOP_LOAD_FAULT fault=0x1FD80010 retired=0",
+   "P4 scene 0x2121 0x1FD80010 stop=DB_STOP_STORE_FAULT fault=0x1FD80010 retired=0",
+   "P4 scene 0x6211 0x1FD00004 stop=DB_STOP_LOAD_FAULT fault=0x1FD00004 retired=0",
+   "P4 scene 0x2121 0x1FD00004 stop=DB_STOP_STORE_FAULT fault=0x1FD00004 retired=0",
+   "P4 scene 0x6211 0xFFD80004 stop=DB_STOP_LOAD_FAULT fault=0xFFD80004 retired=0",
+   "P4 scene 0x2121 0xFFD80004 stop=DB_STOP_STORE_FAULT fault=0xFFD80004 retired=0",
+   "P4 scene 0x6212 0xFFD80004 stop=DB_STOP_LOAD_FAULT fault=0xFFD80004 retired=0",
+   "P4 scene 0x2122 0xFFD80004 stop=DB_STOP_STORE_FAULT fault=0xFFD80004 retired=0",
+   "P4 scene 0x6210 0xFFD80008 stop=DB_STOP_LOAD_FAULT fault=0xFFD80008 retired=0",
+   "P4 scene 0x2120 0xFFD80008 stop=DB_STOP_STORE_FAULT fault=0xFFD80008 retired=0",
+   "P4 scene 0x6211 0xFFD80008 stop=DB_STOP_LOAD_FAULT fault=0xFFD80008 retired=0",
+   "P4 scene 0x2121 0xFFD80008 stop=DB_STOP_STORE_FAULT fault=0xFFD80008 retired=0",
+   "P4 scene 0x6210 0xFFD8000C stop=DB_STOP_LOAD_FAULT fault=0xFFD8000C retired=0",
+   "P4 scene 0x2120 0xFFD8000C stop=DB_STOP_STORE_FAULT fault=0xFFD8000C retired=0",
+   "P4 scene 0x6211 0xFFD8000C stop=DB_STOP_LOAD_FAULT fault=0xFFD8000C retired=0",
+   "P4 scene 0x2121 0xFFD8000C stop=DB_STOP_STORE_FAULT fault=0xFFD8000C retired=0",
+   "P4 scene 0x6210 0xFFD80010 stop=DB_STOP_LOAD_FAULT fault=0xFFD80010 retired=0",
+   "P4 scene 0x2120 0xFFD80010 stop=DB_STOP_STORE_FAULT fault=0xFFD80010 retired=0",
+   "P4 scene 0x6212 0xFFD80010 stop=DB_STOP_LOAD_FAULT fault=0xFFD80010 retired=0",
+   "P4 scene 0x2122 0xFFD80010 stop=DB_STOP_STORE_FAULT fault=0xFFD80010 retired=0",
+   "P4 scene 0x6210 0xFFD00004 stop=DB_STOP_LOAD_FAULT fault=0xFFD00004 retired=0",
+   "P4 scene 0x2120 0xFFD00004 stop=DB_STOP_STORE_FAULT fault=0xFFD00004 retired=0",
+   "P4 scene 0x6212 0xFFD00004 stop=DB_STOP_LOAD_FAULT fault=0xFFD00004 retired=0",
+   "P4 scene 0x2122 0xFFD00004 stop=DB_STOP_STORE_FAULT fault=0xFFD00004 retired=0",
+   "P4 scene 0x6211 0xFFD80009 stop=DB_STOP_LOAD_FAULT fault=0xFFD80009 retired=0",
+   "P4 scene 0x2121 0xFFD80009 stop=DB_STOP_STORE_FAULT fault=0xFFD80009 retired=0",
+   "P4 scene 0x6212 0xFFD8000E stop=DB_STOP_LOAD_FAULT fault=0xFFD8000E retired=0",
+   "P4 scene 0x2122 0xFFD8000E stop=DB_STOP_STORE_FAULT fault=0xFFD8000E retired=0",
+   "P4 scene 0x6211 0xFFD80011 stop=DB_STOP_LOAD_FAULT fault=0xFFD80011 retired=0",
+   "P4 scene 0x2121 0xFFD80011 stop=DB_STOP_STORE_FAULT fault=0xFFD80011 retired=0",
+   "P4 scene 0x6211 0xFFD00005 stop=DB_STOP_LOAD_FAULT fault=0xFFD00005 retired=0",
+   "P4 scene 0x2121 0xFFD00005 stop=DB_STOP_STORE_FAULT fault=0xFFD00005 retired=0",
+   "P4 scene 0x6210 0xFFD80009 stop=DB_STOP_LOAD_FAULT fault=0xFFD80009 retired=0",
+   "P4 scene 0x2120 0xFFD80009 stop=DB_STOP_STORE_FAULT fault=0xFFD80009 retired=0",
+   "P4 scene 0x6210 0xFFD8000D stop=DB_STOP_LOAD_FAULT fault=0xFFD8000D retired=0",
+   "P4 scene 0x2120 0xFFD8000D stop=DB_STOP_STORE_FAULT fault=0xFFD8000D retired=0",
+   "P4 scene 0x6210 0xFFD80011 stop=DB_STOP_LOAD_FAULT fault=0xFFD80011 retired=0",
+   "P4 scene 0x2120 0xFFD80011 stop=DB_STOP_STORE_FAULT fault=0xFFD80011 retired=0",
+   "P4 diag 0x6210 0xFFD80000 stop=DB_STOP_LOAD_FAULT fault=0xFFD80000 retired=0",
+   "P4 diag 0x2120 0xFFD80000 stop=DB_STOP_STORE_FAULT fault=0xFFD80000 retired=0",
+   "P4 diag 0x6212 0xFFD80014 stop=DB_STOP_LOAD_FAULT fault=0xFFD80014 retired=0",
+   "P4 diag 0x2122 0xFFD80014 stop=DB_STOP_STORE_FAULT fault=0xFFD80014 retired=0",
+   "P4 diag 0x6212 0xFFD80018 stop=DB_STOP_LOAD_FAULT fault=0xFFD80018 retired=0",
+   "P4 diag 0x2122 0xFFD80018 stop=DB_STOP_STORE_FAULT fault=0xFFD80018 retired=0",
+   "P4 diag 0x6211 0xFFD8001C stop=DB_STOP_LOAD_FAULT fault=0xFFD8001C retired=0",
+   "P4 diag 0x2121 0xFFD8001C stop=DB_STOP_STORE_FAULT fault=0xFFD8001C retired=0",
+   "P4 diag 0x6210 0xFE100004 stop=DB_STOP_LOAD_FAULT fault=0xFE100004 retired=0",
+   "P4 diag 0x2120 0xFE100004 stop=DB_STOP_STORE_FAULT fault=0xFE100004 retired=0",
+   "P4 diag 0x6211 0xFFD00000 stop=DB_STOP_LOAD_FAULT fault=0xFFD00000 retired=0",
+   "P4 diag 0x2121 0xFFD00000 stop=DB_STOP_STORE_FAULT fault=0xFFD00000 retired=0",
+   "P4 diag 0x6211 0xFFD00008 stop=DB_STOP_LOAD_FAULT fault=0xFFD00008 retired=0",
+   "P4 diag 0x2121 0xFFD00008 stop=DB_STOP_STORE_FAULT fault=0xFFD00008 retired=0",
+   "P4 diag 0x6211 0xFFD0000C stop=DB_STOP_LOAD_FAULT fault=0xFFD0000C retired=0",
+   "P4 diag 0x2121 0xFFD0000C stop=DB_STOP_STORE_FAULT fault=0xFFD0000C retired=0",
+   "GROUP p4-neighbours pass checks=1474"
+  ]
+ },
+ "recipe": {
+  "command": "sh scripts/check.sh",
+  "cross_toolchain": "local tier only: sh-elf-as and sh-elf-objdump from the admitted Phase 9 toolchain (ctest timer_encoding_crosscheck)"
+ },
+ "expected_source": "Manual-cited literals written by hand from the SH7750 Hardware Manual before the Core change (tests/fixtures/sh4/timer_literals.json); the breadth rows of the suite were computed from each guest listing and those literals with a throwaway reference interpreter written from them, never from this Core; no expected value is taken from emulator output, compiler output or assembler output.",
+ "reference": "Renesas SH7750/SH7750S/SH7750R Group Hardware Manual R01UH0456EJ0702 Rev. 7.02",
+ "rights_status": {
+  "code": "original-local-authorized",
+  "assets": "none",
+  "generated_binary": "original-local-authorized",
+  "redistribution": "not-authorized-pending-owner-decision"
+ },
+ "independence_limit": "Author-derived from one manual (R01UH0456EJ0702 Rev. 7.02): the same author read the manual and wrote the expected values and the Core, no hardware or third-party emulator result was consulted and no second reader of the TMU or INTC chapters was read, so these literals are not an independent oracle. The time model is declared and synthetic; it is not a hardware timing claim.",
+ "declared_simplifications": [
+  {
+   "id": "tcr-unsupported-bits",
+   "stop": "DB_STOP_UNSUPPORTED_OPCODE",
+   "token": "TMU0-time-synthetic",
+   "phrase": "a TCR0 write with CKEG, reserved bits or TPSC above 2 is refused atomically with the register address as fault address and the store word as opcode"
+  },
+  {
+   "id": "tstr-unsupported-bits",
+   "stop": "DB_STOP_UNSUPPORTED_OPCODE",
+   "token": "TMU1-2",
+   "phrase": "a TSTR write with any of bits 7:1 set is refused atomically; TMU1, TMU2, TSTR2 and TOCR stay unsupported and keep their load and store faults"
+  },
+  {
+   "id": "p4-width-mask",
+   "stop": null,
+   "token": null,
+   "phrase": "an 8-bit or 16-bit store to a timer register is masked to its width and narrow loads sign-extend"
+  },
+  {
+   "id": "unf-write-one-noop",
+   "stop": null,
+   "token": null,
+   "phrase": "a written 1 never changes UNF and a write can never set it"
+  },
+  {
+   "id": "running-writes",
+   "stop": null,
+   "token": null,
+   "phrase": "TCNT writes, TPSC changes and STR0 0-to-1 restart the tick phase; TCOR writes, UNF-only TCR writes and TSTR writes keeping STR0 do not"
+  },
+  {
+   "id": "response-latency",
+   "stop": null,
+   "token": null,
+   "phrase": "no interrupt response latency and no flag-update race are modelled; acceptance happens at the next instruction boundary"
+  }
+ ],
+ "tiers": {
+  "portable": [
+   "timer_mutation_lane",
+   "timer_provenance",
+   "timer_state",
+   "timer_state_probe"
+  ],
+  "local-toolchain": [
+   "timer_encoding_crosscheck"
+  ]
+ }
+}

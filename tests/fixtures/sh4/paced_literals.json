@@ -1,0 +1,162 @@
+{
+  "schema": 1,
+  "fixture_id": "dreamblast-sh4-paced-literals-v1",
+  "reference": {
+    "document": "R01UH0456EJ0702",
+    "title": "Renesas SH7750/SH7750S/SH7750R Group Hardware Manual",
+    "revision": "Rev. 7.02",
+    "role": "primary"
+  },
+  "second_source": {
+    "document": "ADCS 7182230F",
+    "title": "STMicroelectronics/Hitachi SH-4 CPU Core Architecture",
+    "revision": "preliminary data 2002",
+    "role": "second reader only; non-authoritative mirror; supplies the per-instruction descriptions the primary chapter 7 tables lack"
+  },
+  "kinds": {
+    "M": "manual statement",
+    "S": "declared simplification or model choice, not a hardware claim; a failure means the declared model changed",
+    "D": "a statement of this guest's design, derived by arithmetic or layout from the guest source and the S entries; not a hardware claim"
+  },
+  "probe": {
+    "method": "The original guest source was compiled with the pinned toolchain and flags and the pinned linker script, the image was disassembled, every instruction word reachable from the entry, the interrupt handler and the vector was collected by following branches (99 words, 77 distinct, literal pools excluded), and each distinct word was run alone on the unmodified scene Core. Words that stopped with an unsupported-instruction stop and are not decoded forms refused only by an operand condition are listed. The compiler decided which encodings are needed; the literals below decide what each one does.",
+    "source_sha256": "f6c2f97d350b9ea1865e6b09843be9c2b332221ccd1df77f39eea2b782043bab",
+    "image_bytes": 1552,
+    "image_sha256": "33108bf5d4f32ec16fe8f90b62152f21c981fa1285f117196b84960a51afc64d",
+    "executed_words": 99,
+    "distinct_words": 77,
+    "refused_by_operand_condition": ["rte (needs SSR.MD, decoded)", "ldc Rm,SR (needs MD in the loaded value, decoded)"],
+    "unsupported": ["and-imm-r0", "shld"]
+  },
+  "encodings": [
+    {
+      "id": "and-imm-r0",
+      "mnemonic": "AND #imm,R0",
+      "pattern": "11001001iiiiiiii",
+      "mask": "0xFF00",
+      "match": "0xC900",
+      "kind": "M",
+      "citation": "R01UH0456EJ0702 Rev. 7.02, chapter 7 Instruction Set, Table 7.5 Logic Operation Instructions, page 220: AND #imm,R0, operation R0 & imm -> R0, code 11001001iiiiiiii, not privileged, T bit unchanged",
+      "second_source": "ADCS 7182230F, Table 41 Logic operation instructions page 169 (same row); instruction description AND #imm, R0 page 219: bitwise AND of R0 with the zero-extended 8-bit immediate, result in R0",
+      "semantics": "R0 receives R0 AND the immediate zero-extended to 32 bits, so the upper 24 bits of the result are always zero; no other register and not the T bit changes; the program counter advances by 2.",
+      "examples": [
+        {"word": "0xC900", "asm": "and #0,r0"},
+        {"word": "0xC90F", "asm": "and #15,r0"},
+        {"word": "0xC95A", "asm": "and #90,r0"},
+        {"word": "0xC9F0", "asm": "and #240,r0"},
+        {"word": "0xC9FF", "asm": "and #255,r0"}
+      ]
+    },
+    {
+      "id": "shld",
+      "mnemonic": "SHLD Rm,Rn",
+      "pattern": "0100nnnnmmmm1101",
+      "mask": "0xF00F",
+      "match": "0x400D",
+      "kind": "M",
+      "citation": "R01UH0456EJ0702 Rev. 7.02, chapter 7 Instruction Set, Table 7.6 Shift Instructions, page 221: SHLD Rm,Rn, left shift of Rn by Rm when the amount is positive and logical right shift [0 -> Rn] when it is negative, code 0100nnnnmmmm1101, not privileged, T bit unchanged",
+      "second_source": "ADCS 7182230F, Table 42 Shift instructions page 170 (same row); instruction description SHLD Rm, Rn page 433: the least significant 5 bits of Rm give the amount, Rm zero or positive shifts left, Rm negative shifts right logically by 32 minus the amount, and a negative Rm with a zero amount gives 0",
+      "semantics": "With the shift amount taken as the low five bits of Rm: when Rm is not negative (as a signed 32-bit value) Rn is shifted left by the amount, and an amount of 0 (including Rm = 32) leaves Rn unchanged; when Rm is negative and the amount is not 0, Rn is shifted right logically (zero fill) by 32 minus the amount; when Rm is negative and the amount is 0, Rn becomes 0. Only Rn changes (Rm is read first when n = m); the T bit is unchanged; the program counter advances by 2.",
+      "reading_note": "The condition column of the Table 7.6 SHLD row in both documents prints Rn where the description of the same instruction in the second source names Rm. The literals follow the description: Rm decides the direction and the amount.",
+      "examples": [
+        {"word": "0x403D", "asm": "shld r3,r0"},
+        {"word": "0x421D", "asm": "shld r1,r2"},
+        {"word": "0x433D", "asm": "shld r3,r3"},
+        {"word": "0x4CDD", "asm": "shld r13,r12"},
+        {"word": "0x4FFD", "asm": "shld r15,r15"}
+      ]
+    }
+  ],
+  "trampoline": [
+    {
+      "word": "0xD001",
+      "asm": "mov.l @(1,pc),r0",
+      "citation": "R01UH0456EJ0702 Rev. 7.02, Table 7.3 Fixed-Point Transfer Instructions, page 216: MOV.L @(disp,PC),Rn, (disp x 4 + PC & H'FFFFFFFC + 4) -> Rn, code 1101nnnndddddddd; at the vector address the literal is the word at +8"
+    },
+    {
+      "word": "0x402B",
+      "asm": "jmp @r0",
+      "citation": "R01UH0456EJ0702 Rev. 7.02, Table 7.7 Branch Instructions, page 222: JMP @Rn, delayed branch, Rn -> PC, code 0100nnnn00101011"
+    },
+    {
+      "word": "0x0009",
+      "asm": "nop",
+      "citation": "R01UH0456EJ0702 Rev. 7.02, Table 7.8 System Control Instructions, page 223: NOP, code 0000000000001001; the delay slot of the jump"
+    },
+    {
+      "word": "0x0009",
+      "asm": "nop",
+      "citation": "R01UH0456EJ0702 Rev. 7.02, Table 7.8 System Control Instructions, page 223: NOP; alignment padding that places the handler address literal on a 4-byte boundary"
+    }
+  ],
+  "model": [
+    {
+      "id": "paced-tcor0",
+      "kind": "S",
+      "statement": "The guest programs TCOR0 and TCNT0 with 0x100 and TCR0 with 0x0020 (underflow interrupt enable, TPSC /4), then sets STR0; the reload value is a guest design choice",
+      "value": {"tcor0": "0x100", "tcr0": "0x0020"}
+    },
+    {
+      "id": "paced-divisor",
+      "kind": "S",
+      "statement": "At TPSC 0 TCNT0 decrements once per 16 retired instructions in the declared synthetic time model of the timer literals file; no cycle timing is claimed",
+      "value": {"divisor": 16}
+    },
+    {
+      "id": "paced-period",
+      "kind": "S",
+      "statement": "One period between underflows is 16 * (TCOR0 + 1) = 4112 retired instructions; the period is required to be at least twice the longest handler and, with the handler, below the 16,384-instruction wait window of a single-stepping consumer",
+      "value": {"period": 4112, "window": 16384}
+    },
+    {
+      "id": "paced-tile-geometry",
+      "kind": "D",
+      "statement": "Tick t draws tile (t mod 16) of a row of 16 tiles of 16 by 16 pixels: x = 64 + 16 * (t mod 16), y = 64 to 79; nothing else is drawn",
+      "value": {"row_y": 64, "x0": 64, "tile": 16, "tiles": 16}
+    },
+    {
+      "id": "paced-colours",
+      "kind": "D",
+      "statement": "A tile is drawn green 0x07E0 when bit 2 of the sampled controller word is 1 (button A released) and red 0xF800 when it is 0 (pressed), in RGB565",
+      "value": {"released": "0x07E0", "pressed": "0xF800", "bit": 2}
+    },
+    {
+      "id": "paced-mailbox",
+      "kind": "D",
+      "statement": "Three 32-bit words: the completed tick count at 0x8C030000 (written after the pixels), the sampled controller word at 0x8C030004 (written by the main program) and the busy word at 0x8C030008 (1 first in the handler, 0 last)",
+      "value": {"tick": "0x8C030000", "sampled": "0x8C030004", "busy": "0x8C030008"}
+    },
+    {
+      "id": "paced-vector",
+      "kind": "D",
+      "statement": "The interrupt vector entry is at the image start plus 0x600 (VBR is the image start, the interrupt offset is 0x600) and holds the four trampoline words followed by the handler address",
+      "value": {"vector": "0x8C010600", "vbr": "0x8C010000"}
+    },
+    {
+      "id": "paced-status-word",
+      "kind": "D",
+      "statement": "The status register loaded to start interrupts is the data word _paced_sr_word, 0x40000000 (privileged mode, interrupt mask 0); a control replaces it with 0x400000F0 (mask 15) so the timer never interrupts",
+      "value": {"sr": "0x40000000", "masked": "0x400000F0"}
+    }
+  ],
+  "red_run": {
+    "recorded_against": "unmodified Core: src/dreamblast.c with the SHA-256 below, include/ identical to the baseline header",
+    "core_source_sha256": "e7d488784712f1a4bd23f91a4dd2653f900e3ea22cc246eb1815d51d1b73917d",
+    "sha256_role": "provenance metadata only; nothing later compares it with the tree",
+    "command": "scratch harness, not committed: create a scene machine, load the probed image at 0x8C010000 as its own entry, single-step with db_run(1) until the first stop that is not a budget stop",
+    "stop": "DB_STOP_UNSUPPORTED_OPCODE",
+    "pc": "0x8C0100E2",
+    "opcode": "0xC90F",
+    "retired": 4173,
+    "suite_command": "cc -std=c17 -O1 -Wall -Wextra -Wpedantic -I include -I build-p14/generated/Release tests/test_paced_state.c src/dreamblast.c -o build-p14/paced-red && build-p14/paced-red",
+    "suite_exit_code": 1,
+    "suite_line": "FAIL group=literals reason=stop:DB_STOP_UNSUPPORTED_OPCODE pc=0x8C01000A opcode=0xC900",
+    "groups": {
+      "literals": "red: first row stops DB_STOP_UNSUPPORTED_OPCODE at the AND #imm,R0 word",
+      "neighbours": "red: first anchor row stops DB_STOP_UNSUPPORTED_OPCODE at the AND #imm,R0 word",
+      "diagnostic": "green before and after by design: it pins the diagnostic-profile refusal that must survive the decode",
+      "slot": "red: the first listed word in the delay slot stops DB_STOP_UNSUPPORTED_OPCODE"
+    }
+  },
+  "independence_limit": "Author-derived from one manual (R01UH0456EJ0702 Rev. 7.02) with a second reading of the same instruction tables and the per-instruction descriptions in a mirrored copy of the SH-4 CPU Core Architecture document (ADCS 7182230F): the same author read the documents, wrote the expected values and wrote the Core decode, no hardware, no third-party emulator result and no assembler or compiler output was used as an oracle (the compiler only decided which encodings the probe lists), and no second reader checked these entries, so they are not an independent oracle. The time model is declared and synthetic; it is not a hardware timing claim."
+}

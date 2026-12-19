@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "rules": [
+    {"class": "excluded", "glob": ".clau?e/**"},
+    {"class": "excluded", "glob": "AGENT?.md"},
+    {"class": "excluded", "glob": "CLA?DE.md"},
+    {"class": "excluded", "glob": ".gitignore"},
+    {"class": "excluded", "glob": "LICENSE"},
+    {"class": "excluded", "glob": "tools/libretro/libretro.h"},
+    {"class": "excluded", "glob": "tests/required-controls.json"},
+    {"class": "excluded", "glob": "scripts/hoo?s/**"},
+    {"class": "excluded", "glob": "scripts/planning-commit.s?"},
+    {"class": "excluded", "glob": "scripts/setup-plannin?.sh"},
+    {"class": "docs", "glob": "docs/**"},
+    {"class": "docs", "glob": "README.md"},
+    {"class": "source", "glob": "src/**"},
+    {"class": "source", "glob": "include/**"},
+    {"class": "source", "glob": "loader/**"},
+    {"class": "source", "glob": "disc/**"},
+    {"class": "product-tools", "glob": "tools/linux/**"},
+    {"class": "product-tools", "glob": "tools/libretro/**"},
+    {"class": "product-tools", "glob": "tools/release/**"},
+    {"class": "product-tools", "glob": "tools/*.c"},
+    {"class": "product-tools", "glob": "CMakeLists.txt"},
+    {"class": "product-tools", "glob": "cmake/**"},
+    {"class": "verification", "glob": "tests/**"},
+    {"class": "verification", "glob": "scripts/**"},
+    {"class": "verification", "glob": ".github/**"},
+    {"class": "verification", "glob": "tools/**"}
+  ]
+}

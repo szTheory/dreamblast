@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "fixture_id": "dreamblast-original-compiled-c-v1",
+  "profile": "dreamcast-direct-load-scene",
+  "source_sha256": {
+    "tests/fixtures/sh4/compiled.c": "5ee0c4d15c3938577dfc6d7234e7cc10c7d05186f675b98826fcd3595bb8967a",
+    "tests/fixtures/sh4/compiled.ld": "b6e4c893f461af95acf1dc4fb8ace2050dc79e023b15c6f273eb027d4f9895dd",
+    "tests/consumer/compiled.c": "04da0e54c68295fabe4461ab9ed560021a0c4ee5ee94a75ca15a66c4096357cb"
+  },
+  "image": {
+    "bytes": 172,
+    "sha256": "4af23063b51d23b4c88049e29d4a226460f814550990cdb2cd7f532fad998b87",
+    "load": 2348875776,
+    "entry": 2348875776,
+    "bss_start": 2348941312,
+    "bss_end": 2348941312
+  },
+  "oracle": {
+    "rectangle": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "neutral_rgb565": 2016,
+    "pressed_rgb565": 63488,
+    "background_rgb565": 0,
+    "completion_address": 2349006848,
+    "completion_value": 3222732801,
+    "max_retired": 65536
+  },
+  "rights": {
+    "code": "original-local-authorized",
+    "assets": "none",
+    "runtime": "none-linked",
+    "generated_binary": "original-local-authorized",
+    "redistribution": "not-authorized-pending-owner-decision"
+  },
+  "reference": "https://www.renesas.com/en/document/mas/sh-4-software-manual",
+  "instruction_evidence": "Observed GCC output: MOV.L displacement store, MOV.W PC literal, TST immediate, BT and BF/S; independent literals in tests/test_compiled_cpu.c. Other scene semantics retain prior sources."
+}

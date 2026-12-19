@@ -1,0 +1,378 @@
+{
+  "schema": 3,
+  "status": "qualified",
+  "mode": "single-arm",
+  "configuration": "Release",
+  "guest_clock_hz": 200000000,
+  "minimum_instructions_per_sample": 500000000,
+  "minimum_samples": 3,
+  "measurement_band_percent": 5,
+  "measurement_interpretation": "changes below 5% are below the measurement band; no performance pass threshold",
+  "timing_scope": "wall seconds are process elapsed around each sample subprocess; they include process startup and JSON output, not pure core time",
+  "platform": {
+    "name": "Darwin 25.6.0",
+    "architecture": "arm64",
+    "translation": "native"
+  },
+  "loads": {
+    "before": [
+      7.166015625,
+      9.64990234375,
+      13.3681640625
+    ],
+    "after": [
+      6.3173828125,
+      9.2978515625,
+      13.1552734375
+    ]
+  },
+  "arm": {
+    "api_revision": 10,
+    "git_commit": "1162a03f27adc4420071332e9480edc81f490b5e",
+    "build_identity": "dreamblast-369e0ccd8716abc0a7ca456477a20fa375c9e37a93f6cd458a84b20fccd26f79",
+    "binary_sha256": "f91efa5ca1764b3222242646389ddcd87ac444733ecc7760c6373fe50f6d05e7",
+    "compiler": "AppleClang",
+    "compiler_version": "21.0.0.21000101",
+    "generator": "Unix Makefiles",
+    "configuration": "Release",
+    "sanitizers": "OFF",
+    "throughput_source_sha256": "f4315d7fcf2ba61b744c0c835a1cdaef2cdcfee3ffb18ff3142572d51c9bbcca",
+    "core_sources": [
+      "src/db_cpu.c",
+      "src/db_fpu.c",
+      "src/db_gd_g1.c",
+      "src/db_gd_sys.c",
+      "src/db_holly.c",
+      "src/dreamblast.c"
+    ],
+    "effective_compile_options": {
+      "src/db_cpu.c": [
+        "<COMPILER>",
+        "-I<SOURCE_ROOT>/include",
+        "-I<BUILD_ROOT>/generated/Release",
+        "-O3",
+        "-DNDEBUG",
+        "-std=c17",
+        "-arch",
+        "arm64",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Werror",
+        "-o",
+        "<OUTPUT>",
+        "-c",
+        "<INPUT>"
+      ],
+      "src/db_fpu.c": [
+        "<COMPILER>",
+        "-I<SOURCE_ROOT>/include",
+        "-I<BUILD_ROOT>/generated/Release",
+        "-O3",
+        "-DNDEBUG",
+        "-std=c17",
+        "-arch",
+        "arm64",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Werror",
+        "-o",
+        "<OUTPUT>",
+        "-c",
+        "<INPUT>"
+      ],
+      "src/db_gd_g1.c": [
+        "<COMPILER>",
+        "-I<SOURCE_ROOT>/include",
+        "-I<BUILD_ROOT>/generated/Release",
+        "-O3",
+        "-DNDEBUG",
+        "-std=c17",
+        "-arch",
+        "arm64",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Werror",
+        "-o",
+        "<OUTPUT>",
+        "-c",
+        "<INPUT>"
+      ],
+      "src/db_gd_sys.c": [
+        "<COMPILER>",
+        "-I<SOURCE_ROOT>/include",
+        "-I<BUILD_ROOT>/generated/Release",
+        "-O3",
+        "-DNDEBUG",
+        "-std=c17",
+        "-arch",
+        "arm64",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Werror",
+        "-o",
+        "<OUTPUT>",
+        "-c",
+        "<INPUT>"
+      ],
+      "src/db_holly.c": [
+        "<COMPILER>",
+        "-I<SOURCE_ROOT>/include",
+        "-I<BUILD_ROOT>/generated/Release",
+        "-O3",
+        "-DNDEBUG",
+        "-std=c17",
+        "-arch",
+        "arm64",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Werror",
+        "-o",
+        "<OUTPUT>",
+        "-c",
+        "<INPUT>"
+      ],
+      "src/dreamblast.c": [
+        "<COMPILER>",
+        "-I<SOURCE_ROOT>/include",
+        "-I<BUILD_ROOT>/generated/Release",
+        "-O3",
+        "-DNDEBUG",
+        "-std=c17",
+        "-arch",
+        "arm64",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Werror",
+        "-o",
+        "<OUTPUT>",
+        "-c",
+        "<INPUT>"
+      ],
+      "tools/throughput.c": [
+        "<COMPILER>",
+        "-I<SOURCE_ROOT>/include",
+        "-O3",
+        "-DNDEBUG",
+        "-std=c17",
+        "-arch",
+        "arm64",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Werror",
+        "-o",
+        "<OUTPUT>",
+        "-c",
+        "<INPUT>"
+      ]
+    }
+  },
+  "workloads": {
+    "diagnostic-branch": {
+      "input": {
+        "kind": "embedded-program",
+        "bytes": 4,
+        "sha256": "1dfae308a7f817a4d025b80e7fd5c9b028b213e853ad6c91d0bed30b899bd2f7"
+      },
+      "instructions_per_sample": 500000000,
+      "sample_count": 3,
+      "samples": [
+        {
+          "index": 0,
+          "workload": "diagnostic-branch",
+          "seconds": 1.556680792,
+          "instructions": 500000000,
+          "calls": 500,
+          "retired": 500000000,
+          "api_revision": 10,
+          "build_identity": "dreamblast-369e0ccd8716abc0a7ca456477a20fa375c9e37a93f6cd458a84b20fccd26f79",
+          "binary_sha256": "f91efa5ca1764b3222242646389ddcd87ac444733ecc7760c6373fe50f6d05e7",
+          "real_time_factor": 1.605981144527413,
+          "cpu_seconds_per_guest_second": 0.6226723168,
+          "final_state_hash": "4a951e47957acf37"
+        },
+        {
+          "index": 1,
+          "workload": "diagnostic-branch",
+          "seconds": 1.548804583,
+          "instructions": 500000000,
+          "calls": 500,
+          "retired": 500000000,
+          "api_revision": 10,
+          "build_identity": "dreamblast-369e0ccd8716abc0a7ca456477a20fa375c9e37a93f6cd458a84b20fccd26f79",
+          "binary_sha256": "f91efa5ca1764b3222242646389ddcd87ac444733ecc7760c6373fe50f6d05e7",
+          "real_time_factor": 1.6141481161926547,
+          "cpu_seconds_per_guest_second": 0.6195218332,
+          "final_state_hash": "4a951e47957acf37"
+        },
+        {
+          "index": 2,
+          "workload": "diagnostic-branch",
+          "seconds": 1.562476708,
+          "instructions": 500000000,
+          "calls": 500,
+          "retired": 500000000,
+          "api_revision": 10,
+          "build_identity": "dreamblast-369e0ccd8716abc0a7ca456477a20fa375c9e37a93f6cd458a84b20fccd26f79",
+          "binary_sha256": "f91efa5ca1764b3222242646389ddcd87ac444733ecc7760c6373fe50f6d05e7",
+          "real_time_factor": 1.6000238513635494,
+          "cpu_seconds_per_guest_second": 0.6249906832,
+          "final_state_hash": "4a951e47957acf37"
+        }
+      ],
+      "summary": {
+        "median_seconds": 1.556680792,
+        "min_seconds": 1.548804583,
+        "max_seconds": 1.562476708,
+        "instructions_per_second": 321196228.9054826,
+        "median_real_time_factor": 1.605981144527413,
+        "min_real_time_factor": 1.6000238513635494,
+        "max_real_time_factor": 1.6141481161926547,
+        "median_cpu_seconds_per_guest_second": 0.6226723168,
+        "min_cpu_seconds_per_guest_second": 0.6195218332,
+        "max_cpu_seconds_per_guest_second": 0.6249906832,
+        "final_state_hash": "4a951e47957acf37"
+      }
+    },
+    "interactive-neutral": {
+      "input": {
+        "kind": "encoded-source-case",
+        "source": "tests/test_interactive_devices.c",
+        "case": "case_interactive_guest_words",
+        "bytes": 484,
+        "sha256": "0c5b37780d23a3facda1e374508569818337db3ae19244419d47f57a73b48007"
+      },
+      "instructions_per_sample": 500000000,
+      "sample_count": 3,
+      "samples": [
+        {
+          "index": 0,
+          "workload": "interactive-neutral",
+          "seconds": 2.064722375,
+          "instructions": 500000000,
+          "calls": 500,
+          "retired": 500000000,
+          "api_revision": 10,
+          "build_identity": "dreamblast-369e0ccd8716abc0a7ca456477a20fa375c9e37a93f6cd458a84b20fccd26f79",
+          "binary_sha256": "f91efa5ca1764b3222242646389ddcd87ac444733ecc7760c6373fe50f6d05e7",
+          "real_time_factor": 1.2108165389547831,
+          "cpu_seconds_per_guest_second": 0.8258889500000001,
+          "final_state_hash": "5f363c8531e538f5"
+        },
+        {
+          "index": 1,
+          "workload": "interactive-neutral",
+          "seconds": 2.102542167,
+          "instructions": 500000000,
+          "calls": 500,
+          "retired": 500000000,
+          "api_revision": 10,
+          "build_identity": "dreamblast-369e0ccd8716abc0a7ca456477a20fa375c9e37a93f6cd458a84b20fccd26f79",
+          "binary_sha256": "f91efa5ca1764b3222242646389ddcd87ac444733ecc7760c6373fe50f6d05e7",
+          "real_time_factor": 1.189036795189278,
+          "cpu_seconds_per_guest_second": 0.8410168668000001,
+          "final_state_hash": "5f363c8531e538f5"
+        },
+        {
+          "index": 2,
+          "workload": "interactive-neutral",
+          "seconds": 2.103570125,
+          "instructions": 500000000,
+          "calls": 500,
+          "retired": 500000000,
+          "api_revision": 10,
+          "build_identity": "dreamblast-369e0ccd8716abc0a7ca456477a20fa375c9e37a93f6cd458a84b20fccd26f79",
+          "binary_sha256": "f91efa5ca1764b3222242646389ddcd87ac444733ecc7760c6373fe50f6d05e7",
+          "real_time_factor": 1.1884557449683308,
+          "cpu_seconds_per_guest_second": 0.84142805,
+          "final_state_hash": "5f363c8531e538f5"
+        }
+      ],
+      "summary": {
+        "median_seconds": 2.102542167,
+        "min_seconds": 2.064722375,
+        "max_seconds": 2.103570125,
+        "instructions_per_second": 237807359.0378556,
+        "median_real_time_factor": 1.189036795189278,
+        "min_real_time_factor": 1.1884557449683308,
+        "max_real_time_factor": 1.2108165389547831,
+        "median_cpu_seconds_per_guest_second": 0.8410168668000001,
+        "min_cpu_seconds_per_guest_second": 0.8258889500000001,
+        "max_cpu_seconds_per_guest_second": 0.84142805,
+        "final_state_hash": "5f363c8531e538f5"
+      }
+    },
+    "system-forms": {
+      "input": {
+        "kind": "embedded-system-forms",
+        "bytes": 20,
+        "sha256": "d79299ecb43f456284fdaeedd73466eb128ca2795d5ea806ced934f9d949372c"
+      },
+      "instructions_per_sample": 500000000,
+      "sample_count": 3,
+      "samples": [
+        {
+          "index": 0,
+          "workload": "system-forms",
+          "seconds": 2.198783208,
+          "instructions": 500000000,
+          "calls": 500,
+          "retired": 500000000,
+          "api_revision": 10,
+          "build_identity": "dreamblast-369e0ccd8716abc0a7ca456477a20fa375c9e37a93f6cd458a84b20fccd26f79",
+          "binary_sha256": "f91efa5ca1764b3222242646389ddcd87ac444733ecc7760c6373fe50f6d05e7",
+          "real_time_factor": 1.1369924924403916,
+          "cpu_seconds_per_guest_second": 0.8795132832,
+          "final_state_hash": "88677ae5f282012f"
+        },
+        {
+          "index": 1,
+          "workload": "system-forms",
+          "seconds": 2.554839459,
+          "instructions": 500000000,
+          "calls": 500,
+          "retired": 500000000,
+          "api_revision": 10,
+          "build_identity": "dreamblast-369e0ccd8716abc0a7ca456477a20fa375c9e37a93f6cd458a84b20fccd26f79",
+          "binary_sha256": "f91efa5ca1764b3222242646389ddcd87ac444733ecc7760c6373fe50f6d05e7",
+          "real_time_factor": 0.9785350665354664,
+          "cpu_seconds_per_guest_second": 1.0219357836,
+          "final_state_hash": "88677ae5f282012f"
+        },
+        {
+          "index": 2,
+          "workload": "system-forms",
+          "seconds": 2.232107334,
+          "instructions": 500000000,
+          "calls": 500,
+          "retired": 500000000,
+          "api_revision": 10,
+          "build_identity": "dreamblast-369e0ccd8716abc0a7ca456477a20fa375c9e37a93f6cd458a84b20fccd26f79",
+          "binary_sha256": "f91efa5ca1764b3222242646389ddcd87ac444733ecc7760c6373fe50f6d05e7",
+          "real_time_factor": 1.1200178243758236,
+          "cpu_seconds_per_guest_second": 0.8928429336000001,
+          "final_state_hash": "88677ae5f282012f"
+        }
+      ],
+      "summary": {
+        "median_seconds": 2.232107334,
+        "min_seconds": 2.198783208,
+        "max_seconds": 2.554839459,
+        "instructions_per_second": 224003564.87516472,
+        "median_real_time_factor": 1.1200178243758236,
+        "min_real_time_factor": 0.9785350665354664,
+        "max_real_time_factor": 1.1369924924403916,
+        "median_cpu_seconds_per_guest_second": 0.8928429336000001,
+        "min_cpu_seconds_per_guest_second": 0.8795132832,
+        "max_cpu_seconds_per_guest_second": 1.0219357836,
+        "final_state_hash": "88677ae5f282012f"
+      }
+    }
+  }
+}

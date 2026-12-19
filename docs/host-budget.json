@@ -1,0 +1,25 @@
+{
+  "constants": {
+    "DB_LIBRETRO_FRAME_NS": 16666666,
+    "DB_LIBRETRO_MAX_SLICES": 6,
+    "DB_LIBRETRO_SLICE_WORK": 65536,
+    "DB_LIBRETRO_STALL_CAP_NS": 100000000
+  },
+  "guest_instructions_per_frame": 393216,
+  "harness": "tools/libretro_harness.py",
+  "measured": {
+    "clock": "process_cpu_time",
+    "run_seconds": 0.0032397080000000633,
+    "samples": 3,
+    "seed": 7,
+    "stage": "disc",
+    "terminal_seconds": 0.0001344380000000145
+  },
+  "platform": {
+    "architecture": "x86_64",
+    "name": "Linux x86_64 (libretro build container)"
+  },
+  "schema": 1,
+  "source": "tools/libretro/dreamblast_libretro.c",
+  "status": "unchanged"
+}

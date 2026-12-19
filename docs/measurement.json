@@ -1,0 +1,1109 @@
+{
+  "schema": 2,
+  "status": "qualified",
+  "mode": "ab",
+  "configuration": "Release",
+  "minimum_pairs": 10,
+  "minimum_instructions_per_sample": 500000000,
+  "measurement_band_percent": 5,
+  "measurement_interpretation": "changes below 5% are below the measurement band; no performance pass threshold",
+  "platform": {
+    "name": "Darwin 25.6.0",
+    "architecture": "arm64",
+    "translation": "native"
+  },
+  "loads": {
+    "before": [
+      3.00927734375,
+      3.3916015625,
+      4.08154296875
+    ],
+    "after": [
+      2.5390625,
+      3.1005859375,
+      3.87353515625
+    ]
+  },
+  "arms": {
+    "baseline": {
+      "api_revision": 5,
+      "git_commit": "b66c819471b59fdcb64192fac05efcb418c8551b",
+      "build_identity": "dreamblast-9270b099d35597a87b353909bebf1f3f016de6e713225982659f89ea0b27aa96",
+      "binary_sha256": "150f467d3047efb3b3d712cbe3c47df1b2cbc4d49a49aee7615345c133722f73",
+      "compiler": "AppleClang",
+      "compiler_version": "21.0.0.21000101",
+      "generator": "Unix Makefiles",
+      "configuration": "Release",
+      "sanitizers": "OFF",
+      "throughput_source_sha256": "3195d835836a62456c4029fef6f2bb993fc074e547b56b727b98e5ba60478628",
+      "core_sources": [
+        "src/dreamblast.c"
+      ],
+      "effective_compile_options": {
+        "src/dreamblast.c": [
+          "<COMPILER>",
+          "-I<SOURCE_ROOT>/include",
+          "-I<BUILD_ROOT>/generated/Release",
+          "-O3",
+          "-DNDEBUG",
+          "-std=c17",
+          "-Wall",
+          "-Wextra",
+          "-Wpedantic",
+          "-Werror",
+          "-o",
+          "<OUTPUT>",
+          "-c",
+          "<INPUT>"
+        ],
+        "tools/throughput.c": [
+          "<COMPILER>",
+          "-I<SOURCE_ROOT>/include",
+          "-O3",
+          "-DNDEBUG",
+          "-std=c17",
+          "-Wall",
+          "-Wextra",
+          "-Wpedantic",
+          "-Werror",
+          "-o",
+          "<OUTPUT>",
+          "-c",
+          "<INPUT>"
+        ]
+      }
+    },
+    "final": {
+      "api_revision": 6,
+      "git_commit": "e6d1d2d4b50fb967fd2bab12a9a1079fc55416f7",
+      "build_identity": "dreamblast-0b91b37b72c4af65c475a7ce71a14637ba7a5a1b9ecd8e5f0aaf8cc8f1f1aa43",
+      "binary_sha256": "09167b40b29e7a4145adf90ca9744169da48e8666f1fbd7a0dbfaaaf2473ce2d",
+      "compiler": "AppleClang",
+      "compiler_version": "21.0.0.21000101",
+      "generator": "Unix Makefiles",
+      "configuration": "Release",
+      "sanitizers": "OFF",
+      "throughput_source_sha256": "3195d835836a62456c4029fef6f2bb993fc074e547b56b727b98e5ba60478628",
+      "core_sources": [
+        "src/db_cpu.c",
+        "src/dreamblast.c"
+      ],
+      "effective_compile_options": {
+        "src/db_cpu.c": [
+          "<COMPILER>",
+          "-I<SOURCE_ROOT>/include",
+          "-I<BUILD_ROOT>/generated/Release",
+          "-O3",
+          "-DNDEBUG",
+          "-std=c17",
+          "-Wall",
+          "-Wextra",
+          "-Wpedantic",
+          "-Werror",
+          "-o",
+          "<OUTPUT>",
+          "-c",
+          "<INPUT>"
+        ],
+        "src/dreamblast.c": [
+          "<COMPILER>",
+          "-I<SOURCE_ROOT>/include",
+          "-I<BUILD_ROOT>/generated/Release",
+          "-O3",
+          "-DNDEBUG",
+          "-std=c17",
+          "-Wall",
+          "-Wextra",
+          "-Wpedantic",
+          "-Werror",
+          "-o",
+          "<OUTPUT>",
+          "-c",
+          "<INPUT>"
+        ],
+        "tools/throughput.c": [
+          "<COMPILER>",
+          "-I<SOURCE_ROOT>/include",
+          "-O3",
+          "-DNDEBUG",
+          "-std=c17",
+          "-Wall",
+          "-Wextra",
+          "-Wpedantic",
+          "-Werror",
+          "-o",
+          "<OUTPUT>",
+          "-c",
+          "<INPUT>"
+        ]
+      }
+    }
+  },
+  "workloads": {
+    "diagnostic-branch": {
+      "input": {
+        "kind": "embedded-program",
+        "bytes": 4,
+        "sha256": "1dfae308a7f817a4d025b80e7fd5c9b028b213e853ad6c91d0bed30b899bd2f7"
+      },
+      "instructions_per_sample": 500000000,
+      "pair_count": 10,
+      "pairs": [
+        {
+          "index": 0,
+          "order": [
+            "baseline",
+            "final"
+          ],
+          "samples": {
+            "baseline": {
+              "workload": "diagnostic-branch",
+              "seconds": 2.252998209,
+              "instructions": 500000000,
+              "calls": 500,
+              "retired": 500000000,
+              "api_revision": 5,
+              "build_identity": "dreamblast-9270b099d35597a87b353909bebf1f3f016de6e713225982659f89ea0b27aa96",
+              "binary_sha256": "150f467d3047efb3b3d712cbe3c47df1b2cbc4d49a49aee7615345c133722f73"
+            },
+            "final": {
+              "workload": "diagnostic-branch",
+              "seconds": 1.167825958,
+              "instructions": 500000000,
+              "calls": 500,
+              "retired": 500000000,
+              "api_revision": 6,
+              "build_identity": "dreamblast-0b91b37b72c4af65c475a7ce71a14637ba7a5a1b9ecd8e5f0aaf8cc8f1f1aa43",
+              "binary_sha256": "09167b40b29e7a4145adf90ca9744169da48e8666f1fbd7a0dbfaaaf2473ce2d"
+            }
+          }
+        },
+        {
+          "index": 1,
+          "order": [
+            "final",
+            "baseline"
+          ],
+          "samples": {
+            "baseline": {
+              "workload": "diagnostic-branch",
+              "seconds": 2.221749834,
+              "instructions": 500000000,
+              "calls": 500,
+              "retired": 500000000,
+              "api_revision": 5,
+              "build_identity": "dreamblast-9270b099d35597a87b353909bebf1f3f016de6e713225982659f89ea0b27aa96",
+              "binary_sha256": "150f467d3047efb3b3d712cbe3c47df1b2cbc4d49a49aee7615345c133722f73"
+            },
+            "final": {
+              "workload": "diagnostic-branch",
+              "seconds": 1.127036959,
+              "instructions": 500000000,
+              "calls": 500,
+              "retired": 500000000,
+              "api_revision": 6,
+              "build_identity": "dreamblast-0b91b37b72c4af65c475a7ce71a14637ba7a5a1b9ecd8e5f0aaf8cc8f1f1aa43",
+              "binary_sha256": "09167b40b29e7a4145adf90ca9744169da48e8666f1fbd7a0dbfaaaf2473ce2d"
+            }
+          }
+        },
+        {
+          "index": 2,
+          "order": [
+            "baseline",
+            "final"
+          ],
+          "samples": {
+            "baseline": {
+              "workload": "diagnostic-branch",
+              "seconds": 2.410525208,
+              "instructions": 500000000,
+              "calls": 500,
+              "retired": 500000000,
+              "api_revision": 5,
+              "build_identity": "dreamblast-9270b099d35597a87b353909bebf1f3f016de6e713225982659f89ea0b27aa96",
+              "binary_sha256": "150f467d3047efb3b3d712cbe3c47df1b2cbc4d49a49aee7615345c133722f73"
+            },
+            "final": {
+              "workload": "diagnostic-branch",
+              "seconds": 1.148037709,
+              "instructions": 500000000,
+              "calls": 500,
+              "retired": 500000000,
+              "api_revision": 6,
+              "build_identity": "dreamblast-0b91b37b72c4af65c475a7ce71a14637ba7a5a1b9ecd8e5f0aaf8cc8f1f1aa43",
+              "binary_sha256": "09167b40b29e7a4145adf90ca9744169da48e8666f1fbd7a0dbfaaaf2473ce2d"
+            }
+          }
+        },
+        {
+          "index": 3,
+          "order": [
+            "final",
+            "baseline"
+          ],
+          "samples": {
+            "baseline": {
+              "workload": "diagnostic-branch",
+              "seconds": 2.215310875,
+              "instructions": 500000000,
+              "calls": 500,
+              "retired": 500000000,
+              "api_revision": 5,
+              "build_identity": "dreamblast-9270b099d35597a87b353909bebf1f3f016de6e713225982659f89ea0b27aa96",
+              "binary_sha256": "150f467d3047efb3b3d712cbe3c47df1b2cbc4d49a49aee7615345c133722f73"
+            },
+            "final": {
+              "workload": "diagnostic-branch",
+              "seconds": 1.1506295,
+              "instructions": 500000000,
+              "calls": 500,
+              "retired": 500000000,
+              "api_revision": 6,
+              "build_identity": "dreamblast-0b91b37b72c4af65c475a7ce71a14637ba7a5a1b9ecd8e5f0aaf8cc8f1f1aa43",
+              "binary_sha256": "09167b40b29e7a4145adf90ca9744169da48e8666f1fbd7a0dbfaaaf2473ce2d"
+            }
+          }
+        },
+        {
+          "index": 4,
+          "order": [
+            "baseline",
+            "final"
+          ],
+          "samples": {
+            "baseline": {
+              "workload": "diagnostic-branch",
+              "seconds": 2.257476041,
+              "instructions": 500000000,
+              "calls": 500,
+              "retired": 500000000,
+              "api_revision": 5,
+              "build_identity": "dreamblast-9270b099d35597a87b353909bebf1f3f016de6e713225982659f89ea0b27aa96",
+              "binary_sha256": "150f467d3047efb3b3d712cbe3c47df1b2cbc4d49a49aee7615345c133722f73"
+            },
+            "final": {
+              "workload": "diagnostic-branch",
+              "seconds": 1.164816334,
+              "instructions": 500000000,
+              "calls": 500,
+              "retired": 500000000,
+              "api_revision": 6,
+              "build_identity": "dreamblast-0b91b37b72c4af65c475a7ce71a14637ba7a5a1b9ecd8e5f0aaf8cc8f1f1aa43",
+              "binary_sha256": "09167b40b29e7a4145adf90ca9744169da48e8666f1fbd7a0dbfaaaf2473ce2d"
+            }
+          }
+        },
+        {
+          "index": 5,
+          "order": [
+            "final",
+            "baseline"
+          ],
+          "samples": {
+            "baseline": {
+              "workload": "diagnostic-branch",
+              "seconds": 2.203951375,
+              "instructions": 500000000,
+              "calls": 500,
+              "retired": 500000000,
+              "api_revision": 5,
+              "build_identity": "dreamblast-9270b099d35597a87b353909bebf1f3f016de6e713225982659f89ea0b27aa96",
+              "binary_sha256": "150f467d3047efb3b3d712cbe3c47df1b2cbc4d49a49aee7615345c133722f73"
+            },
+            "final": {
+              "workload": "diagnostic-branch",
+              "seconds": 1.151328917,
+              "instructions": 500000000,
+              "calls": 500,
+              "retired": 500000000,
+              "api_revision": 6,
+              "build_identity": "dreamblast-0b91b37b72c4af65c475a7ce71a14637ba7a5a1b9ecd8e5f0aaf8cc8f1f1aa43",
+              "binary_sha256": "09167b40b29e7a4145adf90ca9744169da48e8666f1fbd7a0dbfaaaf2473ce2d"
+            }
+          }
+        },
+        {
+          "index": 6,
+          "order": [
+            "baseline",
+            "final"
+          ],
+          "samples": {
+            "baseline": {
+              "workload": "diagnostic-branch",
+              "seconds": 2.310493083,
+              "instructions": 500000000,
+              "calls": 500,
+              "retired": 500000000,
+              "api_revision": 5,
+              "build_identity": "dreamblast-9270b099d35597a87b353909bebf1f3f016de6e713225982659f89ea0b27aa96",
+              "binary_sha256": "150f467d3047efb3b3d712cbe3c47df1b2cbc4d49a49aee7615345c133722f73"
+            },
+            "final": {
+              "workload": "diagnostic-branch",
+              "seconds": 1.149943125,
+              "instructions": 500000000,
+              "calls": 500,
+              "retired": 500000000,
+              "api_revision": 6,
+              "build_identity": "dreamblast-0b91b37b72c4af65c475a7ce71a14637ba7a5a1b9ecd8e5f0aaf8cc8f1f1aa43",
+              "binary_sha256": "09167b40b29e7a4145adf90ca9744169da48e8666f1fbd7a0dbfaaaf2473ce2d"
+            }
+          }
+        },
+        {
+          "index": 7,
+          "order": [
+            "final",
+            "baseline"
+          ],
+          "samples": {
+            "baseline": {
+              "workload": "diagnostic-branch",
+              "seconds": 2.1626945,
+              "instructions": 500000000,
+              "calls": 500,
+              "retired": 500000000,
+              "api_revision": 5,
+              "build_identity": "dreamblast-9270b099d35597a87b353909bebf1f3f016de6e713225982659f89ea0b27aa96",
+              "binary_sha256": "150f467d3047efb3b3d712cbe3c47df1b2cbc4d49a49aee7615345c133722f73"
+            },
+            "final": {
+              "workload": "diagnostic-branch",
+              "seconds": 1.221866875,
+              "instructions": 500000000,
+              "calls": 500,
+              "retired": 500000000,
+              "api_revision": 6,
+              "build_identity": "dreamblast-0b91b37b72c4af65c475a7ce71a14637ba7a5a1b9ecd8e5f0aaf8cc8f1f1aa43",
+              "binary_sha256": "09167b40b29e7a4145adf90ca9744169da48e8666f1fbd7a0dbfaaaf2473ce2d"
+            }
+          }
+        },
+        {
+          "index": 8,
+          "order": [
+            "baseline",
+            "final"
+          ],
+          "samples": {
+            "baseline": {
+              "workload": "diagnostic-branch",
+              "seconds": 2.152480375,
+              "instructions": 500000000,
+              "calls": 500,
+              "retired": 500000000,
+              "api_revision": 5,
+              "build_identity": "dreamblast-9270b099d35597a87b353909bebf1f3f016de6e713225982659f89ea0b27aa96",
+              "binary_sha256": "150f467d3047efb3b3d712cbe3c47df1b2cbc4d49a49aee7615345c133722f73"
+            },
+            "final": {
+              "workload": "diagnostic-branch",
+              "seconds": 1.1295535,
+              "instructions": 500000000,
+              "calls": 500,
+              "retired": 500000000,
+              "api_revision": 6,
+              "build_identity": "dreamblast-0b91b37b72c4af65c475a7ce71a14637ba7a5a1b9ecd8e5f0aaf8cc8f1f1aa43",
+              "binary_sha256": "09167b40b29e7a4145adf90ca9744169da48e8666f1fbd7a0dbfaaaf2473ce2d"
+            }
+          }
+        },
+        {
+          "index": 9,
+          "order": [
+            "final",
+            "baseline"
+          ],
+          "samples": {
+            "baseline": {
+              "workload": "diagnostic-branch",
+              "seconds": 2.283498334,
+              "instructions": 500000000,
+              "calls": 500,
+              "retired": 500000000,
+              "api_revision": 5,
+              "build_identity": "dreamblast-9270b099d35597a87b353909bebf1f3f016de6e713225982659f89ea0b27aa96",
+              "binary_sha256": "150f467d3047efb3b3d712cbe3c47df1b2cbc4d49a49aee7615345c133722f73"
+            },
+            "final": {
+              "workload": "diagnostic-branch",
+              "seconds": 1.140334958,
+              "instructions": 500000000,
+              "calls": 500,
+              "retired": 500000000,
+              "api_revision": 6,
+              "build_identity": "dreamblast-0b91b37b72c4af65c475a7ce71a14637ba7a5a1b9ecd8e5f0aaf8cc8f1f1aa43",
+              "binary_sha256": "09167b40b29e7a4145adf90ca9744169da48e8666f1fbd7a0dbfaaaf2473ce2d"
+            }
+          }
+        }
+      ],
+      "summary": {
+        "baseline": {
+          "median_seconds": 2.2373740215,
+          "min_seconds": 2.152480375,
+          "max_seconds": 2.410525208,
+          "instructions_per_second": 223476269.5889289
+        },
+        "final": {
+          "median_seconds": 1.1502863125,
+          "min_seconds": 1.127036959,
+          "max_seconds": 1.221866875,
+          "instructions_per_second": 434674388.9469692
+        },
+        "time_ratio_final_over_baseline": {
+          "median": 0.5171623757414086,
+          "min": 0.47626040382814366,
+          "max": 0.5649743294764933
+        },
+        "speedup_final_over_baseline": 1.9336286762284112
+      }
+    },
+    "interactive-neutral": {
+      "input": {
+        "kind": "encoded-source-case",
+        "source": "tests/test_interactive_devices.c",
+        "case": "case_interactive_guest_words",
+        "bytes": 484,
+        "sha256": "0c5b37780d23a3facda1e374508569818337db3ae19244419d47f57a73b48007"
+      },
+      "instructions_per_sample": 500000000,
+      "pair_count": 10,
+      "pairs": [
+        {
+          "index": 0,
+          "order": [
+            "baseline",
+            "final"
+          ],
+          "samples": {
+            "baseline": {
+              "workload": "interactive-neutral",
+              "seconds": 2.276287667,
+              "instructions": 500000000,
+              "calls": 500,
+              "retired": 500000000,
+              "api_revision": 5,
+              "build_identity": "dreamblast-9270b099d35597a87b353909bebf1f3f016de6e713225982659f89ea0b27aa96",
+              "binary_sha256": "150f467d3047efb3b3d712cbe3c47df1b2cbc4d49a49aee7615345c133722f73"
+            },
+            "final": {
+              "workload": "interactive-neutral",
+              "seconds": 1.529279459,
+              "instructions": 500000000,
+              "calls": 500,
+              "retired": 500000000,
+              "api_revision": 6,
+              "build_identity": "dreamblast-0b91b37b72c4af65c475a7ce71a14637ba7a5a1b9ecd8e5f0aaf8cc8f1f1aa43",
+              "binary_sha256": "09167b40b29e7a4145adf90ca9744169da48e8666f1fbd7a0dbfaaaf2473ce2d"
+            }
+          }
+        },
+        {
+          "index": 1,
+          "order": [
+            "final",
+            "baseline"
+          ],
+          "samples": {
+            "baseline": {
+              "workload": "interactive-neutral",
+              "seconds": 2.223171833,
+              "instructions": 500000000,
+              "calls": 500,
+              "retired": 500000000,
+              "api_revision": 5,
+              "build_identity": "dreamblast-9270b099d35597a87b353909bebf1f3f016de6e713225982659f89ea0b27aa96",
+              "binary_sha256": "150f467d3047efb3b3d712cbe3c47df1b2cbc4d49a49aee7615345c133722f73"
+            },
+            "final": {
+              "workload": "interactive-neutral",
+              "seconds": 1.504774458,
+              "instructions": 500000000,
+              "calls": 500,
+              "retired": 500000000,
+              "api_revision": 6,
+              "build_identity": "dreamblast-0b91b37b72c4af65c475a7ce71a14637ba7a5a1b9ecd8e5f0aaf8cc8f1f1aa43",
+              "binary_sha256": "09167b40b29e7a4145adf90ca9744169da48e8666f1fbd7a0dbfaaaf2473ce2d"
+            }
+          }
+        },
+        {
+          "index": 2,
+          "order": [
+            "baseline",
+            "final"
+          ],
+          "samples": {
+            "baseline": {
+              "workload": "interactive-neutral",
+              "seconds": 2.229678083,
+              "instructions": 500000000,
+              "calls": 500,
+              "retired": 500000000,
+              "api_revision": 5,
+              "build_identity": "dreamblast-9270b099d35597a87b353909bebf1f3f016de6e713225982659f89ea0b27aa96",
+              "binary_sha256": "150f467d3047efb3b3d712cbe3c47df1b2cbc4d49a49aee7615345c133722f73"
+            },
+            "final": {
+              "workload": "interactive-neutral",
+              "seconds": 1.5234375,
+              "instructions": 500000000,
+              "calls": 500,
+              "retired": 500000000,
+              "api_revision": 6,
+              "build_identity": "dreamblast-0b91b37b72c4af65c475a7ce71a14637ba7a5a1b9ecd8e5f0aaf8cc8f1f1aa43",
+              "binary_sha256": "09167b40b29e7a4145adf90ca9744169da48e8666f1fbd7a0dbfaaaf2473ce2d"
+            }
+          }
+        },
+        {
+          "index": 3,
+          "order": [
+            "final",
+            "baseline"
+          ],
+          "samples": {
+            "baseline": {
+              "workload": "interactive-neutral",
+              "seconds": 2.299358583,
+              "instructions": 500000000,
+              "calls": 500,
+              "retired": 500000000,
+              "api_revision": 5,
+              "build_identity": "dreamblast-9270b099d35597a87b353909bebf1f3f016de6e713225982659f89ea0b27aa96",
+              "binary_sha256": "150f467d3047efb3b3d712cbe3c47df1b2cbc4d49a49aee7615345c133722f73"
+            },
+            "final": {
+              "workload": "interactive-neutral",
+              "seconds": 1.496754667,
+              "instructions": 500000000,
+              "calls": 500,
+              "retired": 500000000,
+              "api_revision": 6,
+              "build_identity": "dreamblast-0b91b37b72c4af65c475a7ce71a14637ba7a5a1b9ecd8e5f0aaf8cc8f1f1aa43",
+              "binary_sha256": "09167b40b29e7a4145adf90ca9744169da48e8666f1fbd7a0dbfaaaf2473ce2d"
+            }
+          }
+        },
+        {
+          "index": 4,
+          "order": [
+            "baseline",
+            "final"
+          ],
+          "samples": {
+            "baseline": {
+              "workload": "interactive-neutral",
+              "seconds": 2.282349375,
+              "instructions": 500000000,
+              "calls": 500,
+              "retired": 500000000,
+              "api_revision": 5,
+              "build_identity": "dreamblast-9270b099d35597a87b353909bebf1f3f016de6e713225982659f89ea0b27aa96",
+              "binary_sha256": "150f467d3047efb3b3d712cbe3c47df1b2cbc4d49a49aee7615345c133722f73"
+            },
+            "final": {
+              "workload": "interactive-neutral",
+              "seconds": 1.529369084,
+              "instructions": 500000000,
+              "calls": 500,
+              "retired": 500000000,
+              "api_revision": 6,
+              "build_identity": "dreamblast-0b91b37b72c4af65c475a7ce71a14637ba7a5a1b9ecd8e5f0aaf8cc8f1f1aa43",
+              "binary_sha256": "09167b40b29e7a4145adf90ca9744169da48e8666f1fbd7a0dbfaaaf2473ce2d"
+            }
+          }
+        },
+        {
+          "index": 5,
+          "order": [
+            "final",
+            "baseline"
+          ],
+          "samples": {
+            "baseline": {
+              "workload": "interactive-neutral",
+              "seconds": 2.197742584,
+              "instructions": 500000000,
+              "calls": 500,
+              "retired": 500000000,
+              "api_revision": 5,
+              "build_identity": "dreamblast-9270b099d35597a87b353909bebf1f3f016de6e713225982659f89ea0b27aa96",
+              "binary_sha256": "150f467d3047efb3b3d712cbe3c47df1b2cbc4d49a49aee7615345c133722f73"
+            },
+            "final": {
+              "workload": "interactive-neutral",
+              "seconds": 1.543483709,
+              "instructions": 500000000,
+              "calls": 500,
+              "retired": 500000000,
+              "api_revision": 6,
+              "build_identity": "dreamblast-0b91b37b72c4af65c475a7ce71a14637ba7a5a1b9ecd8e5f0aaf8cc8f1f1aa43",
+              "binary_sha256": "09167b40b29e7a4145adf90ca9744169da48e8666f1fbd7a0dbfaaaf2473ce2d"
+            }
+          }
+        },
+        {
+          "index": 6,
+          "order": [
+            "baseline",
+            "final"
+          ],
+          "samples": {
+            "baseline": {
+              "workload": "interactive-neutral",
+              "seconds": 2.239316708,
+              "instructions": 500000000,
+              "calls": 500,
+              "retired": 500000000,
+              "api_revision": 5,
+              "build_identity": "dreamblast-9270b099d35597a87b353909bebf1f3f016de6e713225982659f89ea0b27aa96",
+              "binary_sha256": "150f467d3047efb3b3d712cbe3c47df1b2cbc4d49a49aee7615345c133722f73"
+            },
+            "final": {
+              "workload": "interactive-neutral",
+              "seconds": 1.512931792,
+              "instructions": 500000000,
+              "calls": 500,
+              "retired": 500000000,
+              "api_revision": 6,
+              "build_identity": "dreamblast-0b91b37b72c4af65c475a7ce71a14637ba7a5a1b9ecd8e5f0aaf8cc8f1f1aa43",
+              "binary_sha256": "09167b40b29e7a4145adf90ca9744169da48e8666f1fbd7a0dbfaaaf2473ce2d"
+            }
+          }
+        },
+        {
+          "index": 7,
+          "order": [
+            "final",
+            "baseline"
+          ],
+          "samples": {
+            "baseline": {
+              "workload": "interactive-neutral",
+              "seconds": 2.234677041,
+              "instructions": 500000000,
+              "calls": 500,
+              "retired": 500000000,
+              "api_revision": 5,
+              "build_identity": "dreamblast-9270b099d35597a87b353909bebf1f3f016de6e713225982659f89ea0b27aa96",
+              "binary_sha256": "150f467d3047efb3b3d712cbe3c47df1b2cbc4d49a49aee7615345c133722f73"
+            },
+            "final": {
+              "workload": "interactive-neutral",
+              "seconds": 1.506698042,
+              "instructions": 500000000,
+              "calls": 500,
+              "retired": 500000000,
+              "api_revision": 6,
+              "build_identity": "dreamblast-0b91b37b72c4af65c475a7ce71a14637ba7a5a1b9ecd8e5f0aaf8cc8f1f1aa43",
+              "binary_sha256": "09167b40b29e7a4145adf90ca9744169da48e8666f1fbd7a0dbfaaaf2473ce2d"
+            }
+          }
+        },
+        {
+          "index": 8,
+          "order": [
+            "baseline",
+            "final"
+          ],
+          "samples": {
+            "baseline": {
+              "workload": "interactive-neutral",
+              "seconds": 2.225609916,
+              "instructions": 500000000,
+              "calls": 500,
+              "retired": 500000000,
+              "api_revision": 5,
+              "build_identity": "dreamblast-9270b099d35597a87b353909bebf1f3f016de6e713225982659f89ea0b27aa96",
+              "binary_sha256": "150f467d3047efb3b3d712cbe3c47df1b2cbc4d49a49aee7615345c133722f73"
+            },
+            "final": {
+              "workload": "interactive-neutral",
+              "seconds": 1.526103667,
+              "instructions": 500000000,
+              "calls": 500,
+              "retired": 500000000,
+              "api_revision": 6,
+              "build_identity": "dreamblast-0b91b37b72c4af65c475a7ce71a14637ba7a5a1b9ecd8e5f0aaf8cc8f1f1aa43",
+              "binary_sha256": "09167b40b29e7a4145adf90ca9744169da48e8666f1fbd7a0dbfaaaf2473ce2d"
+            }
+          }
+        },
+        {
+          "index": 9,
+          "order": [
+            "final",
+            "baseline"
+          ],
+          "samples": {
+            "baseline": {
+              "workload": "interactive-neutral",
+              "seconds": 2.250143125,
+              "instructions": 500000000,
+              "calls": 500,
+              "retired": 500000000,
+              "api_revision": 5,
+              "build_identity": "dreamblast-9270b099d35597a87b353909bebf1f3f016de6e713225982659f89ea0b27aa96",
+              "binary_sha256": "150f467d3047efb3b3d712cbe3c47df1b2cbc4d49a49aee7615345c133722f73"
+            },
+            "final": {
+              "workload": "interactive-neutral",
+              "seconds": 1.531906334,
+              "instructions": 500000000,
+              "calls": 500,
+              "retired": 500000000,
+              "api_revision": 6,
+              "build_identity": "dreamblast-0b91b37b72c4af65c475a7ce71a14637ba7a5a1b9ecd8e5f0aaf8cc8f1f1aa43",
+              "binary_sha256": "09167b40b29e7a4145adf90ca9744169da48e8666f1fbd7a0dbfaaaf2473ce2d"
+            }
+          }
+        }
+      ],
+      "summary": {
+        "baseline": {
+          "median_seconds": 2.2369968745,
+          "min_seconds": 2.197742584,
+          "max_seconds": 2.299358583,
+          "instructions_per_second": 223513946.62174347
+        },
+        "final": {
+          "median_seconds": 1.5247705835,
+          "min_seconds": 1.496754667,
+          "max_seconds": 1.543483709,
+          "instructions_per_second": 327918183.50291514
+        },
+        "time_ratio_final_over_baseline": {
+          "median": 0.6762406691834932,
+          "min": 0.6509444320977403,
+          "max": 0.7023041370890595
+        },
+        "speedup_final_over_baseline": 1.4787634721931475
+      }
+    },
+    "system-forms": {
+      "input": {
+        "kind": "embedded-system-forms",
+        "bytes": 20,
+        "sha256": "d79299ecb43f456284fdaeedd73466eb128ca2795d5ea806ced934f9d949372c"
+      },
+      "instructions_per_sample": 500000000,
+      "pair_count": 10,
+      "pairs": [
+        {
+          "index": 0,
+          "order": [
+            "baseline",
+            "final"
+          ],
+          "samples": {
+            "baseline": {
+              "workload": "system-forms",
+              "seconds": 3.222071,
+              "instructions": 500000000,
+              "calls": 500,
+              "retired": 500000000,
+              "api_revision": 5,
+              "build_identity": "dreamblast-9270b099d35597a87b353909bebf1f3f016de6e713225982659f89ea0b27aa96",
+              "binary_sha256": "150f467d3047efb3b3d712cbe3c47df1b2cbc4d49a49aee7615345c133722f73"
+            },
+            "final": {
+              "workload": "system-forms",
+              "seconds": 1.901892459,
+              "instructions": 500000000,
+              "calls": 500,
+              "retired": 500000000,
+              "api_revision": 6,
+              "build_identity": "dreamblast-0b91b37b72c4af65c475a7ce71a14637ba7a5a1b9ecd8e5f0aaf8cc8f1f1aa43",
+              "binary_sha256": "09167b40b29e7a4145adf90ca9744169da48e8666f1fbd7a0dbfaaaf2473ce2d"
+            }
+          }
+        },
+        {
+          "index": 1,
+          "order": [
+            "final",
+            "baseline"
+          ],
+          "samples": {
+            "baseline": {
+              "workload": "system-forms",
+              "seconds": 3.048335791,
+              "instructions": 500000000,
+              "calls": 500,
+              "retired": 500000000,
+              "api_revision": 5,
+              "build_identity": "dreamblast-9270b099d35597a87b353909bebf1f3f016de6e713225982659f89ea0b27aa96",
+              "binary_sha256": "150f467d3047efb3b3d712cbe3c47df1b2cbc4d49a49aee7615345c133722f73"
+            },
+            "final": {
+              "workload": "system-forms",
+              "seconds": 1.903937334,
+              "instructions": 500000000,
+              "calls": 500,
+              "retired": 500000000,
+              "api_revision": 6,
+              "build_identity": "dreamblast-0b91b37b72c4af65c475a7ce71a14637ba7a5a1b9ecd8e5f0aaf8cc8f1f1aa43",
+              "binary_sha256": "09167b40b29e7a4145adf90ca9744169da48e8666f1fbd7a0dbfaaaf2473ce2d"
+            }
+          }
+        },
+        {
+          "index": 2,
+          "order": [
+            "baseline",
+            "final"
+          ],
+          "samples": {
+            "baseline": {
+              "workload": "system-forms",
+              "seconds": 3.015585208,
+              "instructions": 500000000,
+              "calls": 500,
+              "retired": 500000000,
+              "api_revision": 5,
+              "build_identity": "dreamblast-9270b099d35597a87b353909bebf1f3f016de6e713225982659f89ea0b27aa96",
+              "binary_sha256": "150f467d3047efb3b3d712cbe3c47df1b2cbc4d49a49aee7615345c133722f73"
+            },
+            "final": {
+              "workload": "system-forms",
+              "seconds": 1.944887667,
+              "instructions": 500000000,
+              "calls": 500,
+              "retired": 500000000,
+              "api_revision": 6,
+              "build_identity": "dreamblast-0b91b37b72c4af65c475a7ce71a14637ba7a5a1b9ecd8e5f0aaf8cc8f1f1aa43",
+              "binary_sha256": "09167b40b29e7a4145adf90ca9744169da48e8666f1fbd7a0dbfaaaf2473ce2d"
+            }
+          }
+        },
+        {
+          "index": 3,
+          "order": [
+            "final",
+            "baseline"
+          ],
+          "samples": {
+            "baseline": {
+              "workload": "system-forms",
+              "seconds": 3.175219083,
+              "instructions": 500000000,
+              "calls": 500,
+              "retired": 500000000,
+              "api_revision": 5,
+              "build_identity": "dreamblast-9270b099d35597a87b353909bebf1f3f016de6e713225982659f89ea0b27aa96",
+              "binary_sha256": "150f467d3047efb3b3d712cbe3c47df1b2cbc4d49a49aee7615345c133722f73"
+            },
+            "final": {
+              "workload": "system-forms",
+              "seconds": 1.90129075,
+              "instructions": 500000000,
+              "calls": 500,
+              "retired": 500000000,
+              "api_revision": 6,
+              "build_identity": "dreamblast-0b91b37b72c4af65c475a7ce71a14637ba7a5a1b9ecd8e5f0aaf8cc8f1f1aa43",
+              "binary_sha256": "09167b40b29e7a4145adf90ca9744169da48e8666f1fbd7a0dbfaaaf2473ce2d"
+            }
+          }
+        },
+        {
+          "index": 4,
+          "order": [
+            "baseline",
+            "final"
+          ],
+          "samples": {
+            "baseline": {
+              "workload": "system-forms",
+              "seconds": 3.134018208,
+              "instructions": 500000000,
+              "calls": 500,
+              "retired": 500000000,
+              "api_revision": 5,
+              "build_identity": "dreamblast-9270b099d35597a87b353909bebf1f3f016de6e713225982659f89ea0b27aa96",
+              "binary_sha256": "150f467d3047efb3b3d712cbe3c47df1b2cbc4d49a49aee7615345c133722f73"
+            },
+            "final": {
+              "workload": "system-forms",
+              "seconds": 1.892637583,
+              "instructions": 500000000,
+              "calls": 500,
+              "retired": 500000000,
+              "api_revision": 6,
+              "build_identity": "dreamblast-0b91b37b72c4af65c475a7ce71a14637ba7a5a1b9ecd8e5f0aaf8cc8f1f1aa43",
+              "binary_sha256": "09167b40b29e7a4145adf90ca9744169da48e8666f1fbd7a0dbfaaaf2473ce2d"
+            }
+          }
+        },
+        {
+          "index": 5,
+          "order": [
+            "final",
+            "baseline"
+          ],
+          "samples": {
+            "baseline": {
+              "workload": "system-forms",
+              "seconds": 3.105429292,
+              "instructions": 500000000,
+              "calls": 500,
+              "retired": 500000000,
+              "api_revision": 5,
+              "build_identity": "dreamblast-9270b099d35597a87b353909bebf1f3f016de6e713225982659f89ea0b27aa96",
+              "binary_sha256": "150f467d3047efb3b3d712cbe3c47df1b2cbc4d49a49aee7615345c133722f73"
+            },
+            "final": {
+              "workload": "system-forms",
+              "seconds": 1.84585625,
+              "instructions": 500000000,
+              "calls": 500,
+              "retired": 500000000,
+              "api_revision": 6,
+              "build_identity": "dreamblast-0b91b37b72c4af65c475a7ce71a14637ba7a5a1b9ecd8e5f0aaf8cc8f1f1aa43",
+              "binary_sha256": "09167b40b29e7a4145adf90ca9744169da48e8666f1fbd7a0dbfaaaf2473ce2d"
+            }
+          }
+        },
+        {
+          "index": 6,
+          "order": [
+            "baseline",
+            "final"
+          ],
+          "samples": {
+            "baseline": {
+              "workload": "system-forms",
+              "seconds": 3.1463535,
+              "instructions": 500000000,
+              "calls": 500,
+              "retired": 500000000,
+              "api_revision": 5,
+              "build_identity": "dreamblast-9270b099d35597a87b353909bebf1f3f016de6e713225982659f89ea0b27aa96",
+              "binary_sha256": "150f467d3047efb3b3d712cbe3c47df1b2cbc4d49a49aee7615345c133722f73"
+            },
+            "final": {
+              "workload": "system-forms",
+              "seconds": 1.928341792,
+              "instructions": 500000000,
+              "calls": 500,
+              "retired": 500000000,
+              "api_revision": 6,
+              "build_identity": "dreamblast-0b91b37b72c4af65c475a7ce71a14637ba7a5a1b9ecd8e5f0aaf8cc8f1f1aa43",
+              "binary_sha256": "09167b40b29e7a4145adf90ca9744169da48e8666f1fbd7a0dbfaaaf2473ce2d"
+            }
+          }
+        },
+        {
+          "index": 7,
+          "order": [
+            "final",
+            "baseline"
+          ],
+          "samples": {
+            "baseline": {
+              "workload": "system-forms",
+              "seconds": 2.970337041,
+              "instructions": 500000000,
+              "calls": 500,
+              "retired": 500000000,
+              "api_revision": 5,
+              "build_identity": "dreamblast-9270b099d35597a87b353909bebf1f3f016de6e713225982659f89ea0b27aa96",
+              "binary_sha256": "150f467d3047efb3b3d712cbe3c47df1b2cbc4d49a49aee7615345c133722f73"
+            },
+            "final": {
+              "workload": "system-forms",
+              "seconds": 1.887479458,
+              "instructions": 500000000,
+              "calls": 500,
+              "retired": 500000000,
+              "api_revision": 6,
+              "build_identity": "dreamblast-0b91b37b72c4af65c475a7ce71a14637ba7a5a1b9ecd8e5f0aaf8cc8f1f1aa43",
+              "binary_sha256": "09167b40b29e7a4145adf90ca9744169da48e8666f1fbd7a0dbfaaaf2473ce2d"
+            }
+          }
+        },
+        {
+          "index": 8,
+          "order": [
+            "baseline",
+            "final"
+          ],
+          "samples": {
+            "baseline": {
+              "workload": "system-forms",
+              "seconds": 3.223289291,
+              "instructions": 500000000,
+              "calls": 500,
+              "retired": 500000000,
+              "api_revision": 5,
+              "build_identity": "dreamblast-9270b099d35597a87b353909bebf1f3f016de6e713225982659f89ea0b27aa96",
+              "binary_sha256": "150f467d3047efb3b3d712cbe3c47df1b2cbc4d49a49aee7615345c133722f73"
+            },
+            "final": {
+              "workload": "system-forms",
+              "seconds": 2.002324,
+              "instructions": 500000000,
+              "calls": 500,
+              "retired": 500000000,
+              "api_revision": 6,
+              "build_identity": "dreamblast-0b91b37b72c4af65c475a7ce71a14637ba7a5a1b9ecd8e5f0aaf8cc8f1f1aa43",
+              "binary_sha256": "09167b40b29e7a4145adf90ca9744169da48e8666f1fbd7a0dbfaaaf2473ce2d"
+            }
+          }
+        },
+        {
+          "index": 9,
+          "order": [
+            "final",
+            "baseline"
+          ],
+          "samples": {
+            "baseline": {
+              "workload": "system-forms",
+              "seconds": 3.221143792,
+              "instructions": 500000000,
+              "calls": 500,
+              "retired": 500000000,
+              "api_revision": 5,
+              "build_identity": "dreamblast-9270b099d35597a87b353909bebf1f3f016de6e713225982659f89ea0b27aa96",
+              "binary_sha256": "150f467d3047efb3b3d712cbe3c47df1b2cbc4d49a49aee7615345c133722f73"
+            },
+            "final": {
+              "workload": "system-forms",
+              "seconds": 1.98960125,
+              "instructions": 500000000,
+              "calls": 500,
+              "retired": 500000000,
+              "api_revision": 6,
+              "build_identity": "dreamblast-0b91b37b72c4af65c475a7ce71a14637ba7a5a1b9ecd8e5f0aaf8cc8f1f1aa43",
+              "binary_sha256": "09167b40b29e7a4145adf90ca9744169da48e8666f1fbd7a0dbfaaaf2473ce2d"
+            }
+          }
+        }
+      ],
+      "summary": {
+        "baseline": {
+          "median_seconds": 3.1401858540000003,
+          "min_seconds": 2.970337041,
+          "max_seconds": 3.223289291,
+          "instructions_per_second": 159226244.320251
+        },
+        "final": {
+          "median_seconds": 1.9029148965,
+          "min_seconds": 1.84585625,
+          "max_seconds": 2.002324,
+          "instructions_per_second": 262754787.8886448
+        },
+        "time_ratio_final_over_baseline": {
+          "median": 0.6152753311960288,
+          "min": 0.5902701892664687,
+          "max": 0.6449453531740497
+        },
+        "speedup_final_over_baseline": 1.625288629817334
+      }
+    }
+  }
+}
