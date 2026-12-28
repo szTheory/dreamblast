@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "rights": "Original eight-bar RGB565 pattern authored for this project; not traced, copied or reconstructed from any external asset.",
+  "width": 320,
+  "height": 240,
+  "stride_bytes": 640,
+  "format": "RGB565 little-endian",
+  "frame_bytes": 153600,
+  "vram_offset": 0,
+  "bars": [
+    {
+      "name": "white",
+      "word": "0xffff",
+      "rows": 30
+    },
+    {
+      "name": "yellow",
+      "word": "0xffe0",
+      "rows": 30
+    },
+    {
+      "name": "cyan",
+      "word": "0x07ff",
+      "rows": 30
+    },
+    {
+      "name": "green",
+      "word": "0x07e0",
+      "rows": 30
+    },
+    {
+      "name": "magenta",
+      "word": "0xf81f",
+      "rows": 30
+    },
+    {
+      "name": "red",
+      "word": "0xf800",
+      "rows": 30
+    },
+    {
+      "name": "blue",
+      "word": "0x001f",
+      "rows": 30
+    },
+    {
+      "name": "black",
+      "word": "0x0000",
+      "rows": 30
+    }
+  ],
+  "sentinel": {
+    "x": 319,
+    "y": 239,
+    "word": "0x7e57",
+    "written_last": true
+  }
+}

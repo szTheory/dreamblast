@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "frame_index": 0,
+  "stop_reason": "unsupported_opcode",
+  "geometry": {
+    "width": 640,
+    "height": 480,
+    "bpp": 32,
+    "stride_bytes": 2560,
+    "bytes": 1228800
+  },
+  "display": {
+    "control": 13,
+    "sof1": 2097152,
+    "sof2": 0,
+    "size": 491135,
+    "line_double": false
+  },
+  "clear_value": 12632256,
+  "stripe": {
+    "byte_offset": 65536,
+    "words": 256,
+    "value": 4294967295
+  }
+}
