@@ -1,0 +1,1323 @@
+{
+  "schema": 1,
+  "note": "Every access outside the modelled Holly and SPG slice with the stop the Core source produces for it; each row names the deciding function (the refusal that produces the stop; the stop code itself is set in the Holly arm of the bus write or in the load and store arms of the run loop), its status and the case id the test groups print. The ISTEXT and ISTERR sources are read as the sources of those two words: no modelled source can set them, so their bits never read set, and stores to them stay accepted and ignored as recorded in the literal table.",
+  "rows": [
+    {
+      "id": "iml6-bit5",
+      "profile": "video",
+      "steps": [
+        {
+          "access": "store",
+          "width": 4,
+          "address": "0xA05F6930",
+          "value": "0x00000020"
+        }
+      ],
+      "precondition": "fresh instance",
+      "observed_stop": "DB_STOP_UNSUPPORTED_OPCODE",
+      "stop_step": 0,
+      "source": {
+        "function": "holly_write",
+        "file": "src/db_holly.c"
+      },
+      "status": "refusing-now",
+      "group": "stops",
+      "literal": "iml-nrm-bits-3-4-only",
+      "note": "Mask bit 5 is outside the two modelled bits; holly_write returns 0 and the Holly arm of write_bus reports the unsupported stop with nothing changed."
+    },
+    {
+      "id": "iml2-bit5",
+      "profile": "video",
+      "steps": [
+        {
+          "access": "store",
+          "width": 4,
+          "address": "0xA05F6910",
+          "value": "0x00000020"
+        }
+      ],
+      "precondition": "fresh instance",
+      "observed_stop": "DB_STOP_UNSUPPORTED_OPCODE",
+      "stop_step": 0,
+      "source": {
+        "function": "holly_write",
+        "file": "src/db_holly.c"
+      },
+      "status": "refusing-now",
+      "group": "stops",
+      "literal": "iml-nrm-bits-3-4-only",
+      "note": "Mask bit 5 (the HBlank bit of the level 2 word) is outside the two modelled bits, as at the level 6 word."
+    },
+    {
+      "id": "iml4-bit5",
+      "profile": "video",
+      "steps": [
+        {
+          "access": "store",
+          "width": 4,
+          "address": "0xA05F6920",
+          "value": "0x00000020"
+        }
+      ],
+      "precondition": "fresh instance",
+      "observed_stop": "DB_STOP_UNSUPPORTED_OPCODE",
+      "stop_step": 0,
+      "source": {
+        "function": "holly_write",
+        "file": "src/db_holly.c"
+      },
+      "status": "refusing-now",
+      "group": "stops",
+      "literal": "iml-nrm-bits-3-4-only",
+      "note": "Mask bit 5 (the HBlank bit of the level 4 word) is outside the two modelled bits, as at the level 6 word."
+    },
+    {
+      "id": "iml2-bit0",
+      "profile": "video",
+      "steps": [
+        {
+          "access": "store",
+          "width": 4,
+          "address": "0xA05F6910",
+          "value": "0x00000001"
+        }
+      ],
+      "precondition": "fresh instance",
+      "observed_stop": "DB_STOP_UNSUPPORTED_OPCODE",
+      "stop_step": 0,
+      "source": {
+        "function": "holly_write",
+        "file": "src/db_holly.c"
+      },
+      "status": "refusing-now",
+      "group": "stops",
+      "literal": "iml-nrm-bits-3-4-only",
+      "note": "Mask bit 0 is outside the two modelled bits."
+    },
+    {
+      "id": "iml4-bit31",
+      "profile": "video",
+      "steps": [
+        {
+          "access": "store",
+          "width": 4,
+          "address": "0xA05F6920",
+          "value": "0x80000000"
+        }
+      ],
+      "precondition": "fresh instance",
+      "observed_stop": "DB_STOP_UNSUPPORTED_OPCODE",
+      "stop_step": 0,
+      "source": {
+        "function": "holly_write",
+        "file": "src/db_holly.c"
+      },
+      "status": "refusing-now",
+      "group": "stops",
+      "literal": "iml-nrm-bits-3-4-only",
+      "note": "Mask bit 31 is outside the two modelled bits."
+    },
+    {
+      "id": "status-write",
+      "profile": "video",
+      "steps": [
+        {
+          "access": "store",
+          "width": 4,
+          "address": "0xA05F810C",
+          "value": "0x020C0359"
+        }
+      ],
+      "precondition": "fresh instance",
+      "observed_stop": "DB_STOP_UNSUPPORTED_OPCODE",
+      "stop_step": 0,
+      "source": {
+        "function": "holly_write",
+        "file": "src/db_holly.c"
+      },
+      "status": "refusing-now",
+      "group": "stops",
+      "literal": "addr-spg-status",
+      "note": "SPG_STATUS has no write the Core accepts; holly_write refuses register index 8 for every value, including a value (the VGA SPG_LOAD word) that the SPG_LOAD register itself would take."
+    },
+    {
+      "id": "different-load-running",
+      "profile": "video",
+      "steps": [
+        {
+          "access": "store",
+          "width": 4,
+          "address": "0xA05F80CC",
+          "value": "0x00150104"
+        },
+        {
+          "access": "store",
+          "width": 4,
+          "address": "0xA05F80D8",
+          "value": "0x020C0359"
+        },
+        {
+          "access": "store",
+          "width": 4,
+          "address": "0xA05F80D8",
+          "value": "0x020B0359"
+        }
+      ],
+      "precondition": "fresh instance",
+      "observed_stop": "DB_STOP_UNSUPPORTED_OPCODE",
+      "stop_step": 2,
+      "source": {
+        "function": "spg_accept",
+        "file": "src/db_holly.c"
+      },
+      "status": "refusing-now",
+      "group": "stops",
+      "literal": "addr-spg-load",
+      "note": "The first LOAD store starts the SPG; a running SPG takes only its own value again, so a LOAD that differs in the line count (523) is refused with the schedule unchanged."
+    },
+    {
+      "id": "different-vint-running",
+      "profile": "video",
+      "steps": [
+        {
+          "access": "store",
+          "width": 4,
+          "address": "0xA05F80CC",
+          "value": "0x00150104"
+        },
+        {
+          "access": "store",
+          "width": 4,
+          "address": "0xA05F80D8",
+          "value": "0x020C0359"
+        },
+        {
+          "access": "store",
+          "width": 4,
+          "address": "0xA05F80CC",
+          "value": "0x00150208"
+        }
+      ],
+      "precondition": "fresh instance",
+      "observed_stop": "DB_STOP_UNSUPPORTED_OPCODE",
+      "stop_step": 2,
+      "source": {
+        "function": "spg_accept",
+        "file": "src/db_holly.c"
+      },
+      "status": "refusing-now",
+      "group": "stops",
+      "literal": "addr-spg-vblank-int",
+      "note": "A running SPG takes only its own VBLANK_INT value again, so the second pair is refused."
+    },
+    {
+      "id": "stray-load-bits",
+      "profile": "video",
+      "steps": [
+        {
+          "access": "store",
+          "width": 4,
+          "address": "0xA05F80D8",
+          "value": "0x060C0359"
+        }
+      ],
+      "precondition": "fresh instance",
+      "observed_stop": "DB_STOP_UNSUPPORTED_OPCODE",
+      "stop_step": 0,
+      "source": {
+        "function": "spg_accept",
+        "file": "src/db_holly.c"
+      },
+      "status": "refusing-now",
+      "group": "stops",
+      "literal": "load-field-vcount-high",
+      "note": "Bit 26 is the only bit outside the two ten-bit fields (bits 9..0 and 25..16); both fields hold the progressive values (524 and 857), so only the field-bit check refuses it, before the line check."
+    },
+    {
+      "id": "stray-vint-bits",
+      "profile": "video",
+      "steps": [
+        {
+          "access": "store",
+          "width": 4,
+          "address": "0xA05F80CC",
+          "value": "0x04150104"
+        }
+      ],
+      "precondition": "fresh instance",
+      "observed_stop": "DB_STOP_UNSUPPORTED_OPCODE",
+      "stop_step": 0,
+      "source": {
+        "function": "spg_accept",
+        "file": "src/db_holly.c"
+      },
+      "status": "refusing-now",
+      "group": "stops",
+      "literal": "vint-field-out-high",
+      "note": "Bit 26 is outside the two ten-bit fields."
+    },
+    {
+      "id": "line-above-vcount",
+      "profile": "video",
+      "steps": [
+        {
+          "access": "store",
+          "width": 4,
+          "address": "0xA05F80CC",
+          "value": "0x00150258"
+        },
+        {
+          "access": "store",
+          "width": 4,
+          "address": "0xA05F80D8",
+          "value": "0x020C0359"
+        }
+      ],
+      "precondition": "fresh instance",
+      "observed_stop": "DB_STOP_UNSUPPORTED_OPCODE",
+      "stop_step": 1,
+      "source": {
+        "function": "spg_accept",
+        "file": "src/db_holly.c"
+      },
+      "status": "refusing-now",
+      "group": "stops",
+      "literal": "guest-load-vga",
+      "note": "The VBLANK_INT store itself is accepted; the LOAD store is refused because in line 600 is above the programmed vcount of 524."
+    },
+    {
+      "id": "pal-vint-line-623",
+      "profile": "video",
+      "steps": [
+        {
+          "access": "store",
+          "width": 4,
+          "address": "0xA05F80CC",
+          "value": "0x0015026F"
+        },
+        {
+          "access": "store",
+          "width": 4,
+          "address": "0xA05F80D8",
+          "value": "0x020C0359"
+        }
+      ],
+      "precondition": "fresh instance",
+      "observed_stop": "DB_STOP_UNSUPPORTED_OPCODE",
+      "stop_step": 1,
+      "source": {
+        "function": "spg_accept",
+        "file": "src/db_holly.c"
+      },
+      "status": "refusing-now",
+      "group": "stops",
+      "literal": "progressive-class-vcount-524",
+      "note": "The VBLANK_INT store of a PAL value (in line 623) is itself accepted because that register check only looks at the field bits; the later SPG_LOAD store is refused by the line-above-vcount rule, so the stop is at step 1."
+    },
+    {
+      "id": "hblank-int-store",
+      "profile": "video",
+      "steps": [
+        {
+          "access": "store",
+          "width": 4,
+          "address": "0xA05F80C8",
+          "value": "0x00000000"
+        }
+      ],
+      "precondition": "fresh instance",
+      "observed_stop": "DB_STOP_STORE_FAULT",
+      "stop_step": 0,
+      "source": {
+        "function": "resolve_memory",
+        "file": "src/dreamblast.c"
+      },
+      "status": "refusing-now",
+      "group": "stops",
+      "literal": null,
+      "note": "SPG_HBLANK_INT is not one of the nine Holly words and no PVR window lists it, so the address resolves to nothing."
+    },
+    {
+      "id": "hblank-int-load",
+      "profile": "video",
+      "steps": [
+        {
+          "access": "load",
+          "width": 4,
+          "address": "0xA05F80C8",
+          "value": null
+        }
+      ],
+      "precondition": "fresh instance",
+      "observed_stop": "DB_STOP_LOAD_FAULT",
+      "stop_step": 0,
+      "source": {
+        "function": "resolve_memory",
+        "file": "src/dreamblast.c"
+      },
+      "status": "refusing-now",
+      "group": "stops",
+      "literal": null,
+      "note": "The same word read."
+    },
+    {
+      "id": "iml2-ext-store",
+      "profile": "video",
+      "steps": [
+        {
+          "access": "store",
+          "width": 4,
+          "address": "0xA05F6914",
+          "value": "0x00000000"
+        }
+      ],
+      "precondition": "fresh instance",
+      "observed_stop": "DB_STOP_STORE_FAULT",
+      "stop_step": 0,
+      "source": {
+        "function": "resolve_memory",
+        "file": "src/dreamblast.c"
+      },
+      "status": "refusing-now",
+      "group": "stops",
+      "literal": null,
+      "note": "The external and error mask words are outside the nine Holly words."
+    },
+    {
+      "id": "iml2-err-store",
+      "profile": "video",
+      "steps": [
+        {
+          "access": "store",
+          "width": 4,
+          "address": "0xA05F6918",
+          "value": "0x00000000"
+        }
+      ],
+      "precondition": "fresh instance",
+      "observed_stop": "DB_STOP_STORE_FAULT",
+      "stop_step": 0,
+      "source": {
+        "function": "resolve_memory",
+        "file": "src/dreamblast.c"
+      },
+      "status": "refusing-now",
+      "group": "stops",
+      "literal": null,
+      "note": "The external and error mask words are outside the nine Holly words."
+    },
+    {
+      "id": "iml4-ext-store",
+      "profile": "video",
+      "steps": [
+        {
+          "access": "store",
+          "width": 4,
+          "address": "0xA05F6924",
+          "value": "0x00000000"
+        }
+      ],
+      "precondition": "fresh instance",
+      "observed_stop": "DB_STOP_STORE_FAULT",
+      "stop_step": 0,
+      "source": {
+        "function": "resolve_memory",
+        "file": "src/dreamblast.c"
+      },
+      "status": "refusing-now",
+      "group": "stops",
+      "literal": null,
+      "note": "The external and error mask words are outside the nine Holly words."
+    },
+    {
+      "id": "iml4-err-store",
+      "profile": "video",
+      "steps": [
+        {
+          "access": "store",
+          "width": 4,
+          "address": "0xA05F6928",
+          "value": "0x00000000"
+        }
+      ],
+      "precondition": "fresh instance",
+      "observed_stop": "DB_STOP_STORE_FAULT",
+      "stop_step": 0,
+      "source": {
+        "function": "resolve_memory",
+        "file": "src/dreamblast.c"
+      },
+      "status": "refusing-now",
+      "group": "stops",
+      "literal": null,
+      "note": "The external and error mask words are outside the nine Holly words."
+    },
+    {
+      "id": "iml6-ext-store",
+      "profile": "video",
+      "steps": [
+        {
+          "access": "store",
+          "width": 4,
+          "address": "0xA05F6934",
+          "value": "0x00000000"
+        }
+      ],
+      "precondition": "fresh instance",
+      "observed_stop": "DB_STOP_STORE_FAULT",
+      "stop_step": 0,
+      "source": {
+        "function": "resolve_memory",
+        "file": "src/dreamblast.c"
+      },
+      "status": "refusing-now",
+      "group": "stops",
+      "literal": null,
+      "note": "The external and error mask words are outside the nine Holly words."
+    },
+    {
+      "id": "iml6-err-store",
+      "profile": "video",
+      "steps": [
+        {
+          "access": "store",
+          "width": 4,
+          "address": "0xA05F6938",
+          "value": "0x00000000"
+        }
+      ],
+      "precondition": "fresh instance",
+      "observed_stop": "DB_STOP_STORE_FAULT",
+      "stop_step": 0,
+      "source": {
+        "function": "resolve_memory",
+        "file": "src/dreamblast.c"
+      },
+      "status": "refusing-now",
+      "group": "stops",
+      "literal": null,
+      "note": "The external and error mask words are outside the nine Holly words."
+    },
+    {
+      "id": "istnrm-word-store",
+      "profile": "video",
+      "steps": [
+        {
+          "access": "store",
+          "width": 2,
+          "address": "0xA05F6900",
+          "value": "0x00000000"
+        }
+      ],
+      "precondition": "fresh instance",
+      "observed_stop": "DB_STOP_STORE_FAULT",
+      "stop_step": 0,
+      "source": {
+        "function": "resolve_memory",
+        "file": "src/dreamblast.c"
+      },
+      "status": "refusing-now",
+      "group": "stops",
+      "literal": "addr-istnrm",
+      "note": "A 16-bit (SH-4 word) store: the Holly branch needs a 4-byte access, so the address resolves to nothing."
+    },
+    {
+      "id": "istnrm-byte-load",
+      "profile": "video",
+      "steps": [
+        {
+          "access": "load",
+          "width": 1,
+          "address": "0xA05F6900",
+          "value": null
+        }
+      ],
+      "precondition": "fresh instance",
+      "observed_stop": "DB_STOP_LOAD_FAULT",
+      "stop_step": 0,
+      "source": {
+        "function": "resolve_memory",
+        "file": "src/dreamblast.c"
+      },
+      "status": "refusing-now",
+      "group": "stops",
+      "literal": "addr-istnrm",
+      "note": "A byte load resolves to nothing for the same reason."
+    },
+    {
+      "id": "istnrm-unaligned-store",
+      "profile": "video",
+      "steps": [
+        {
+          "access": "store",
+          "width": 4,
+          "address": "0xA05F6902",
+          "value": "0x00000000"
+        }
+      ],
+      "precondition": "fresh instance",
+      "observed_stop": "DB_STOP_STORE_FAULT",
+      "stop_step": 0,
+      "source": {
+        "function": "db_run",
+        "file": "src/db_cpu.c"
+      },
+      "status": "refusing-now",
+      "group": "stops",
+      "literal": "addr-istnrm",
+      "note": "A 4-byte store at offset 2 fails the alignment test of the store arm before the bus is reached."
+    },
+    {
+      "id": "istnrm-unaligned-load",
+      "profile": "video",
+      "steps": [
+        {
+          "access": "load",
+          "width": 4,
+          "address": "0xA05F6902",
+          "value": null
+        }
+      ],
+      "precondition": "fresh instance",
+      "observed_stop": "DB_STOP_LOAD_FAULT",
+      "stop_step": 0,
+      "source": {
+        "function": "db_run",
+        "file": "src/db_cpu.c"
+      },
+      "status": "refusing-now",
+      "group": "stops",
+      "literal": "addr-istnrm",
+      "note": "A 4-byte load at offset 2 fails the alignment test of the load arm before the bus is reached."
+    },
+    {
+      "id": "spg-status-byte-store",
+      "profile": "video",
+      "steps": [
+        {
+          "access": "store",
+          "width": 1,
+          "address": "0xA05F810C",
+          "value": "0x00000000"
+        }
+      ],
+      "precondition": "fresh instance",
+      "observed_stop": "DB_STOP_STORE_FAULT",
+      "stop_step": 0,
+      "source": {
+        "function": "resolve_memory",
+        "file": "src/dreamblast.c"
+      },
+      "status": "refusing-now",
+      "group": "stops",
+      "literal": "addr-spg-status",
+      "note": "A byte store to the status word: the Holly branch needs a 4-byte access, so the address resolves to nothing."
+    },
+    {
+      "id": "spg-load-half-load",
+      "profile": "video",
+      "steps": [
+        {
+          "access": "load",
+          "width": 2,
+          "address": "0xA05F80D8",
+          "value": null
+        }
+      ],
+      "precondition": "fresh instance",
+      "observed_stop": "DB_STOP_LOAD_FAULT",
+      "stop_step": 0,
+      "source": {
+        "function": "resolve_memory",
+        "file": "src/dreamblast.c"
+      },
+      "status": "refusing-now",
+      "group": "stops",
+      "literal": "addr-spg-load",
+      "note": "A 16-bit load of the SPG_LOAD word resolves to nothing for the same reason."
+    },
+    {
+      "id": "iml6-half-store",
+      "profile": "video",
+      "steps": [
+        {
+          "access": "store",
+          "width": 2,
+          "address": "0xA05F6930",
+          "value": "0x00000008"
+        }
+      ],
+      "precondition": "fresh instance",
+      "observed_stop": "DB_STOP_STORE_FAULT",
+      "stop_step": 0,
+      "source": {
+        "function": "resolve_memory",
+        "file": "src/dreamblast.c"
+      },
+      "status": "refusing-now",
+      "group": "stops",
+      "literal": "iml-nrm-bits-3-4-only",
+      "note": "A 16-bit store to the level 6 mask word resolves to nothing: the Holly branch needs a 4-byte access."
+    },
+    {
+      "id": "spg-vint-unaligned-load",
+      "profile": "video",
+      "steps": [
+        {
+          "access": "load",
+          "width": 4,
+          "address": "0xA05F80CE",
+          "value": null
+        }
+      ],
+      "precondition": "fresh instance",
+      "observed_stop": "DB_STOP_LOAD_FAULT",
+      "stop_step": 0,
+      "source": {
+        "function": "db_run",
+        "file": "src/db_cpu.c"
+      },
+      "status": "refusing-now",
+      "group": "stops",
+      "literal": "addr-spg-vblank-int",
+      "note": "A 4-byte load at offset 2 of the VBLANK_INT word fails the alignment test of the load arm."
+    },
+    {
+      "id": "sof2-store",
+      "profile": "video",
+      "steps": [
+        {
+          "access": "store",
+          "width": 4,
+          "address": "0xA05F8054",
+          "value": "0x00000000"
+        }
+      ],
+      "precondition": "fresh instance",
+      "observed_stop": "DB_STOP_STORE_FAULT",
+      "stop_step": 0,
+      "source": {
+        "function": "resolve_memory",
+        "file": "src/dreamblast.c"
+      },
+      "status": "refusing-now",
+      "group": "stops",
+      "literal": null,
+      "note": "The second framebuffer base word is not among the four PVR words the profile lists."
+    },
+    {
+      "id": "border-store",
+      "profile": "video",
+      "steps": [
+        {
+          "access": "store",
+          "width": 4,
+          "address": "0xA05F8040",
+          "value": "0x00000000"
+        }
+      ],
+      "precondition": "fresh instance",
+      "observed_stop": "DB_STOP_STORE_FAULT",
+      "stop_step": 0,
+      "source": {
+        "function": "resolve_memory",
+        "file": "src/dreamblast.c"
+      },
+      "status": "refusing-now",
+      "group": "stops",
+      "literal": null,
+      "note": "The border colour word is not among the four PVR words the profile lists."
+    },
+    {
+      "id": "spg-control-store",
+      "profile": "video",
+      "steps": [
+        {
+          "access": "store",
+          "width": 4,
+          "address": "0xA05F80D0",
+          "value": "0x00000000"
+        }
+      ],
+      "precondition": "fresh instance",
+      "observed_stop": "DB_STOP_STORE_FAULT",
+      "stop_step": 0,
+      "source": {
+        "function": "resolve_memory",
+        "file": "src/dreamblast.c"
+      },
+      "status": "refusing-now",
+      "group": "stops",
+      "literal": null,
+      "note": "SPG_CONTROL (the interlace and standard bits) is not modelled and resolves to nothing."
+    },
+    {
+      "id": "spg-control-load",
+      "profile": "video",
+      "steps": [
+        {
+          "access": "load",
+          "width": 4,
+          "address": "0xA05F80D0",
+          "value": null
+        }
+      ],
+      "precondition": "fresh instance",
+      "observed_stop": "DB_STOP_LOAD_FAULT",
+      "stop_step": 0,
+      "source": {
+        "function": "resolve_memory",
+        "file": "src/dreamblast.c"
+      },
+      "status": "refusing-now",
+      "group": "stops",
+      "literal": null,
+      "note": "SPG_CONTROL is not modelled for reads either, so the load resolves to nothing."
+    },
+    {
+      "id": "vram-alias-store",
+      "profile": "video",
+      "steps": [
+        {
+          "access": "store",
+          "width": 4,
+          "address": "0xA4000000",
+          "value": "0x00000000"
+        }
+      ],
+      "precondition": "fresh instance",
+      "observed_stop": "DB_STOP_STORE_FAULT",
+      "stop_step": 0,
+      "source": {
+        "function": "resolve_memory",
+        "file": "src/dreamblast.c"
+      },
+      "status": "refusing-now",
+      "group": "stops",
+      "literal": null,
+      "note": "The 64-bit-bus VRAM alias is outside the profile window at 0xA5000000."
+    },
+    {
+      "id": "istext-write",
+      "profile": "video",
+      "steps": [
+        {
+          "access": "store",
+          "width": 4,
+          "address": "0xA05F6904",
+          "value": "0xFFFFFFFF"
+        },
+        {
+          "access": "load",
+          "width": 4,
+          "address": "0xA05F6904",
+          "value": null
+        }
+      ],
+      "precondition": "fresh instance",
+      "observed_stop": "accepted-ignored",
+      "stop_step": null,
+      "source": {
+        "function": "holly_write",
+        "file": "src/db_holly.c"
+      },
+      "status": "accepted-now",
+      "group": "stops",
+      "literal": "ist-ext-err-write-ignored",
+      "note": "The store is accepted and changes nothing; the load afterwards returns 0."
+    },
+    {
+      "id": "isterr-write",
+      "profile": "video",
+      "steps": [
+        {
+          "access": "store",
+          "width": 4,
+          "address": "0xA05F6908",
+          "value": "0xFFFFFFFF"
+        },
+        {
+          "access": "load",
+          "width": 4,
+          "address": "0xA05F6908",
+          "value": null
+        }
+      ],
+      "precondition": "fresh instance",
+      "observed_stop": "accepted-ignored",
+      "stop_step": null,
+      "source": {
+        "function": "holly_write",
+        "file": "src/db_holly.c"
+      },
+      "status": "accepted-now",
+      "group": "stops",
+      "literal": "ist-ext-err-write-ignored",
+      "note": "The store is accepted and changes nothing; the load afterwards returns 0."
+    },
+    {
+      "id": "istnrm-other-bits",
+      "profile": "video",
+      "steps": [
+        {
+          "access": "store",
+          "width": 4,
+          "address": "0xA05F6900",
+          "value": "0xFFFFFFE7"
+        }
+      ],
+      "precondition": "bits 3 and 4 latched",
+      "observed_stop": "accepted",
+      "stop_step": null,
+      "source": {
+        "function": "holly_write",
+        "file": "src/db_holly.c"
+      },
+      "status": "accepted-now",
+      "group": "stops",
+      "literal": "ist-write-one-clears",
+      "note": "A write one clears only bits that exist; the value has bits 3 and 4 clear, so both latched bits stay set and the store is accepted."
+    },
+    {
+      "id": "load-859-columns-accepted",
+      "profile": "video",
+      "steps": [
+        {
+          "access": "store",
+          "width": 4,
+          "address": "0xA05F80CC",
+          "value": "0x001A0104"
+        },
+        {
+          "access": "store",
+          "width": 4,
+          "address": "0xA05F80D8",
+          "value": "0x020C035A"
+        }
+      ],
+      "precondition": "fresh instance",
+      "observed_stop": "accepted",
+      "stop_step": null,
+      "source": {
+        "function": "spg_accept",
+        "file": "src/db_holly.c"
+      },
+      "status": "accepted-now",
+      "group": "stops",
+      "literal": "guest-load-859-columns",
+      "note": "Field 858 means 859 columns; only the line count is part of the progressive class, so the store is accepted."
+    },
+    {
+      "id": "load-line-equal-vcount-accepted",
+      "profile": "video",
+      "steps": [
+        {
+          "access": "store",
+          "width": 4,
+          "address": "0xA05F80CC",
+          "value": "0x0015020C"
+        },
+        {
+          "access": "store",
+          "width": 4,
+          "address": "0xA05F80D8",
+          "value": "0x020C0359"
+        }
+      ],
+      "precondition": "fresh instance",
+      "observed_stop": "accepted",
+      "stop_step": null,
+      "source": {
+        "function": "spg_accept",
+        "file": "src/db_holly.c"
+      },
+      "status": "accepted-now",
+      "group": "stops",
+      "literal": "guest-load-vga",
+      "note": "An in line equal to the last line (524) is the largest line a LOAD holds; both stores are accepted."
+    },
+    {
+      "id": "pal-load-vcount-624",
+      "profile": "video",
+      "steps": [
+        {
+          "access": "store",
+          "width": 4,
+          "address": "0xA05F80CC",
+          "value": "0x0015026F"
+        },
+        {
+          "access": "store",
+          "width": 4,
+          "address": "0xA05F80D8",
+          "value": "0x0270035F"
+        }
+      ],
+      "precondition": "fresh instance",
+      "observed_stop": "DB_STOP_UNSUPPORTED_OPCODE",
+      "stop_step": 1,
+      "source": {
+        "function": "spg_accept",
+        "file": "src/db_holly.c"
+      },
+      "status": "refusing-now",
+      "group": "stops",
+      "literal": "progressive-class-vcount-524",
+      "note": "The LOAD with 624 as the last line is refused: the progressive class allows only 524, although in line 623 would fit."
+    },
+    {
+      "id": "load-vcount-523",
+      "profile": "video",
+      "steps": [
+        {
+          "access": "store",
+          "width": 4,
+          "address": "0xA05F80CC",
+          "value": "0x00150104"
+        },
+        {
+          "access": "store",
+          "width": 4,
+          "address": "0xA05F80D8",
+          "value": "0x020B0359"
+        }
+      ],
+      "precondition": "fresh instance",
+      "observed_stop": "DB_STOP_UNSUPPORTED_OPCODE",
+      "stop_step": 1,
+      "source": {
+        "function": "spg_accept",
+        "file": "src/db_holly.c"
+      },
+      "status": "refusing-now",
+      "group": "stops",
+      "literal": "progressive-class-vcount-524",
+      "note": "The VBLANK_INT store is accepted; a LOAD with 523 as the last line is below the progressive class of 524 and is refused."
+    },
+    {
+      "id": "load-clock-never-written",
+      "profile": "video",
+      "steps": [
+        {
+          "access": "store",
+          "width": 4,
+          "address": "0xA05F80CC",
+          "value": "0x00150104"
+        },
+        {
+          "access": "store",
+          "width": 4,
+          "address": "0xA05F80D8",
+          "value": "0x020C0359"
+        }
+      ],
+      "precondition": "FB_R_CTRL never written",
+      "observed_stop": "DB_STOP_UNSUPPORTED_OPCODE",
+      "stop_step": 1,
+      "source": {
+        "function": "holly_write",
+        "file": "src/db_holly.c"
+      },
+      "status": "refusing-now",
+      "group": "stops",
+      "literal": "fb-r-ctrl-bit23-clock",
+      "note": "The LOAD is refused because the display control word was never written (bit 23 clear after reset); the schedule is declared at the doubled clock."
+    },
+    {
+      "id": "load-clock-bit-clear",
+      "profile": "video",
+      "steps": [
+        {
+          "access": "store",
+          "width": 4,
+          "address": "0xA05F8044",
+          "value": "0x00000005"
+        },
+        {
+          "access": "store",
+          "width": 4,
+          "address": "0xA05F80CC",
+          "value": "0x00150104"
+        },
+        {
+          "access": "store",
+          "width": 4,
+          "address": "0xA05F80D8",
+          "value": "0x020C0359"
+        }
+      ],
+      "precondition": "display control word with clock bit 23 clear",
+      "observed_stop": "DB_STOP_UNSUPPORTED_OPCODE",
+      "stop_step": 2,
+      "source": {
+        "function": "holly_write",
+        "file": "src/db_holly.c"
+      },
+      "status": "refusing-now",
+      "group": "stops",
+      "literal": "fb-r-ctrl-bit23-clock",
+      "note": "The LOAD is refused while bit 23 of the display control word is clear; the schedule is declared at the doubled clock."
+    },
+    {
+      "id": "clock-bit-cleared-running",
+      "profile": "video",
+      "steps": [
+        {
+          "access": "store",
+          "width": 4,
+          "address": "0xA05F8044",
+          "value": "0x00800005"
+        },
+        {
+          "access": "store",
+          "width": 4,
+          "address": "0xA05F80CC",
+          "value": "0x00150104"
+        },
+        {
+          "access": "store",
+          "width": 4,
+          "address": "0xA05F80D8",
+          "value": "0x020C0359"
+        },
+        {
+          "access": "store",
+          "width": 4,
+          "address": "0xA05F8044",
+          "value": "0x00000005"
+        }
+      ],
+      "precondition": "SPG running at the declared clock",
+      "observed_stop": "DB_STOP_UNSUPPORTED_OPCODE",
+      "stop_step": 3,
+      "source": {
+        "function": "write_bus",
+        "file": "src/dreamblast.c"
+      },
+      "status": "refusing-now",
+      "group": "stops",
+      "literal": "fb-r-ctrl-bit23-clock",
+      "note": "A display control store that changes bit 23 while the SPG runs is refused before anything changes; the schedule is declared at the doubled clock."
+    },
+    {
+      "id": "clock-bit-kept-running",
+      "profile": "video",
+      "steps": [
+        {
+          "access": "store",
+          "width": 4,
+          "address": "0xA05F8044",
+          "value": "0x00800005"
+        },
+        {
+          "access": "store",
+          "width": 4,
+          "address": "0xA05F80CC",
+          "value": "0x00150104"
+        },
+        {
+          "access": "store",
+          "width": 4,
+          "address": "0xA05F80D8",
+          "value": "0x020C0359"
+        },
+        {
+          "access": "store",
+          "width": 4,
+          "address": "0xA05F8044",
+          "value": "0x00800001"
+        }
+      ],
+      "precondition": "SPG running at the declared clock",
+      "observed_stop": "accepted",
+      "stop_step": null,
+      "source": {
+        "function": "write_bus",
+        "file": "src/dreamblast.c"
+      },
+      "status": "accepted-now",
+      "group": "stops",
+      "literal": "fb-r-ctrl-bit23-clock",
+      "note": "A display control store that keeps bit 23 set and changes other bits is accepted while the SPG runs."
+    },
+    {
+      "id": "clock-word-rewritten-running",
+      "profile": "video",
+      "steps": [
+        {
+          "access": "store",
+          "width": 4,
+          "address": "0xA05F8044",
+          "value": "0x00800005"
+        },
+        {
+          "access": "store",
+          "width": 4,
+          "address": "0xA05F80CC",
+          "value": "0x00150104"
+        },
+        {
+          "access": "store",
+          "width": 4,
+          "address": "0xA05F80D8",
+          "value": "0x020C0359"
+        },
+        {
+          "access": "store",
+          "width": 4,
+          "address": "0xA05F8044",
+          "value": "0x00800005"
+        }
+      ],
+      "precondition": "SPG running at the declared clock",
+      "observed_stop": "accepted",
+      "stop_step": null,
+      "source": {
+        "function": "write_bus",
+        "file": "src/dreamblast.c"
+      },
+      "status": "accepted-now",
+      "group": "stops",
+      "literal": "fb-r-ctrl-bit23-clock",
+      "note": "A store of the identical display control word is accepted while the SPG runs."
+    },
+    {
+      "id": "scene-istnrm-store",
+      "profile": "scene",
+      "steps": [
+        {
+          "access": "store",
+          "width": 4,
+          "address": "0xA05F6900",
+          "value": "0x00000008"
+        }
+      ],
+      "precondition": "fresh instance",
+      "observed_stop": "DB_STOP_STORE_FAULT",
+      "stop_step": 0,
+      "source": {
+        "function": "resolve_memory",
+        "file": "src/dreamblast.c"
+      },
+      "status": "refusing-now",
+      "group": "profiles",
+      "literal": "addr-istnrm",
+      "note": "The Holly branch needs the video profile, so the word resolves to nothing here."
+    },
+    {
+      "id": "scene-status-load",
+      "profile": "scene",
+      "steps": [
+        {
+          "access": "load",
+          "width": 4,
+          "address": "0xA05F810C",
+          "value": null
+        }
+      ],
+      "precondition": "fresh instance",
+      "observed_stop": "DB_STOP_LOAD_FAULT",
+      "stop_step": 0,
+      "source": {
+        "function": "resolve_memory",
+        "file": "src/dreamblast.c"
+      },
+      "status": "refusing-now",
+      "group": "profiles",
+      "literal": "addr-spg-status",
+      "note": "The Holly branch needs the video profile, so the word resolves to nothing here."
+    },
+    {
+      "id": "program-istnrm-store",
+      "profile": "program",
+      "steps": [
+        {
+          "access": "store",
+          "width": 4,
+          "address": "0xA05F6900",
+          "value": "0x00000008"
+        }
+      ],
+      "precondition": "fresh instance",
+      "observed_stop": "DB_STOP_STORE_FAULT",
+      "stop_step": 0,
+      "source": {
+        "function": "resolve_memory",
+        "file": "src/dreamblast.c"
+      },
+      "status": "refusing-now",
+      "group": "profiles",
+      "literal": "addr-istnrm",
+      "note": "The Holly branch needs the video profile, so the word resolves to nothing here."
+    },
+    {
+      "id": "program-status-load",
+      "profile": "program",
+      "steps": [
+        {
+          "access": "load",
+          "width": 4,
+          "address": "0xA05F810C",
+          "value": null
+        }
+      ],
+      "precondition": "fresh instance",
+      "observed_stop": "DB_STOP_LOAD_FAULT",
+      "stop_step": 0,
+      "source": {
+        "function": "resolve_memory",
+        "file": "src/dreamblast.c"
+      },
+      "status": "refusing-now",
+      "group": "profiles",
+      "literal": "addr-spg-status",
+      "note": "The Holly branch needs the video profile, so the word resolves to nothing here."
+    },
+    {
+      "id": "diagnostic-istnrm-store",
+      "profile": "diagnostic",
+      "steps": [
+        {
+          "access": "store",
+          "width": 4,
+          "address": "0xA05F6900",
+          "value": "0x00000008"
+        }
+      ],
+      "precondition": "fresh instance",
+      "observed_stop": "DB_STOP_STORE_FAULT",
+      "stop_step": 0,
+      "source": {
+        "function": "resolve_memory",
+        "file": "src/dreamblast.c"
+      },
+      "status": "refusing-now",
+      "group": "profiles",
+      "literal": "addr-istnrm",
+      "note": "The Holly branch needs the video profile, so the word resolves to nothing here."
+    },
+    {
+      "id": "diagnostic-status-load",
+      "profile": "diagnostic",
+      "steps": [
+        {
+          "access": "load",
+          "width": 4,
+          "address": "0xA05F810C",
+          "value": null
+        }
+      ],
+      "precondition": "fresh instance",
+      "observed_stop": "DB_STOP_LOAD_FAULT",
+      "stop_step": 0,
+      "source": {
+        "function": "resolve_memory",
+        "file": "src/dreamblast.c"
+      },
+      "status": "refusing-now",
+      "group": "profiles",
+      "literal": "addr-spg-status",
+      "note": "The Holly branch needs the video profile, so the word resolves to nothing here."
+    }
+  ]
+}

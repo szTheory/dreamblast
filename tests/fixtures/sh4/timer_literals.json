@@ -1,0 +1,1357 @@
+{
+  "schema": 1,
+  "sources": {
+    "A": {
+      "document": "Renesas SH7750/SH7750S/SH7750R Group Hardware Manual",
+      "number": "R01UH0456EJ0702",
+      "revision": "Rev. 7.02",
+      "role": "primary"
+    }
+  },
+  "kinds": {
+    "M": "manual statement",
+    "S": "declared simplification or model choice, not a hardware claim; a failure means the declared model changed",
+    "D": "derived by arithmetic or adjacency from M and S entries"
+  },
+  "literals": [
+    {
+      "id": "tstr-address-width",
+      "kind": "M",
+      "fact": "TSTR is an 8-bit register at P4 0xFFD80004 (area 7 alias 0x1FD80004) with reset value 0x00",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "12.1.4 Register Configuration",
+        "table": "Table 12.2",
+        "page": "339"
+      },
+      "value": {
+        "p4": "0xFFD80004",
+        "area7": "0x1FD80004",
+        "bits": 8,
+        "reset": "0x00"
+      },
+      "second_source": null,
+      "second_source_reason": "No second reader was consulted for this chapter; the entry is author-derived from the cited section of the one manual."
+    },
+    {
+      "id": "tcor0-address-width",
+      "kind": "M",
+      "fact": "TCOR0 is a 32-bit register at P4 0xFFD80008 (area 7 alias 0x1FD80008) with reset value 0xFFFFFFFF",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "12.1.4 Register Configuration",
+        "table": "Table 12.2",
+        "page": "339"
+      },
+      "value": {
+        "p4": "0xFFD80008",
+        "area7": "0x1FD80008",
+        "bits": 32,
+        "reset": "0xFFFFFFFF"
+      },
+      "second_source": null,
+      "second_source_reason": "No second reader was consulted for this chapter; the entry is author-derived from the cited section of the one manual."
+    },
+    {
+      "id": "tcnt0-address-width",
+      "kind": "M",
+      "fact": "TCNT0 is a 32-bit register at P4 0xFFD8000C (area 7 alias 0x1FD8000C) with reset value 0xFFFFFFFF",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "12.1.4 Register Configuration",
+        "table": "Table 12.2",
+        "page": "339"
+      },
+      "value": {
+        "p4": "0xFFD8000C",
+        "area7": "0x1FD8000C",
+        "bits": 32,
+        "reset": "0xFFFFFFFF"
+      },
+      "second_source": null,
+      "second_source_reason": "No second reader was consulted for this chapter; the entry is author-derived from the cited section of the one manual."
+    },
+    {
+      "id": "tcr0-address-width",
+      "kind": "M",
+      "fact": "TCR0 is a 16-bit register at P4 0xFFD80010 (area 7 alias 0x1FD80010) with reset value 0x0000",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "12.1.4 Register Configuration",
+        "table": "Table 12.2",
+        "page": "339"
+      },
+      "value": {
+        "p4": "0xFFD80010",
+        "area7": "0x1FD80010",
+        "bits": 16,
+        "reset": "0x0000"
+      },
+      "second_source": null,
+      "second_source_reason": "No second reader was consulted for this chapter; the entry is author-derived from the cited section of the one manual."
+    },
+    {
+      "id": "ipra-address",
+      "kind": "M",
+      "fact": "IPRA is a 16-bit register at P4 0xFFD00004 (area 7 alias 0x1FD00004) with reset value 0x0000",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "19.1.4 Register Configuration",
+        "table": "Table 19.2",
+        "page": "827"
+      },
+      "value": {
+        "p4": "0xFFD00004",
+        "area7": "0x1FD00004",
+        "bits": 16,
+        "reset": "0x0000"
+      },
+      "second_source": null,
+      "second_source_reason": "No second reader was consulted for this chapter; the entry is author-derived from the cited section of the one manual."
+    },
+    {
+      "id": "tstr-bits",
+      "kind": "M",
+      "fact": "TSTR bit 0 is STR0 (0 stopped, the initial value; 1 counting); bits 2:1 are STR2 and STR1 for channels 2 and 1; bits 7:3 are reserved and are written as 0",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "12.2.2 Timer Start Register (TSTR)",
+        "table": null,
+        "page": "342"
+      },
+      "second_source": null,
+      "second_source_reason": "No second reader was consulted for this chapter; the entry is author-derived from the cited section of the one manual."
+    },
+    {
+      "id": "tcr-layout-ch0",
+      "kind": "M",
+      "fact": "TCR0 bit 8 is UNF, bit 5 is UNIE, bits 4:3 are CKEG and bits 2:0 are TPSC; bits 15:9, 7 and 6 are reserved, read as 0 and are written as 0; the initial value is 0x0000",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "12.2.6 Timer Control Registers (TCR)",
+        "table": null,
+        "page": "346-347"
+      },
+      "second_source": null,
+      "second_source_reason": "No second reader was consulted for this chapter; the entry is author-derived from the cited section of the one manual."
+    },
+    {
+      "id": "tpsc-encoding",
+      "kind": "M",
+      "fact": "TPSC 0 selects Pck/4 (initial), 1 Pck/16, 2 Pck/64, 3 Pck/256, 4 Pck/1024, 5 is reserved, 6 selects the RTC output clock and 7 an external clock",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "12.2.6 Timer Control Registers (TCR)",
+        "table": null,
+        "page": "349"
+      },
+      "second_source": null,
+      "second_source_reason": "No second reader was consulted for this chapter; the entry is author-derived from the cited section of the one manual."
+    },
+    {
+      "id": "unf-semantics",
+      "kind": "M",
+      "fact": "UNF is set when TCNT underflows and is cleared by writing 0; a written 1 does not change it",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "12.2.6 Timer Control Registers (TCR)",
+        "table": null,
+        "page": "347"
+      },
+      "second_source": null,
+      "second_source_reason": "No second reader was consulted for this chapter; the entry is author-derived from the cited section of the one manual."
+    },
+    {
+      "id": "unie-semantics",
+      "kind": "M",
+      "fact": "UNIE 0 leaves the underflow interrupt disabled (the initial value); 1 enables it",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "12.2.6 Timer Control Registers (TCR)",
+        "table": null,
+        "page": "348"
+      },
+      "second_source": null,
+      "second_source_reason": "No second reader was consulted for this chapter; the entry is author-derived from the cited section of the one manual."
+    },
+    {
+      "id": "underflow-reload",
+      "kind": "M",
+      "fact": "When TCNT underflows UNF is set, the TCOR value is copied into TCNT and counting continues",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "12.2.5 Timer Counters (TCNT) and 12.3.1 Counter Operation",
+        "table": null,
+        "page": "344, 350"
+      },
+      "second_source": null,
+      "second_source_reason": "No second reader was consulted for this chapter; the entry is author-derived from the cited section of the one manual."
+    },
+    {
+      "id": "countdown-direction",
+      "kind": "M",
+      "fact": "TCNT counts down on the clock selected by TPSC while STR0 is 1",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "12.2.5 Timer Counters (TCNT)",
+        "table": null,
+        "page": "344"
+      },
+      "second_source": null,
+      "second_source_reason": "No second reader was consulted for this chapter; the entry is author-derived from the cited section of the one manual."
+    },
+    {
+      "id": "request-level",
+      "kind": "M",
+      "fact": "An underflow interrupt request exists while UNF is 1 and UNIE is 1, so the request is level-sensitive",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "12.4 Interrupts",
+        "table": null,
+        "page": "355"
+      },
+      "second_source": null,
+      "second_source_reason": "No second reader was consulted for this chapter; the entry is author-derived from the cited section of the one manual."
+    },
+    {
+      "id": "uncleared-reenter",
+      "kind": "M",
+      "fact": "Enabling the interrupt while the flag is still set generates another interrupt",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "12.3.2 Underflow Interrupt Timing",
+        "table": "Figure 12.2 note",
+        "page": "351"
+      },
+      "second_source": null,
+      "second_source_reason": "No second reader was consulted for this chapter; the entry is author-derived from the cited section of the one manual."
+    },
+    {
+      "id": "tcnt-read-pre-decrement",
+      "kind": "M",
+      "fact": "A TCNT read that coincides with a count returns the value from before the decrement",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "12.5.3 Note on TCNT Read",
+        "table": null,
+        "page": "356"
+      },
+      "second_source": null,
+      "second_source_reason": "No second reader was consulted for this chapter; the entry is author-derived from the cited section of the one manual."
+    },
+    {
+      "id": "writes-while-running",
+      "kind": "M",
+      "fact": "TCOR, TCNT and TCR are to be written with the counter stopped; TSTR may be written and UNF may be cleared while counting, provided the other bits keep their values; the result of the other running writes is not stated",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "12.5.1 Register Writes",
+        "table": null,
+        "page": "355"
+      },
+      "second_source": null,
+      "second_source_reason": "No second reader was consulted for this chapter; the entry is author-derived from the cited section of the one manual."
+    },
+    {
+      "id": "ipra-tmu0-nibble",
+      "kind": "M",
+      "fact": "IPRA bits 15:12 set the TMU0 interrupt level; TMU1 uses bits 11:8, TMU2 bits 7:4 and RTC bits 3:0",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "19.3.1 Interrupt Priority Registers A to C",
+        "table": "Table 19.5 and Table 19.6",
+        "page": "834, 836"
+      },
+      "value": {
+        "tmu0_bits": "15:12"
+      },
+      "second_source": null,
+      "second_source_reason": "No second reader was consulted for this chapter; the entry is author-derived from the cited section of the one manual."
+    },
+    {
+      "id": "ipra-level-range",
+      "kind": "M",
+      "fact": "A level nibble of 0xF is the highest priority (15) and 0x0 is level 0, which masks the request",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "19.3.1 Interrupt Priority Registers A to C",
+        "table": null,
+        "page": "836"
+      },
+      "second_source": null,
+      "second_source_reason": "No second reader was consulted for this chapter; the entry is author-derived from the cited section of the one manual."
+    },
+    {
+      "id": "tuni0-code-vector",
+      "kind": "M",
+      "fact": "The TMU0 underflow is a peripheral module interrupt with INTEVT code 0x400 that enters at VBR plus 0x600",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "5.3 Exception Handling and 19.2 Exception Codes",
+        "table": "Table 5.2 and Table 19.5",
+        "page": "153, 834"
+      },
+      "value": {
+        "intevt": "0x400",
+        "vector_offset": "0x600"
+      },
+      "second_source": null,
+      "second_source_reason": "No second reader was consulted for this chapter; the entry is author-derived from the cited section of the one manual."
+    },
+    {
+      "id": "accept-rule",
+      "kind": "M",
+      "fact": "An interrupt is accepted at an instruction boundary when its level is greater than SR.IMASK and SR.BL is 0",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "5.6.3 (3) and 19.4.1 Interrupt Operation",
+        "table": null,
+        "page": "180, 843"
+      },
+      "second_source": null,
+      "second_source_reason": "No second reader was consulted for this chapter; the entry is author-derived from the cited section of the one manual."
+    },
+    {
+      "id": "bl-pending",
+      "kind": "M",
+      "fact": "With SR.BL set an ordinary interrupt is held pending and is accepted after software clears BL",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "5.7 Usage Notes",
+        "table": "note 2b",
+        "page": "182"
+      },
+      "second_source": null,
+      "second_source_reason": "No second reader was consulted for this chapter; the entry is author-derived from the cited section of the one manual."
+    },
+    {
+      "id": "entry-saves",
+      "kind": "M",
+      "fact": "Acceptance saves the address of the next instruction in SPC, SR in SSR and R15 in SGR, writes the INTEVT code, sets MD, RB and BL to 1 and continues at VBR plus the vector offset",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "5.6.3 (3) and 19.4.1 steps 5-8",
+        "table": null,
+        "page": "180, 843"
+      },
+      "second_source": null,
+      "second_source_reason": "No second reader was consulted for this chapter; the entry is author-derived from the cited section of the one manual."
+    },
+    {
+      "id": "imask-unchanged",
+      "kind": "M",
+      "fact": "Acceptance of an interrupt does not change SR.IMASK",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "19.4.1 Interrupt Operation",
+        "table": "note 1",
+        "page": "843, also 831 and 180"
+      },
+      "second_source": null,
+      "second_source_reason": "No second reader was consulted for this chapter; the entry is author-derived from the cited section of the one manual."
+    },
+    {
+      "id": "delayed-branch-spc",
+      "kind": "M",
+      "fact": "An interrupt taken at a delayed branch saves the branch destination in SPC; the branch and its slot are indivisible",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "5.7 Usage Notes and 5.6.4",
+        "table": "note 3b",
+        "page": "181-182"
+      },
+      "second_source": null,
+      "second_source_reason": "No second reader was consulted for this chapter; the entry is author-derived from the cited section of the one manual."
+    },
+    {
+      "id": "no-bra-at-vector",
+      "kind": "M",
+      "fact": "A BT, BF, BT/S, BF/S, BRA or BSR instruction must not be the first instruction at the interrupt vector",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "5.8 Usage Notes",
+        "table": null,
+        "page": "183"
+      },
+      "second_source": null,
+      "second_source_reason": "No second reader was consulted for this chapter; the entry is author-derived from the cited section of the one manual."
+    },
+    {
+      "id": "unf-write-one-noop",
+      "kind": "S",
+      "fact": "In this model a written 1 never changes UNF and a write can never set it; the manual register table says a 1 does not change the value, while a usage note says that on the SH7750 a 1 written to an already set UNF may clear it",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "12.2.6 Timer Control Registers (TCR) and 12.5.2 Note on Writing UNF",
+        "table": "register table note",
+        "page": "347, 356"
+      },
+      "second_source": null,
+      "second_source_reason": "Declared model or simplification of this project; there is no external statement to second-read."
+    },
+    {
+      "id": "pck-ratio-model",
+      "kind": "S",
+      "fact": "The peripheral clock Pck is modelled as Iclk divided by 4; the manual makes the ratio a clock-generator setting, not a constant",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "10.1.1 Clock Pulse Generator",
+        "table": null,
+        "page": "287"
+      },
+      "value": {
+        "ratio": 4
+      },
+      "second_source": null,
+      "second_source_reason": "Declared model or simplification of this project; there is no external statement to second-read."
+    },
+    {
+      "id": "instr-per-iclk",
+      "kind": "S",
+      "fact": "One retired instruction is one Iclk; no cycle, pipeline or bus timing is modelled",
+      "source": {
+        "document": "Dreamblast model decision, stated in this entry",
+        "section": "declared timer model",
+        "table": null,
+        "page": "the manual does not state this; the model is a project choice"
+      },
+      "value": {
+        "iclk_per_instruction": 1
+      },
+      "second_source": null,
+      "second_source_reason": "Declared model or simplification of this project; there is no external statement to second-read."
+    },
+    {
+      "id": "div-4-16-64",
+      "kind": "S",
+      "fact": "TCNT0 decrements once per 16 retired instructions at TPSC 0, per 64 at TPSC 1 and per 256 at TPSC 2",
+      "source": {
+        "document": "Dreamblast model decision, stated in this entry",
+        "section": "declared timer model",
+        "table": null,
+        "page": "the manual does not state this; the model is a project choice"
+      },
+      "value": {
+        "tpsc0": 16,
+        "tpsc1": 64,
+        "tpsc2": 256
+      },
+      "second_source": null,
+      "second_source_reason": "Declared model or simplification of this project; there is no external statement to second-read."
+    },
+    {
+      "id": "period-tcor-plus-1",
+      "kind": "S",
+      "fact": "A period between underflows is TCOR plus 1 ticks, and the first underflow comes N plus 1 ticks after counting starts with TCNT = N; this is read from the counter diagram, which shows TCNT falling from TCOR to 0 and reloading, and is not stated as text",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "12.3.1 Counter Operation",
+        "table": "Figure 12.3",
+        "page": "352"
+      },
+      "value": {
+        "ticks": "TCOR + 1"
+      },
+      "second_source": null,
+      "second_source_reason": "Declared model or simplification of this project; there is no external statement to second-read.",
+      "inferred": true
+    },
+    {
+      "id": "start-phase",
+      "kind": "S",
+      "fact": "Counting starts when the store that sets STR0 retires: with the store at retired index s, the anchor is s + 1 and the first decrement happens at anchor + div; the manual is silent on the prescaler phase",
+      "source": {
+        "document": "Dreamblast model decision, stated in this entry",
+        "section": "declared timer model",
+        "table": null,
+        "page": "the manual does not state this; the model is a project choice"
+      },
+      "second_source": null,
+      "second_source_reason": "Declared model or simplification of this project; there is no external statement to second-read."
+    },
+    {
+      "id": "response-latency",
+      "kind": "S",
+      "fact": "No interrupt response latency is modelled: acceptance happens at the next instruction boundary and consumes no instruction",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "19.4.2 Interrupt Response Time",
+        "table": "Table 19.9",
+        "page": "846"
+      },
+      "second_source": null,
+      "second_source_reason": "Declared model or simplification of this project; there is no external statement to second-read."
+    },
+    {
+      "id": "tcr-unsupported-bits",
+      "kind": "S",
+      "fact": "A TCR0 write with CKEG bits, any reserved bit or a TPSC value above 2 stops with DB_STOP_UNSUPPORTED_OPCODE before changing any state",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "12.2.6 Timer Control Registers (TCR)",
+        "table": null,
+        "page": "346-349"
+      },
+      "second_source": null,
+      "second_source_reason": "Declared model or simplification of this project; there is no external statement to second-read.",
+      "stop": "DB_STOP_UNSUPPORTED_OPCODE",
+      "token": "TMU0-time-synthetic"
+    },
+    {
+      "id": "tstr-unsupported-bits",
+      "kind": "S",
+      "fact": "A TSTR write with any of bits 7:1 set stops with DB_STOP_UNSUPPORTED_OPCODE before changing any state, because bits 2:1 belong to the unsupported channels 1 and 2 and bits 7:3 are reserved",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "12.2.2 Timer Start Register (TSTR)",
+        "table": null,
+        "page": "342"
+      },
+      "second_source": null,
+      "second_source_reason": "Declared model or simplification of this project; there is no external statement to second-read.",
+      "stop": "DB_STOP_UNSUPPORTED_OPCODE",
+      "token": "TMU1-2"
+    },
+    {
+      "id": "ipra-stored-as-written",
+      "kind": "S",
+      "fact": "IPRA stores all 16 bits as written; only bits 15:12 (the TMU0 level) have an effect",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "19.3.1 Interrupt Priority Registers A to C",
+        "table": "Table 19.6",
+        "page": "836"
+      },
+      "second_source": null,
+      "second_source_reason": "Declared model or simplification of this project; there is no external statement to second-read."
+    },
+    {
+      "id": "p4-width-mask",
+      "kind": "S",
+      "fact": "An 8-bit or 16-bit store to a timer register masks the register value to the access width before it is checked or stored; narrow loads sign-extend like other loads, so IPRA 0xF000 read through MOV.W gives 0xFFFFF000",
+      "source": {
+        "document": "Dreamblast model decision, stated in this entry",
+        "section": "declared timer model",
+        "table": null,
+        "page": "the manual does not state this; the model is a project choice"
+      },
+      "second_source": null,
+      "second_source_reason": "Declared model or simplification of this project; there is no external statement to second-read."
+    },
+    {
+      "id": "running-writes",
+      "kind": "S",
+      "fact": "A TCNT write while counting loads the value and restarts the tick phase at the write (anchor = store index + 1); a TPSC change and an STR0 0-to-1 transition restart the tick phase the same way; a TCOR write while counting changes only the reload value used at the next underflow and leaves TCNT and the tick phase untouched; UNF/UNIE-only TCR writes and TSTR writes that keep STR0 keep the phase",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "12.5.1 Register Writes",
+        "table": null,
+        "page": "355"
+      },
+      "second_source": null,
+      "second_source_reason": "Declared model or simplification of this project; there is no external statement to second-read."
+    },
+    {
+      "id": "freeze-instant",
+      "kind": "S",
+      "fact": "A TSTR write that clears STR0 and a TCR0 write that changes TPSC freeze TCNT at the value a TCNT read executing at the write's own retired index would return, N - floor((index - anchor) / div), so a tick edge that falls exactly on that index has already counted; a TPSC change then restarts the tick phase at index + 1 at the new divisor; the manual does not say at which instant a stop or a prescaler change takes effect",
+      "source": {
+        "document": "Dreamblast model decision, stated in this entry",
+        "section": "declared timer model",
+        "table": null,
+        "page": "the manual does not state this; the model is a project choice"
+      },
+      "second_source": null,
+      "second_source_reason": "Declared model or simplification of this project; there is no external statement to second-read."
+    },
+    {
+      "id": "acceptance-order",
+      "kind": "S",
+      "fact": "At each boundary the instruction fetch validity check runs first, then the timer boundary and the interrupt acceptance test, then the entry; a fetch fault never changes timer or entry state",
+      "source": {
+        "document": "Dreamblast model decision, stated in this entry",
+        "section": "declared timer model",
+        "table": null,
+        "page": "the manual does not state this; the model is a project choice"
+      },
+      "second_source": null,
+      "second_source_reason": "Declared model or simplification of this project; there is no external statement to second-read."
+    },
+    {
+      "id": "refusal-report",
+      "kind": "S",
+      "fact": "A refused TSTR or TCR0 store reports the register address as fault_address, the store word as opcode and leaves pc, retired and every register unchanged",
+      "source": {
+        "document": "Dreamblast model decision, stated in this entry",
+        "section": "declared timer model",
+        "table": null,
+        "page": "the manual does not state this; the model is a project choice"
+      },
+      "second_source": null,
+      "second_source_reason": "Declared model or simplification of this project; there is no external statement to second-read."
+    },
+    {
+      "id": "first-underflow",
+      "kind": "D",
+      "fact": "With the STR0 store at retired index s and TCNT = N, the first underflow is due at E1 = (s + 1) + div * (N + 1); the interrupt is taken at that boundary unless instruction E1 - 1 was a delayed branch, in which case it is taken one boundary later",
+      "source": {
+        "document": "Dreamblast tracer guest listing in tests/test_timer_state.c",
+        "section": "derivation stated in this entry",
+        "table": null,
+        "page": "arithmetic over the listed entries"
+      },
+      "derivation": "anchor + div * (N + 1) with anchor = s + 1",
+      "from": [
+        "start-phase",
+        "div-4-16-64",
+        "period-tcor-plus-1",
+        "accept-rule",
+        "delayed-branch-spc"
+      ],
+      "second_source": null,
+      "second_source_reason": "Derived by arithmetic from the entries named in from; no external statement to second-read."
+    },
+    {
+      "id": "tcnt-read-as-of",
+      "kind": "D",
+      "fact": "A TCNT read executing at retired index r with r at or after the anchor returns N - floor((r - anchor) / div) before the first underflow",
+      "source": {
+        "document": "Dreamblast tracer guest listing in tests/test_timer_state.c",
+        "section": "derivation stated in this entry",
+        "table": null,
+        "page": "arithmetic over the listed entries"
+      },
+      "derivation": "pre-decrement read of the lazily derived count",
+      "from": [
+        "tcnt-read-pre-decrement",
+        "start-phase",
+        "div-4-16-64"
+      ],
+      "second_source": null,
+      "second_source_reason": "Derived by arithmetic from the entries named in from; no external statement to second-read."
+    },
+    {
+      "id": "tocr-neighbour",
+      "kind": "D",
+      "fact": "TOCR at P4 0xFFD80000 (8 bits) keeps its refusal (an address next to a supported register that stays unsupported)",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "12.1.4 Register Configuration",
+        "table": "Table 12.2",
+        "page": "339"
+      },
+      "derivation": "listed beside the supported registers in the same register table",
+      "from": [
+        "tstr-address-width",
+        "ipra-address"
+      ],
+      "value": {
+        "address": "0xFFD80000"
+      },
+      "second_source": null,
+      "second_source_reason": "Derived by arithmetic from the entries named in from; no external statement to second-read."
+    },
+    {
+      "id": "tcor1-neighbour",
+      "kind": "D",
+      "fact": "TCOR1 at P4 0xFFD80014 keeps its refusal (an address next to a supported register that stays unsupported)",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "12.1.4 Register Configuration",
+        "table": "Table 12.2",
+        "page": "339-340"
+      },
+      "derivation": "listed beside the supported registers in the same register table",
+      "from": [
+        "tstr-address-width",
+        "ipra-address"
+      ],
+      "value": {
+        "address": "0xFFD80014"
+      },
+      "second_source": null,
+      "second_source_reason": "Derived by arithmetic from the entries named in from; no external statement to second-read."
+    },
+    {
+      "id": "tcnt1-neighbour",
+      "kind": "D",
+      "fact": "TCNT1 at P4 0xFFD80018 keeps its refusal (an address next to a supported register that stays unsupported)",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "12.1.4 Register Configuration",
+        "table": "Table 12.2",
+        "page": "339-340"
+      },
+      "derivation": "listed beside the supported registers in the same register table",
+      "from": [
+        "tstr-address-width",
+        "ipra-address"
+      ],
+      "value": {
+        "address": "0xFFD80018"
+      },
+      "second_source": null,
+      "second_source_reason": "Derived by arithmetic from the entries named in from; no external statement to second-read."
+    },
+    {
+      "id": "tcr1-neighbour",
+      "kind": "D",
+      "fact": "TCR1 at P4 0xFFD8001C keeps its refusal (an address next to a supported register that stays unsupported)",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "12.1.4 Register Configuration",
+        "table": "Table 12.2",
+        "page": "339-340"
+      },
+      "derivation": "listed beside the supported registers in the same register table",
+      "from": [
+        "tstr-address-width",
+        "ipra-address"
+      ],
+      "value": {
+        "address": "0xFFD8001C"
+      },
+      "second_source": null,
+      "second_source_reason": "Derived by arithmetic from the entries named in from; no external statement to second-read."
+    },
+    {
+      "id": "tstr2-neighbour",
+      "kind": "D",
+      "fact": "TSTR2 at P4 0xFE100004 (SH7750R only) keeps its refusal (an address next to a supported register that stays unsupported)",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "12.1.4 Register Configuration",
+        "table": "Table 12.2",
+        "page": "339-340"
+      },
+      "derivation": "listed beside the supported registers in the same register table",
+      "from": [
+        "tstr-address-width",
+        "ipra-address"
+      ],
+      "value": {
+        "address": "0xFE100004"
+      },
+      "second_source": null,
+      "second_source_reason": "Derived by arithmetic from the entries named in from; no external statement to second-read."
+    },
+    {
+      "id": "icr-neighbour",
+      "kind": "D",
+      "fact": "ICR at P4 0xFFD00000 keeps its refusal (an address next to a supported register that stays unsupported)",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "19.1.4 Register Configuration",
+        "table": "Table 19.2",
+        "page": "827"
+      },
+      "derivation": "listed beside the supported registers in the same register table",
+      "from": [
+        "tstr-address-width",
+        "ipra-address"
+      ],
+      "value": {
+        "address": "0xFFD00000"
+      },
+      "second_source": null,
+      "second_source_reason": "Derived by arithmetic from the entries named in from; no external statement to second-read."
+    },
+    {
+      "id": "iprb-neighbour",
+      "kind": "D",
+      "fact": "IPRB at P4 0xFFD00008 keeps its refusal (an address next to a supported register that stays unsupported)",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "19.1.4 Register Configuration",
+        "table": "Table 19.2",
+        "page": "827"
+      },
+      "derivation": "listed beside the supported registers in the same register table",
+      "from": [
+        "tstr-address-width",
+        "ipra-address"
+      ],
+      "value": {
+        "address": "0xFFD00008"
+      },
+      "second_source": null,
+      "second_source_reason": "Derived by arithmetic from the entries named in from; no external statement to second-read."
+    },
+    {
+      "id": "iprc-neighbour",
+      "kind": "D",
+      "fact": "IPRC at P4 0xFFD0000C keeps its refusal (an address next to a supported register that stays unsupported)",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "19.1.4 Register Configuration",
+        "table": "Table 19.2",
+        "page": "827"
+      },
+      "derivation": "listed beside the supported registers in the same register table",
+      "from": [
+        "tstr-address-width",
+        "ipra-address"
+      ],
+      "value": {
+        "address": "0xFFD0000C"
+      },
+      "second_source": null,
+      "second_source_reason": "Derived by arithmetic from the entries named in from; no external statement to second-read."
+    },
+    {
+      "id": "area7-tstr",
+      "kind": "D",
+      "fact": "The area 7 alias of TSTR (0x1FD80004) keeps its refusal (an address next to a supported register that stays unsupported)",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "12.1.4 Register Configuration",
+        "table": "Table 12.2",
+        "page": "339"
+      },
+      "derivation": "listed beside the supported registers in the same register table",
+      "from": [
+        "tstr-address-width",
+        "ipra-address"
+      ],
+      "value": {
+        "address": "0x1FD80004"
+      },
+      "second_source": null,
+      "second_source_reason": "Derived by arithmetic from the entries named in from; no external statement to second-read."
+    },
+    {
+      "id": "area7-tcor0",
+      "kind": "D",
+      "fact": "The area 7 alias of TCOR0 (0x1FD80008) keeps its refusal (an address next to a supported register that stays unsupported)",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "12.1.4 Register Configuration",
+        "table": "Table 12.2",
+        "page": "339"
+      },
+      "derivation": "listed beside the supported registers in the same register table",
+      "from": [
+        "tstr-address-width",
+        "ipra-address"
+      ],
+      "value": {
+        "address": "0x1FD80008"
+      },
+      "second_source": null,
+      "second_source_reason": "Derived by arithmetic from the entries named in from; no external statement to second-read."
+    },
+    {
+      "id": "area7-tcnt0",
+      "kind": "D",
+      "fact": "The area 7 alias of TCNT0 (0x1FD8000C) keeps its refusal (an address next to a supported register that stays unsupported)",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "12.1.4 Register Configuration",
+        "table": "Table 12.2",
+        "page": "339"
+      },
+      "derivation": "listed beside the supported registers in the same register table",
+      "from": [
+        "tstr-address-width",
+        "ipra-address"
+      ],
+      "value": {
+        "address": "0x1FD8000C"
+      },
+      "second_source": null,
+      "second_source_reason": "Derived by arithmetic from the entries named in from; no external statement to second-read."
+    },
+    {
+      "id": "area7-tcr0",
+      "kind": "D",
+      "fact": "The area 7 alias of TCR0 (0x1FD80010) keeps its refusal (an address next to a supported register that stays unsupported)",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "12.1.4 Register Configuration",
+        "table": "Table 12.2",
+        "page": "339"
+      },
+      "derivation": "listed beside the supported registers in the same register table",
+      "from": [
+        "tstr-address-width",
+        "ipra-address"
+      ],
+      "value": {
+        "address": "0x1FD80010"
+      },
+      "second_source": null,
+      "second_source_reason": "Derived by arithmetic from the entries named in from; no external statement to second-read."
+    },
+    {
+      "id": "area7-ipra",
+      "kind": "D",
+      "fact": "The area 7 alias of IPRA (0x1FD00004) keeps its refusal (an address next to a supported register that stays unsupported)",
+      "source": {
+        "document": "R01UH0456EJ0702 Rev. 7.02",
+        "section": "19.1.4 Register Configuration",
+        "table": "Table 19.2",
+        "page": "827"
+      },
+      "derivation": "listed beside the supported registers in the same register table",
+      "from": [
+        "tstr-address-width",
+        "ipra-address"
+      ],
+      "value": {
+        "address": "0x1FD00004"
+      },
+      "second_source": null,
+      "second_source_reason": "Derived by arithmetic from the entries named in from; no external statement to second-read."
+    },
+    {
+      "id": "tracer-vbr",
+      "kind": "D",
+      "fact": "The guest sets VBR to 0x8C00FE00 so the TMU0 vector VBR + 0x600 is 0x8C010400, inside the loaded image",
+      "source": {
+        "document": "Dreamblast tracer guest listing in tests/test_timer_state.c",
+        "section": "derivation stated in this entry",
+        "table": null,
+        "page": "arithmetic over the listed entries"
+      },
+      "derivation": "VBR + 0x600",
+      "from": [
+        "tuni0-code-vector"
+      ],
+      "value": {
+        "vbr": "0x8C00FE00",
+        "handler": "0x8C010400"
+      },
+      "second_source": null,
+      "second_source_reason": "Derived by arithmetic from the entries named in from; no external statement to second-read."
+    },
+    {
+      "id": "tracer-ipra-value",
+      "kind": "D",
+      "fact": "IPRA is written 0x8000, so the TMU0 level is 8",
+      "source": {
+        "document": "Dreamblast tracer guest listing in tests/test_timer_state.c",
+        "section": "derivation stated in this entry",
+        "table": null,
+        "page": "arithmetic over the listed entries"
+      },
+      "derivation": "nibble 15:12 of 0x8000",
+      "from": [
+        "ipra-tmu0-nibble",
+        "ipra-stored-as-written"
+      ],
+      "value": {
+        "ipra": "0x8000",
+        "level": 8
+      },
+      "second_source": null,
+      "second_source_reason": "Derived by arithmetic from the entries named in from; no external statement to second-read."
+    },
+    {
+      "id": "tracer-sr-literal",
+      "kind": "D",
+      "fact": "The guest loads SR with 0x40000070: MD 1, RB 0, BL 0 and IMASK 7, below the TMU0 level 8",
+      "source": {
+        "document": "Dreamblast tracer guest listing in tests/test_timer_state.c",
+        "section": "derivation stated in this entry",
+        "table": null,
+        "page": "arithmetic over the listed entries"
+      },
+      "derivation": "0x40000000 + 7 * 0x10",
+      "from": [
+        "accept-rule"
+      ],
+      "value": {
+        "sr": "0x40000070"
+      },
+      "second_source": null,
+      "second_source_reason": "Derived by arithmetic from the entries named in from; no external statement to second-read."
+    },
+    {
+      "id": "tracer-tcr-literal",
+      "kind": "D",
+      "fact": "TCR0 is written 0x0020: UNIE set, TPSC 0 (Pck/4), UNF clear",
+      "source": {
+        "document": "Dreamblast tracer guest listing in tests/test_timer_state.c",
+        "section": "derivation stated in this entry",
+        "table": null,
+        "page": "arithmetic over the listed entries"
+      },
+      "derivation": "bit 5",
+      "from": [
+        "tcr-layout-ch0",
+        "tpsc-encoding"
+      ],
+      "value": {
+        "tcr": "0x0020"
+      },
+      "second_source": null,
+      "second_source_reason": "Derived by arithmetic from the entries named in from; no external statement to second-read."
+    },
+    {
+      "id": "tracer-n",
+      "kind": "D",
+      "fact": "TCOR0 and TCNT0 are both written 3, so the period is 4 ticks of 16 retired instructions",
+      "source": {
+        "document": "Dreamblast tracer guest listing in tests/test_timer_state.c",
+        "section": "derivation stated in this entry",
+        "table": null,
+        "page": "arithmetic over the listed entries"
+      },
+      "derivation": "N = 3, ticks = N + 1",
+      "from": [
+        "period-tcor-plus-1",
+        "div-4-16-64"
+      ],
+      "value": {
+        "tcor": 3,
+        "tcnt": 3
+      },
+      "second_source": null,
+      "second_source_reason": "Derived by arithmetic from the entries named in from; no external statement to second-read."
+    },
+    {
+      "id": "tracer-first-entry-delta",
+      "kind": "D",
+      "fact": "The first entry comes 0x40 retired instructions after the anchor (the STR0 store index plus one)",
+      "source": {
+        "document": "Dreamblast tracer guest listing in tests/test_timer_state.c",
+        "section": "derivation stated in this entry",
+        "table": null,
+        "page": "arithmetic over the listed entries"
+      },
+      "derivation": "16 * (3 + 1) = 64 = 0x40",
+      "from": [
+        "first-underflow",
+        "tracer-n"
+      ],
+      "value": {
+        "first_entry_delta": "0x40"
+      },
+      "second_source": null,
+      "second_source_reason": "Derived by arithmetic from the entries named in from; no external statement to second-read."
+    },
+    {
+      "id": "tracer-period",
+      "kind": "D",
+      "fact": "The second entry follows the first by 0x40 retired instructions",
+      "source": {
+        "document": "Dreamblast tracer guest listing in tests/test_timer_state.c",
+        "section": "derivation stated in this entry",
+        "table": null,
+        "page": "arithmetic over the listed entries"
+      },
+      "derivation": "16 * (TCOR + 1) = 64 = 0x40",
+      "from": [
+        "period-tcor-plus-1",
+        "tracer-n"
+      ],
+      "value": {
+        "period": "0x40"
+      },
+      "second_source": null,
+      "second_source_reason": "Derived by arithmetic from the entries named in from; no external statement to second-read."
+    },
+    {
+      "id": "tracer-entries",
+      "kind": "D",
+      "fact": "Exactly two entries occur: the wait loop ends at retired index 195, before the third underflow due at 216",
+      "source": {
+        "document": "Dreamblast tracer guest listing in tests/test_timer_state.c",
+        "section": "derivation stated in this entry",
+        "table": null,
+        "page": "arithmetic over the listed entries"
+      },
+      "derivation": "entries at 88 and 152; stop store at 195; next due 152 + 64 = 216",
+      "from": [
+        "tracer-period",
+        "first-underflow"
+      ],
+      "value": {
+        "entries": 2
+      },
+      "second_source": null,
+      "second_source_reason": "Derived by arithmetic from the entries named in from; no external statement to second-read."
+    },
+    {
+      "id": "tracer-vector-offset",
+      "kind": "D",
+      "fact": "The handler is entered at VBR plus 0x600",
+      "source": {
+        "document": "Dreamblast tracer guest listing in tests/test_timer_state.c",
+        "section": "derivation stated in this entry",
+        "table": null,
+        "page": "arithmetic over the listed entries"
+      },
+      "derivation": "tuni0-code-vector",
+      "from": [
+        "tuni0-code-vector"
+      ],
+      "value": {
+        "vector_offset": "0x600"
+      },
+      "second_source": null,
+      "second_source_reason": "Derived by arithmetic from the entries named in from; no external statement to second-read."
+    },
+    {
+      "id": "tracer-spc",
+      "kind": "D",
+      "fact": "SPC is 0x8C010032, the BF/S at word 25 of the wait loop, because the due boundary index 88 is wait-loop position 64 and that position is a BF/S",
+      "source": {
+        "document": "Dreamblast tracer guest listing in tests/test_timer_state.c",
+        "section": "derivation stated in this entry",
+        "table": null,
+        "page": "arithmetic over the listed entries"
+      },
+      "derivation": "loop starts at index 24 with DT at positions 0, 3, 6; position 64 mod 3 = 1 is the BF/S; word 25 is at 0x8C010000 + 2 * 25",
+      "from": [
+        "entry-saves",
+        "tracer-first-entry-delta"
+      ],
+      "value": {
+        "spc": "0x8C010032"
+      },
+      "second_source": null,
+      "second_source_reason": "Derived by arithmetic from the entries named in from; no external statement to second-read."
+    },
+    {
+      "id": "tracer-ssr",
+      "kind": "D",
+      "fact": "SSR is 0x40000070: SR as loaded, with T 0 because the DT at index 87 left R3 nonzero",
+      "source": {
+        "document": "Dreamblast tracer guest listing in tests/test_timer_state.c",
+        "section": "derivation stated in this entry",
+        "table": null,
+        "page": "arithmetic over the listed entries"
+      },
+      "derivation": "SR 0x40000070, T from the last DT (R3 = 39 - 22 = 17)",
+      "from": [
+        "entry-saves",
+        "tracer-sr-literal"
+      ],
+      "value": {
+        "ssr": "0x40000070"
+      },
+      "second_source": null,
+      "second_source_reason": "Derived by arithmetic from the entries named in from; no external statement to second-read."
+    },
+    {
+      "id": "tracer-sgr",
+      "kind": "D",
+      "fact": "SGR is 0x8CFFFFFC, the initial R15, which the guest never writes",
+      "source": {
+        "document": "Dreamblast tracer guest listing in tests/test_timer_state.c",
+        "section": "derivation stated in this entry",
+        "table": null,
+        "page": "arithmetic over the listed entries"
+      },
+      "derivation": "initial stack",
+      "from": [
+        "entry-saves"
+      ],
+      "value": {
+        "sgr": "0x8CFFFFFC"
+      },
+      "second_source": null,
+      "second_source_reason": "Derived by arithmetic from the entries named in from; no external statement to second-read."
+    },
+    {
+      "id": "tracer-handler-sr",
+      "kind": "D",
+      "fact": "The handler reads SR as 0x70000071: SSR plus MD, RB and BL with IMASK unchanged, and T 1 because the handler first tests the zero first-entry count with TST",
+      "source": {
+        "document": "Dreamblast tracer guest listing in tests/test_timer_state.c",
+        "section": "derivation stated in this entry",
+        "table": null,
+        "page": "arithmetic over the listed entries"
+      },
+      "derivation": "0x40000070 | RB 0x20000000 | BL 0x10000000 | T 1 (TST of a zero value sets T)",
+      "from": [
+        "entry-saves",
+        "imask-unchanged"
+      ],
+      "value": {
+        "handler_sr": "0x70000071"
+      },
+      "second_source": null,
+      "second_source_reason": "Derived by arithmetic from the entries named in from; no external statement to second-read."
+    },
+    {
+      "id": "tracer-handler-r1",
+      "kind": "D",
+      "fact": "The handler reads its own R1 as 0 on the first entry: the bank that RB selects is zeroed at reset and the handler never writes R1",
+      "source": {
+        "document": "Dreamblast tracer guest listing in tests/test_timer_state.c",
+        "section": "derivation stated in this entry",
+        "table": null,
+        "page": "arithmetic over the listed entries"
+      },
+      "derivation": "zeroed inactive bank",
+      "from": [
+        "entry-saves"
+      ],
+      "value": {
+        "handler_r1": "0x00000000"
+      },
+      "second_source": null,
+      "second_source_reason": "Derived by arithmetic from the entries named in from; no external statement to second-read."
+    },
+    {
+      "id": "tracer-tcr-unf-set",
+      "kind": "D",
+      "fact": "TCR0 read in the handler is 0x0120: UNF (bit 8) and UNIE (bit 5) with TPSC 0",
+      "source": {
+        "document": "Dreamblast tracer guest listing in tests/test_timer_state.c",
+        "section": "derivation stated in this entry",
+        "table": null,
+        "page": "arithmetic over the listed entries"
+      },
+      "derivation": "0x0100 | 0x0020",
+      "from": [
+        "unf-semantics",
+        "tcr-layout-ch0"
+      ],
+      "value": {
+        "tcr": "0x0120"
+      },
+      "second_source": null,
+      "second_source_reason": "Derived by arithmetic from the entries named in from; no external statement to second-read."
+    },
+    {
+      "id": "tracer-tcr-unf-cleared",
+      "kind": "D",
+      "fact": "TCR0 read after the handler writes 0 to UNF is 0x0020",
+      "source": {
+        "document": "Dreamblast tracer guest listing in tests/test_timer_state.c",
+        "section": "derivation stated in this entry",
+        "table": null,
+        "page": "arithmetic over the listed entries"
+      },
+      "derivation": "write of 0x0020 keeps UNIE and clears UNF",
+      "from": [
+        "unf-semantics"
+      ],
+      "value": {
+        "tcr": "0x0020"
+      },
+      "second_source": null,
+      "second_source_reason": "Derived by arithmetic from the entries named in from; no external statement to second-read."
+    },
+    {
+      "id": "tracer-end-sr",
+      "kind": "D",
+      "fact": "SR read after both handlers returned is 0x40000071: RTE restored 0x40000070 and the last DT of the wait loop left T 1",
+      "source": {
+        "document": "Dreamblast tracer guest listing in tests/test_timer_state.c",
+        "section": "derivation stated in this entry",
+        "table": null,
+        "page": "arithmetic over the listed entries"
+      },
+      "derivation": "RTE restores SSR; DT sets T on reaching 0",
+      "from": [
+        "entry-saves"
+      ],
+      "value": {
+        "sr": "0x40000071"
+      },
+      "second_source": null,
+      "second_source_reason": "Derived by arithmetic from the entries named in from; no external statement to second-read."
+    },
+    {
+      "id": "tracer-end-ipra",
+      "kind": "D",
+      "fact": "IPRA read back through MOV.W and EXTU.W is 0x00008000",
+      "source": {
+        "document": "Dreamblast tracer guest listing in tests/test_timer_state.c",
+        "section": "derivation stated in this entry",
+        "table": null,
+        "page": "arithmetic over the listed entries"
+      },
+      "derivation": "stored as written",
+      "from": [
+        "ipra-stored-as-written",
+        "p4-width-mask"
+      ],
+      "value": {
+        "ipra": "0x00008000"
+      },
+      "second_source": null,
+      "second_source_reason": "Derived by arithmetic from the entries named in from; no external statement to second-read."
+    },
+    {
+      "id": "tracer-end-tcr",
+      "kind": "D",
+      "fact": "TCR0 after the second handler and the stop is 0x0020: no third underflow occurred",
+      "source": {
+        "document": "Dreamblast tracer guest listing in tests/test_timer_state.c",
+        "section": "derivation stated in this entry",
+        "table": null,
+        "page": "arithmetic over the listed entries"
+      },
+      "derivation": "UNF cleared twice",
+      "from": [
+        "tracer-entries"
+      ],
+      "value": {
+        "tcr": "0x0020"
+      },
+      "second_source": null,
+      "second_source_reason": "Derived by arithmetic from the entries named in from; no external statement to second-read."
+    },
+    {
+      "id": "tracer-end-tcnt",
+      "kind": "D",
+      "fact": "TCNT0 read after the stop store is 1: the count restarted from 3 at index 152 and the stop store is at index 195, so 3 - floor((195 - 152) / 16)",
+      "source": {
+        "document": "Dreamblast tracer guest listing in tests/test_timer_state.c",
+        "section": "derivation stated in this entry",
+        "table": null,
+        "page": "arithmetic over the listed entries"
+      },
+      "derivation": "3 - 2 = 1",
+      "from": [
+        "tcnt-read-as-of",
+        "tracer-period"
+      ],
+      "value": {
+        "tcnt": "0x00000001"
+      },
+      "second_source": null,
+      "second_source_reason": "Derived by arithmetic from the entries named in from; no external statement to second-read."
+    },
+    {
+      "id": "tracer-bank0-r1",
+      "kind": "D",
+      "fact": "Bank-0 R1 still holds the marker 0x5A after both entries",
+      "source": {
+        "document": "Dreamblast tracer guest listing in tests/test_timer_state.c",
+        "section": "derivation stated in this entry",
+        "table": null,
+        "page": "arithmetic over the listed entries"
+      },
+      "derivation": "RTE restores RB so the banks are exchanged back",
+      "from": [
+        "entry-saves"
+      ],
+      "value": {
+        "r1": "0x0000005A"
+      },
+      "second_source": null,
+      "second_source_reason": "Derived by arithmetic from the entries named in from; no external statement to second-read."
+    }
+  ],
+  "independence_limit": "Author-derived from one manual (R01UH0456EJ0702 Rev. 7.02): the same author read the manual and wrote the expected values and the Core, no hardware or third-party emulator result was consulted and no second reader of the TMU or INTC chapters was read, so these literals are not an independent oracle. The time model is declared and synthetic; it is not a hardware timing claim.",
+  "red_run": {
+    "recorded_against": "pre-timer Core: src/dreamblast.c differs from the Phase 12 Core by exactly one added line (the explicit system-memory refusal in db_read_memory); include/ is identical to commit f7c0729",
+    "core_source_sha256": "812a005f12577d5323b34e4e88cfc51062b8de08d12984aac75e1cd2d8cfcd49",
+    "sha256_role": "provenance metadata only; nothing later compares it with the tree",
+    "command": "cc -std=c17 -Wall -Wextra -Wpedantic -Werror -Iinclude -Ibuild-v04/generated/Release tests/test_timer_state.c src/dreamblast.c -o build-v04/red-timer-state && build-v04/red-timer-state",
+    "exit_code": 1,
+    "stop": "DB_STOP_STORE_FAULT",
+    "retired": 5,
+    "pc": "0x8C01000A",
+    "fault_address": "0xFFD00004",
+    "opcode": "0x2A81",
+    "printed": "FAIL group=tracer reason=stop:DB_STOP_STORE_FAULT pc=0x8C01000A opcode=0x2A81 fault=0xFFD00004",
+    "meaning": "the guest's first P4 access, MOV.W to IPRA at 0xFFD00004, is refused because the Core has no timer registers yet; the suite fails by assertion, not by signal"
+  }
+}

@@ -1,0 +1,586 @@
+{
+  "schema": 1,
+  "profile": "dreamcast-hle-disc-boot",
+  "layout": [
+    "boot_sector_address",
+    "boot_sector_length",
+    "boot_file_address",
+    "odd_length_pad",
+    "other_ram_zero"
+  ],
+  "values": [
+    {
+      "name": "pc",
+      "value": "0x8C010000",
+      "source": "chosen by us",
+      "deviation": "hardware enters the bootstrap in the boot sector; this profile enters the boot file directly"
+    },
+    {
+      "name": "sr",
+      "value": "0x400000F0",
+      "source": "chosen by us"
+    },
+    {
+      "name": "fpscr",
+      "value": "0x00040001",
+      "source": "chosen by us"
+    },
+    {
+      "name": "vbr",
+      "value": "0x8C000000",
+      "source": "chosen by us"
+    },
+    {
+      "name": "pr",
+      "value": "0xFFFFFFF0",
+      "source": "chosen by us"
+    },
+    {
+      "name": "t",
+      "value": "0x00000000",
+      "source": "chosen by us"
+    },
+    {
+      "name": "r0",
+      "value": "0x00000000",
+      "source": "chosen by us"
+    },
+    {
+      "name": "r1",
+      "value": "0x00000000",
+      "source": "chosen by us"
+    },
+    {
+      "name": "r2",
+      "value": "0x00000000",
+      "source": "chosen by us"
+    },
+    {
+      "name": "r3",
+      "value": "0x00000000",
+      "source": "chosen by us"
+    },
+    {
+      "name": "r4",
+      "value": "0x00000000",
+      "source": "chosen by us"
+    },
+    {
+      "name": "r5",
+      "value": "0x00000000",
+      "source": "chosen by us"
+    },
+    {
+      "name": "r6",
+      "value": "0x00000000",
+      "source": "chosen by us"
+    },
+    {
+      "name": "r7",
+      "value": "0x00000000",
+      "source": "chosen by us"
+    },
+    {
+      "name": "r8",
+      "value": "0x00000000",
+      "source": "chosen by us"
+    },
+    {
+      "name": "r9",
+      "value": "0x00000000",
+      "source": "chosen by us"
+    },
+    {
+      "name": "r10",
+      "value": "0x00000000",
+      "source": "chosen by us"
+    },
+    {
+      "name": "r11",
+      "value": "0x00000000",
+      "source": "chosen by us"
+    },
+    {
+      "name": "r12",
+      "value": "0x00000000",
+      "source": "chosen by us"
+    },
+    {
+      "name": "r13",
+      "value": "0x00000000",
+      "source": "chosen by us"
+    },
+    {
+      "name": "r14",
+      "value": "0x00000000",
+      "source": "chosen by us"
+    },
+    {
+      "name": "r15",
+      "value": "0x8CFFFFFC",
+      "source": "chosen by us"
+    },
+    {
+      "name": "gbr",
+      "value": "0x00000000",
+      "source": "chosen by us"
+    },
+    {
+      "name": "mach",
+      "value": "0x00000000",
+      "source": "chosen by us"
+    },
+    {
+      "name": "macl",
+      "value": "0x00000000",
+      "source": "chosen by us"
+    },
+    {
+      "name": "ssr",
+      "value": "0x00000000",
+      "source": "chosen by us"
+    },
+    {
+      "name": "spc",
+      "value": "0x00000000",
+      "source": "chosen by us"
+    },
+    {
+      "name": "sgr",
+      "value": "0x00000000",
+      "source": "chosen by us"
+    },
+    {
+      "name": "bank0",
+      "value": "0x00000000",
+      "source": "chosen by us"
+    },
+    {
+      "name": "bank1",
+      "value": "0x00000000",
+      "source": "chosen by us"
+    },
+    {
+      "name": "bank2",
+      "value": "0x00000000",
+      "source": "chosen by us"
+    },
+    {
+      "name": "bank3",
+      "value": "0x00000000",
+      "source": "chosen by us"
+    },
+    {
+      "name": "bank4",
+      "value": "0x00000000",
+      "source": "chosen by us"
+    },
+    {
+      "name": "bank5",
+      "value": "0x00000000",
+      "source": "chosen by us"
+    },
+    {
+      "name": "bank6",
+      "value": "0x00000000",
+      "source": "chosen by us"
+    },
+    {
+      "name": "bank7",
+      "value": "0x00000000",
+      "source": "chosen by us"
+    },
+    {
+      "name": "fr0",
+      "value": "0x00000000",
+      "source": "chosen by us"
+    },
+    {
+      "name": "fr1",
+      "value": "0x00000000",
+      "source": "chosen by us"
+    },
+    {
+      "name": "fr2",
+      "value": "0x00000000",
+      "source": "chosen by us"
+    },
+    {
+      "name": "fr3",
+      "value": "0x00000000",
+      "source": "chosen by us"
+    },
+    {
+      "name": "fr4",
+      "value": "0x00000000",
+      "source": "chosen by us"
+    },
+    {
+      "name": "fr5",
+      "value": "0x00000000",
+      "source": "chosen by us"
+    },
+    {
+      "name": "fr6",
+      "value": "0x00000000",
+      "source": "chosen by us"
+    },
+    {
+      "name": "fr7",
+      "value": "0x00000000",
+      "source": "chosen by us"
+    },
+    {
+      "name": "fr8",
+      "value": "0x00000000",
+      "source": "chosen by us"
+    },
+    {
+      "name": "fr9",
+      "value": "0x00000000",
+      "source": "chosen by us"
+    },
+    {
+      "name": "fr10",
+      "value": "0x00000000",
+      "source": "chosen by us"
+    },
+    {
+      "name": "fr11",
+      "value": "0x00000000",
+      "source": "chosen by us"
+    },
+    {
+      "name": "fr12",
+      "value": "0x00000000",
+      "source": "chosen by us"
+    },
+    {
+      "name": "fr13",
+      "value": "0x00000000",
+      "source": "chosen by us"
+    },
+    {
+      "name": "fr14",
+      "value": "0x00000000",
+      "source": "chosen by us"
+    },
+    {
+      "name": "fr15",
+      "value": "0x00000000",
+      "source": "chosen by us"
+    },
+    {
+      "name": "fr16",
+      "value": "0x00000000",
+      "source": "chosen by us"
+    },
+    {
+      "name": "fr17",
+      "value": "0x00000000",
+      "source": "chosen by us"
+    },
+    {
+      "name": "fr18",
+      "value": "0x00000000",
+      "source": "chosen by us"
+    },
+    {
+      "name": "fr19",
+      "value": "0x00000000",
+      "source": "chosen by us"
+    },
+    {
+      "name": "fr20",
+      "value": "0x00000000",
+      "source": "chosen by us"
+    },
+    {
+      "name": "fr21",
+      "value": "0x00000000",
+      "source": "chosen by us"
+    },
+    {
+      "name": "fr22",
+      "value": "0x00000000",
+      "source": "chosen by us"
+    },
+    {
+      "name": "fr23",
+      "value": "0x00000000",
+      "source": "chosen by us"
+    },
+    {
+      "name": "fr24",
+      "value": "0x00000000",
+      "source": "chosen by us"
+    },
+    {
+      "name": "fr25",
+      "value": "0x00000000",
+      "source": "chosen by us"
+    },
+    {
+      "name": "fr26",
+      "value": "0x00000000",
+      "source": "chosen by us"
+    },
+    {
+      "name": "fr27",
+      "value": "0x00000000",
+      "source": "chosen by us"
+    },
+    {
+      "name": "fr28",
+      "value": "0x00000000",
+      "source": "chosen by us"
+    },
+    {
+      "name": "fr29",
+      "value": "0x00000000",
+      "source": "chosen by us"
+    },
+    {
+      "name": "fr30",
+      "value": "0x00000000",
+      "source": "chosen by us"
+    },
+    {
+      "name": "fr31",
+      "value": "0x00000000",
+      "source": "chosen by us"
+    },
+    {
+      "name": "fpul",
+      "value": "0x00000000",
+      "source": "chosen by us"
+    },
+    {
+      "name": "tra",
+      "value": "0x00000000",
+      "source": "chosen by us"
+    },
+    {
+      "name": "expevt",
+      "value": "0x00000000",
+      "source": "chosen by us"
+    },
+    {
+      "name": "intevt",
+      "value": "0x00000000",
+      "source": "chosen by us"
+    },
+    {
+      "name": "tmu_tcor",
+      "value": "0xFFFFFFFF",
+      "source": "chosen by us"
+    },
+    {
+      "name": "tmu_tcnt",
+      "value": "0xFFFFFFFF",
+      "source": "chosen by us"
+    },
+    {
+      "name": "tmu_str0",
+      "value": "0x00000000",
+      "source": "chosen by us"
+    },
+    {
+      "name": "tmu_tcr",
+      "value": "0x00000000",
+      "source": "chosen by us"
+    },
+    {
+      "name": "tmu_ipra",
+      "value": "0x00000000",
+      "source": "chosen by us"
+    },
+    {
+      "name": "tmu_armed",
+      "value": "0x00000000",
+      "source": "chosen by us"
+    },
+    {
+      "name": "loaded",
+      "value": "0x00000001",
+      "source": "chosen by us"
+    },
+    {
+      "name": "retired",
+      "value": "0x00000000",
+      "source": "chosen by us"
+    },
+    {
+      "name": "pending_branch",
+      "value": "0x00000000",
+      "source": "chosen by us"
+    },
+    {
+      "name": "branch_target",
+      "value": "0x00000000",
+      "source": "chosen by us"
+    },
+    {
+      "name": "serial_pending",
+      "value": "0x00000000",
+      "source": "chosen by us"
+    },
+    {
+      "name": "boot_sector_address",
+      "value": "0x8C008000",
+      "source": "mc.pp.se/dc/ip.bin.html"
+    },
+    {
+      "name": "boot_sector_length",
+      "value": "0x00008000",
+      "source": "mc.pp.se/dc/ip.bin.html"
+    },
+    {
+      "name": "boot_file_address",
+      "value": "0x8C010000",
+      "source": "mc.pp.se/dc/ip.bin.html"
+    },
+    {
+      "name": "odd_length_pad",
+      "value": "0x00000000",
+      "source": "chosen by us",
+      "note": "one zero byte follows an odd-length boot file so the loaded span has even length"
+    },
+    {
+      "name": "other_ram_zero",
+      "value": "0x00000000",
+      "source": "chosen by us",
+      "note": "every RAM byte outside the loaded span and outside the six BIOS vector words is zero"
+    },
+    {
+      "name": "vector_b0",
+      "address": "0x8C0000B0",
+      "value": "0xFFFFFFB0",
+      "source": "chosen by us",
+      "note": "the word at guest address 0x8C0000B0 is the sentinel 0xFFFFFFB0; the vector table address follows Marcus Comstedt's syscall notes (mc.pp.se/dc/syscalls.html) and the sentinel value is chosen by us"
+    },
+    {
+      "name": "vector_b4",
+      "address": "0x8C0000B4",
+      "value": "0xFFFFFFB4",
+      "source": "chosen by us",
+      "note": "the word at guest address 0x8C0000B4 is the sentinel 0xFFFFFFB4; the vector table address follows Marcus Comstedt's syscall notes (mc.pp.se/dc/syscalls.html) and the sentinel value is chosen by us"
+    },
+    {
+      "name": "vector_b8",
+      "address": "0x8C0000B8",
+      "value": "0xFFFFFFB8",
+      "source": "chosen by us",
+      "note": "the word at guest address 0x8C0000B8 is the sentinel 0xFFFFFFB8; the vector table address follows Marcus Comstedt's syscall notes (mc.pp.se/dc/syscalls.html) and the sentinel value is chosen by us"
+    },
+    {
+      "name": "vector_bc",
+      "address": "0x8C0000BC",
+      "value": "0xFFFFFFBC",
+      "source": "chosen by us",
+      "note": "the word at guest address 0x8C0000BC is the sentinel 0xFFFFFFBC; the vector table address follows Marcus Comstedt's syscall notes (mc.pp.se/dc/syscalls.html) and the sentinel value is chosen by us"
+    },
+    {
+      "name": "vector_c0",
+      "address": "0x8C0000C0",
+      "value": "0xFFFFFFC0",
+      "source": "chosen by us",
+      "note": "the word at guest address 0x8C0000C0 is the sentinel 0xFFFFFFC0; the vector table address follows Marcus Comstedt's syscall notes (mc.pp.se/dc/syscalls.html) and the sentinel value is chosen by us"
+    },
+    {
+      "name": "vector_e0",
+      "address": "0x8C0000E0",
+      "value": "0xFFFFFFE0",
+      "source": "chosen by us",
+      "note": "the word at guest address 0x8C0000E0 is the sentinel 0xFFFFFFE0; the vector table address follows Marcus Comstedt's syscall notes (mc.pp.se/dc/syscalls.html) and the sentinel value is chosen by us"
+    }
+  ],
+  "direct_load_delta": [
+    {
+      "stage": "load",
+      "name": "boot_sector_region",
+      "cause": "boot_sector_region",
+      "reason": "the disc boot places the retained 32 KiB boot sector at 0x8C008000 and the direct load leaves that window zero",
+      "first": "0x8C008000",
+      "last": "0x8C00FFFF"
+    },
+    {
+      "stage": "load",
+      "name": "retained_span_address",
+      "cause": "retained_span_record",
+      "reason": "the disc boot retains the span from the boot sector at 0x8C008000 and the direct load retains the boot file alone at 0x8C010000"
+    },
+    {
+      "stage": "load",
+      "name": "retained_span_length",
+      "cause": "retained_span_record",
+      "reason": "the retained span of the disc boot is longer by exactly the boot-sector region"
+    },
+    {
+      "stage": "load",
+      "name": "retained_span_bytes",
+      "cause": "retained_span_record",
+      "reason": "the retained image of the disc boot begins with the boot sector, so its bytes differ from the direct load at the same addresses"
+    },
+    {
+      "stage": "run",
+      "name": "boot_sector_region",
+      "cause": "boot_sector_region",
+      "reason": "the disc boot places the retained 32 KiB boot sector at 0x8C008000 and the direct load leaves that window zero",
+      "first": "0x8C008000",
+      "last": "0x8C00FFFF"
+    },
+    {
+      "stage": "run",
+      "name": "retained_span_address",
+      "cause": "retained_span_record",
+      "reason": "the disc boot retains the span from the boot sector at 0x8C008000 and the direct load retains the boot file alone at 0x8C010000"
+    },
+    {
+      "stage": "run",
+      "name": "retained_span_length",
+      "cause": "retained_span_record",
+      "reason": "the retained span of the disc boot is longer by exactly the boot-sector region"
+    },
+    {
+      "stage": "run",
+      "name": "retained_span_bytes",
+      "cause": "retained_span_record",
+      "reason": "the retained image of the disc boot begins with the boot sector, so its bytes differ from the direct load at the same addresses"
+    },
+    {
+      "stage": "run",
+      "name": "serial_prefix",
+      "cause": "region_read_by_guest",
+      "reason": "the generated guest sends the 8 bytes at 0x8C008100 first, a boot-sector region address that holds the sector nonce in a disc boot and zero in a direct load",
+      "first": "0x8C008100",
+      "last": "0x8C008107"
+    },
+    {
+      "stage": "reset",
+      "name": "boot_sector_region",
+      "cause": "boot_sector_region",
+      "reason": "the disc boot places the retained 32 KiB boot sector at 0x8C008000 and the direct load leaves that window zero",
+      "first": "0x8C008000",
+      "last": "0x8C00FFFF"
+    },
+    {
+      "stage": "reset",
+      "name": "retained_span_address",
+      "cause": "retained_span_record",
+      "reason": "the disc boot retains the span from the boot sector at 0x8C008000 and the direct load retains the boot file alone at 0x8C010000"
+    },
+    {
+      "stage": "reset",
+      "name": "retained_span_length",
+      "cause": "retained_span_record",
+      "reason": "the retained span of the disc boot is longer by exactly the boot-sector region"
+    },
+    {
+      "stage": "reset",
+      "name": "retained_span_bytes",
+      "cause": "retained_span_record",
+      "reason": "the retained image of the disc boot begins with the boot sector, so its bytes differ from the direct load at the same addresses"
+    }
+  ]
+}

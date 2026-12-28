@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<!--
+  ES-DE custom system for the Dreamblast direct-load player.
+
+  Create or open ~/ES-DE/custom_systems/es_systems.xml and merge this single
+  <system> block inside the existing <systemList>. Back the file up first; do
+  not overwrite a bundled ES-DE file and do not add a second entry with the
+  same <name>. See docs/player/ES-DE.md for the full guide.
+-->
+<systemList>
+  <system>
+    <name>dreamblast</name>
+    <fullname>Dreamblast Direct-Load</fullname>
+    <path>%ROMPATH%/dreamblast</path>
+    <extension>.bin .BIN</extension>
+    <command>~/Applications/dreamblast-player --image %ROM% --fullscreen</command>
+    <theme>dreamblast</theme>
+  </system>
+</systemList>

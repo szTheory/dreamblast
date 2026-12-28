@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<!--
+  ES-DE custom system for the Dreamblast direct-load libretro core.
+  Merge this single <system> block into the owner's custom file; do not
+  overwrite the bundled ES-DE file and do not reuse an existing <name>.
+-->
+<systemList>
+  <system>
+    <name>dreamblast-libretro</name>
+    <fullname>Dreamblast Direct-Load (RetroArch)</fullname>
+    <path>%ROMPATH%/dreamblast</path>
+    <extension>.bin .BIN</extension>
+    <command>%EMULATOR_RETROARCH% -L %CORE_RETROARCH%/dreamblast_libretro.so %ROM%</command>
+  </system>
+</systemList>

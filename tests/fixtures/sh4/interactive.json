@@ -1,0 +1,105 @@
+{
+  "schema": 1,
+  "fixture": "interactive",
+  "source": {
+    "path": "tests/test_interactive_devices.c",
+    "revision": "v1 original Maple-to-VRAM-and-PCM guest word listing",
+    "sha256": "adcd0c983ed1529a21e489afe76475acb94ce3f32295a1a62e88855a032e4561"
+  },
+  "encoder": {
+    "path": "tools/encode_interactive_fixture.py",
+    "sha256": "473cae332ea5849479feb3d42c998c8fc7bf9cc16bad61f5852a558a60191392"
+  },
+  "recipe": {
+    "encoding": "Extract only explicit UINT16_C(0xNNNN) words from the named static uint16_t case_interactive_guest_words array; serialize each word as two little-endian bytes.",
+    "runtime": "Python 3.9+ standard library for bounded admission and encoding; strict C17 compiler/CMake/CTest for guest execution.",
+    "command": "python3 -I tools/encode_interactive_fixture.py --source tests/test_interactive_devices.c --case case_interactive_guest_words --output build/interactive.bin",
+    "cross_toolchain": "not used"
+  },
+  "toolchain": {
+    "python_minimum": "3.9",
+    "cmake_minimum": "3.26",
+    "c_standard": "C17, extensions disabled, strict warnings",
+    "sh4_cross_toolchain": "not used"
+  },
+  "rights": {
+    "items": [
+      {"item": "original guest source code", "local_use": "original-local-authorized", "redistribution": "not-authorized-pending-owner-decision"},
+      {"item": "original guest word data", "local_use": "original-local-authorized", "redistribution": "not-authorized-pending-owner-decision"},
+      {"item": "original waveform and PCM sample data", "local_use": "original-local-authorized", "redistribution": "not-authorized-pending-owner-decision"},
+      {"item": "generated interactive binary", "local_use": "original-local-authorized", "redistribution": "not-authorized-pending-owner-decision"},
+      {"item": "independent expectation data", "local_use": "original-local-authorized", "redistribution": "not-authorized-pending-owner-decision"}
+    ],
+    "external_assets": "none"
+  },
+  "profile": {
+    "id": "dreamcast-direct-load-scene",
+    "ram_base": 2348810240,
+    "ram_size": 16777216,
+    "vram_base": 2768240640,
+    "vram_size": 8388608,
+    "image_max": 65536,
+    "load": 2348875776,
+    "entry": 2348875776,
+    "stack": 2365587452,
+    "prerequisites": ["direct load; no firmware or boot sequence", "initial PVR registers are zero"]
+  },
+  "cases": [
+    {"id": "case_interactive_guest_words", "size": 484, "sha256": "0c5b37780d23a3facda1e374508569818337db3ae19244419d47f57a73b48007"}
+  ],
+  "binary": {
+    "case": "case_interactive_guest_words",
+    "size": 484,
+    "sha256": "0c5b37780d23a3facda1e374508569818337db3ae19244419d47f57a73b48007"
+  },
+  "expectation": {
+    "provenance": "Packet bytes are source-checked Maple protocol fields and input conversion. Workpoints, register writes, tile stores and waveform words are derived from the original SH-4 listing and the selected public register maps. RGB565 bytes and signed PCM16 little-endian samples are calculated from literal values; no emulator output or host rendering/audio path supplied an expected value.",
+    "references": [
+      "https://www.renesas.com/en/document/mas/sh-4-software-manual",
+      "https://github.com/KallistiOS/KallistiOS/blob/38aeee7e9b4e9ad764c4f82a287edee8d228b355/kernel/arch/dreamcast/include/dc/maple.h",
+      "https://github.com/KallistiOS/KallistiOS/blob/38aeee7e9b4e9ad764c4f82a287edee8d228b355/kernel/arch/dreamcast/sound/arm/aica.c",
+      "https://github.com/flyinghead/flycast/blob/12a7f18b81c0c7dc2e52c29b6615c7fe0d496ee5/core/hw/maple/maple_devs.cpp",
+      "https://github.com/flyinghead/flycast/blob/12a7f18b81c0c7dc2e52c29b6615c7fe0d496ee5/core/hw/aica/sgc_if.cpp",
+      "https://github.com/mamedev/mame/blob/7fda042a7c8424fcbce57d070d0c844e65e0635e/src/devices/sound/aica.cpp"
+    ],
+    "input": {
+      "maple_registers": {"MDSTAR": "0xa05f6c04", "MDTSEL": "0xa05f6c10", "MDEN": "0xa05f6c14", "MDST": "0xa05f6c18"},
+      "descriptor_words": ["0x80000001", "0x0c800000", "0x01002009", "0x01000000"],
+      "request_address_physical": "0x0c700000",
+      "response_address_p1": "0x8c800000",
+      "neutral_packet": "08 00 20 03 00 00 00 01 ff ff 00 00 80 80 80 80",
+      "button_a_packet": "08 00 20 03 00 00 00 01 fb ff 00 00 80 80 80 80",
+      "input_effect": "The guest tests the active-low A bit after GETCOND; input submission alone writes no guest memory."
+    },
+    "framebuffer": {
+      "width": 320,
+      "height": 240,
+      "stride_bytes": 640,
+      "format": "RGB565 little-endian",
+      "frame_bytes": 153600,
+      "background_rgb565": "0x0000",
+      "tile": {"x": 64, "y": 64, "width": 16, "height": 16, "neutral_rgb565": "0x07e0", "pressed_rgb565": "0xf800"},
+      "expected_full_frame": "Every pixel outside [64,80) x [64,80) is 0x0000; all 256 pixels in that tile equal the input-selected literal color.",
+      "journey": [
+        {"input": "neutral", "work": 1597, "source_revision": 260, "tile_rgb565": "0x07e0", "tile_bytes_le": "e0 07"},
+        {"input": "A pressed", "work": 2698, "source_revision": 516, "tile_rgb565": "0xf800", "tile_bytes_le": "00 f8"}
+      ],
+      "derivation": "The guest executes 496 setup instructions, then 1101 instructions per Maple poll and tile update. Four initial PVR register writes plus 256 guest tile stores produce source revision 260; the next 256 tile stores produce 516. The framebuffer is a full copied 320x240 image, with zero-initialized pixels outside the guest-written tile."
+    },
+    "audio": {
+      "sample_rate": 44100,
+      "format": "PCM16_LE",
+      "channels": 2,
+      "sample_position_unit": "stereo sample frames",
+      "sound_ram_address": "0xa0800100",
+      "waveform": {"samples": 100, "positive": 2048, "negative": -2048, "period_hz": 441, "positive_bytes_le": "00 08", "negative_bytes_le": "00 f8"},
+      "registers": {"slot": 0, "SA": "0x00000100", "LSA": 0, "LEA": 100, "LPCTL": 1, "OCT_FNS": "0x0000", "AR": 31, "D1R": 0, "D2R": 0, "KRS": 15, "DL": 0, "RR": 31, "Q": 4, "FLV0_to_FLV4": "0x1fff", "TL_candidates": 0, "DISDL": 15, "DIPAN": 0, "MVOL": 15},
+      "journey": [
+        {"input": "neutral", "frames": 4, "start_sample": 0, "end_sample": 4, "direct_send": 0, "pcm": "all stereo bytes are zero"},
+        {"input": "A pressed", "frames": 204, "start_sample": 4, "end_sample": 208, "direct_send": 15, "pcm": "samples 4..49 are +2048; 50..99 are -2048; the 100-sample period repeats"}
+      ],
+      "derivation": "The guest writes signed sample words 0x0800 and 0xf800 as +2048 and -2048. Center pan duplicates each sample to left/right at unity. The 100-sample loop at 44100 frames per second is 441 Hz. Caller sample advancement remains independent of guest work."
+    },
+    "operations": ["copy original binary into db_load", "submit neutral input", "run to work 1597 and copy the full framebuffer", "advance 4 audio frames at sample position 0", "submit A input", "run to work 2698 and copy the full framebuffer", "advance 204 audio frames at sample position 4"]
+  }
+}

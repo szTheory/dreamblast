@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "fixture_id": "dreamblast-original-compiled-interactive-v1",
+  "profile": "dreamcast-direct-load-scene",
+  "source_sha256": {
+    "tests/fixtures/sh4/compiled_interactive.c": "8a7e5de15b51d0b97792355f25b33dc56740d2b3fad52cbfb73de0a80cdb5e6f",
+    "tests/consumer/interactive.c": "b46e1d7162ed22ac6b2e4022d1a5a0167d2037d73df429bd64433792fd336f92",
+    "tests/fixtures/sh4/compiled.ld": "b6e4c893f461af95acf1dc4fb8ace2050dc79e023b15c6f273eb027d4f9895dd"
+  },
+  "image": {
+    "bytes": 216,
+    "sha256": "f43c3ce1707586e77ef7bea61cbba9e66a45c52040b4e5b46c0425e65dc02d72",
+    "load": 2348875776,
+    "entry": 2348875776,
+    "bss_start": 2348941312,
+    "bss_end": 2348941312
+  },
+  "oracle": {
+    "rectangle": [
+      64,
+      64,
+      16,
+      16
+    ],
+    "colors": [
+      2016,
+      63488,
+      2016
+    ],
+    "checkpoint": 2349006848,
+    "sampled": 2349006852,
+    "busy": 2349006856,
+    "max_retired_per_transition": 16384
+  },
+  "rights": {
+    "code": "original-local-authorized",
+    "assets": "none",
+    "runtime": "none-linked",
+    "generated_binary": "original-local-authorized",
+    "redistribution": "not-authorized-pending-owner-decision"
+  },
+  "reference": "https://www.renesas.com/en/document/mas/sh-4-software-manual",
+  "instruction_evidence": "Ordinary GCC prologue requires MOV.L Rm,@-Rn (manual9.56): original independent tests/test_compiled_cpu.c. Remaining executed forms retain Phase9 semantics."
+}

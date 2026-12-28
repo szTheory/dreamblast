@@ -1,0 +1,2249 @@
+{
+  "baseline": {
+    "core_files": [
+      "include/dreamblast/dreamblast.h",
+      "src/db_cpu.c",
+      "src/db_internal.h",
+      "src/dreamblast.c"
+    ],
+    "core_line_count": 1770,
+    "core_revision": "08e79fde00714d0375be34a9cf9cd1c4d0721e79",
+    "core_sha256": "f2f88e470dd7b7dc8a7dc253ec2c4c875150fad517986d1066d7578b13d7ce88",
+    "existing_vector_forms": 63,
+    "judge_coverage": "build-p17-01-1/db-vector-judge --coverage; compared word-for-word to strict db_rows expansion",
+    "manifest": {
+      "combined_sha256": "9f498d4f5dad693281c4b380c8ad8b23c4ccf87222f18e25488f9cda8c7fb253",
+      "commit": "48975cb1a9569abb5a0cba587013ea54edf79100",
+      "files": 233
+    },
+    "profile_decoded_words": {
+      "diagnostic": 14865,
+      "program": 35443,
+      "scene": 30018
+    },
+    "projection": {
+      "b1_b5": {
+        "basis": "Measured analogues: execute_system 21 forms/66 lines (3.14), main loop 27 forms/128 lines (4.74); family estimates include decode rows, operation bodies, shared helpers, state/header and test-facing Core additions. Upper B1-B5 projection is 420 net lines.",
+        "family_ranges": {
+          "B1": [
+            75,
+            105
+          ],
+          "B2": [
+            40,
+            60
+          ],
+          "B3": [
+            55,
+            80
+          ],
+          "B4": [
+            40,
+            60
+          ],
+          "B5": [
+            35,
+            55
+          ]
+        },
+        "forms": 65,
+        "net_growth_lines": {
+          "high": 420,
+          "low": 290
+        },
+        "passes_hard_stop": true,
+        "projected_total_with_reserve": 2240,
+        "shared_helpers_and_test_facing_core_allowance": [
+          45,
+          60
+        ]
+      },
+      "b6_b9": {
+        "basis": "Research estimate for simpler remaining forms; recalculate after actual B1 density and shared-state/helper costs.",
+        "forms": 44,
+        "net_growth_lines": {
+          "high": 260,
+          "low": 175
+        }
+      },
+      "hard_stop": 2517,
+      "phase17_tripwire": 2467,
+      "phase18_reserve": 50
+    },
+    "row_count": 63,
+    "union_decoded_words": 35988
+  },
+  "candidate_identity_sha256": "14a9bea3b342b81f94fa876d252206f0ec9d2d2e3d949191660bf3223179d18a",
+  "candidates": [
+    {
+      "admitting_profiles": [
+        "program"
+      ],
+      "family": "B1",
+      "form": "jsr",
+      "mask": "0xf0ff",
+      "match": "0x400b",
+      "pattern": "0100mmmm00001011",
+      "planned_route": "offline-vector-judgment",
+      "refusing_profiles": [
+        "diagnostic",
+        "scene"
+      ],
+      "starting_evidence_status": "manifest-vector-not-judged",
+      "vector_filename": "0100mmmm00001011_sz0_pr0.json.bin"
+    },
+    {
+      "admitting_profiles": [
+        "program"
+      ],
+      "family": "B1",
+      "form": "sts-l-pr",
+      "mask": "0xf0ff",
+      "match": "0x4022",
+      "pattern": "0100nnnn00100010",
+      "planned_route": "offline-vector-judgment",
+      "refusing_profiles": [
+        "diagnostic",
+        "scene"
+      ],
+      "starting_evidence_status": "manifest-vector-not-judged",
+      "vector_filename": "0100nnnn00100010_sz0_pr0.json.bin"
+    },
+    {
+      "admitting_profiles": [
+        "program"
+      ],
+      "family": "B1",
+      "form": "lds-l-pr",
+      "mask": "0xf0ff",
+      "match": "0x4026",
+      "pattern": "0100mmmm00100110",
+      "planned_route": "offline-vector-judgment",
+      "refusing_profiles": [
+        "diagnostic",
+        "scene"
+      ],
+      "starting_evidence_status": "manifest-vector-not-judged",
+      "vector_filename": "0100mmmm00100110_sz0_pr0.json.bin"
+    },
+    {
+      "admitting_profiles": [
+        "program"
+      ],
+      "family": "B1",
+      "form": "bt-s",
+      "mask": "0xff00",
+      "match": "0x8d00",
+      "pattern": "10001101dddddddd",
+      "planned_route": "offline-vector-judgment",
+      "refusing_profiles": [
+        "diagnostic",
+        "scene"
+      ],
+      "starting_evidence_status": "manifest-vector-not-judged",
+      "vector_filename": "10001101dddddddd_sz0_pr0.json.bin"
+    },
+    {
+      "admitting_profiles": [
+        "program"
+      ],
+      "family": "B1",
+      "form": "braf",
+      "mask": "0xf0ff",
+      "match": "0x0023",
+      "pattern": "0000mmmm00100011",
+      "planned_route": "offline-vector-judgment",
+      "refusing_profiles": [
+        "diagnostic",
+        "scene"
+      ],
+      "starting_evidence_status": "manifest-vector-not-judged",
+      "vector_filename": "0000mmmm00100011_sz0_pr0.json.bin"
+    },
+    {
+      "admitting_profiles": [
+        "program"
+      ],
+      "family": "B1",
+      "form": "bsrf",
+      "mask": "0xf0ff",
+      "match": "0x0003",
+      "pattern": "0000mmmm00000011",
+      "planned_route": "offline-vector-judgment",
+      "refusing_profiles": [
+        "diagnostic",
+        "scene"
+      ],
+      "starting_evidence_status": "manifest-vector-not-judged",
+      "vector_filename": "0000mmmm00000011_sz0_pr0.json.bin"
+    },
+    {
+      "admitting_profiles": [
+        "program"
+      ],
+      "family": "B1",
+      "form": "mov-l-disp-load",
+      "mask": "0xf000",
+      "match": "0x5000",
+      "pattern": "0101nnnnmmmmdddd",
+      "planned_route": "offline-vector-judgment",
+      "refusing_profiles": [
+        "diagnostic",
+        "scene"
+      ],
+      "starting_evidence_status": "manifest-vector-not-judged",
+      "vector_filename": "0101nnnnmmmmdddd_sz0_pr0.json.bin"
+    },
+    {
+      "admitting_profiles": [
+        "program"
+      ],
+      "family": "B1",
+      "form": "mov-b-index-load",
+      "mask": "0xf00f",
+      "match": "0x000c",
+      "pattern": "0000nnnnmmmm1100",
+      "planned_route": "offline-vector-judgment",
+      "refusing_profiles": [
+        "diagnostic",
+        "scene"
+      ],
+      "starting_evidence_status": "manifest-vector-not-judged",
+      "vector_filename": "0000nnnnmmmm1100_sz0_pr0.json.bin"
+    },
+    {
+      "admitting_profiles": [
+        "program"
+      ],
+      "family": "B1",
+      "form": "mov-w-index-load",
+      "mask": "0xf00f",
+      "match": "0x000d",
+      "pattern": "0000nnnnmmmm1101",
+      "planned_route": "offline-vector-judgment",
+      "refusing_profiles": [
+        "diagnostic",
+        "scene"
+      ],
+      "starting_evidence_status": "manifest-vector-not-judged",
+      "vector_filename": "0000nnnnmmmm1101_sz0_pr0.json.bin"
+    },
+    {
+      "admitting_profiles": [
+        "program"
+      ],
+      "family": "B1",
+      "form": "mov-l-index-load",
+      "mask": "0xf00f",
+      "match": "0x000e",
+      "pattern": "0000nnnnmmmm1110",
+      "planned_route": "offline-vector-judgment",
+      "refusing_profiles": [
+        "diagnostic",
+        "scene"
+      ],
+      "starting_evidence_status": "manifest-vector-not-judged",
+      "vector_filename": "0000nnnnmmmm1110_sz0_pr0.json.bin"
+    },
+    {
+      "admitting_profiles": [
+        "program"
+      ],
+      "family": "B1",
+      "form": "mov-b-index-store",
+      "mask": "0xf00f",
+      "match": "0x0004",
+      "pattern": "0000nnnnmmmm0100",
+      "planned_route": "offline-vector-judgment",
+      "refusing_profiles": [
+        "diagnostic",
+        "scene"
+      ],
+      "starting_evidence_status": "manifest-vector-not-judged",
+      "vector_filename": "0000nnnnmmmm0100_sz0_pr0.json.bin"
+    },
+    {
+      "admitting_profiles": [
+        "program"
+      ],
+      "family": "B1",
+      "form": "mov-w-index-store",
+      "mask": "0xf00f",
+      "match": "0x0005",
+      "pattern": "0000nnnnmmmm0101",
+      "planned_route": "offline-vector-judgment",
+      "refusing_profiles": [
+        "diagnostic",
+        "scene"
+      ],
+      "starting_evidence_status": "manifest-vector-not-judged",
+      "vector_filename": "0000nnnnmmmm0101_sz0_pr0.json.bin"
+    },
+    {
+      "admitting_profiles": [
+        "program"
+      ],
+      "family": "B1",
+      "form": "mov-l-index-store",
+      "mask": "0xf00f",
+      "match": "0x0006",
+      "pattern": "0000nnnnmmmm0110",
+      "planned_route": "offline-vector-judgment",
+      "refusing_profiles": [
+        "diagnostic",
+        "scene"
+      ],
+      "starting_evidence_status": "manifest-vector-not-judged",
+      "vector_filename": "0000nnnnmmmm0110_sz0_pr0.json.bin"
+    },
+    {
+      "admitting_profiles": [
+        "program"
+      ],
+      "family": "B1",
+      "form": "mov-w-postinc-load",
+      "mask": "0xf00f",
+      "match": "0x6005",
+      "pattern": "0110nnnnmmmm0101",
+      "planned_route": "offline-vector-judgment",
+      "refusing_profiles": [
+        "diagnostic",
+        "scene"
+      ],
+      "starting_evidence_status": "manifest-vector-not-judged",
+      "vector_filename": "0110nnnnmmmm0101_sz0_pr0.json.bin"
+    },
+    {
+      "admitting_profiles": [
+        "program"
+      ],
+      "family": "B1",
+      "form": "mov-b-predec-store",
+      "mask": "0xf00f",
+      "match": "0x2004",
+      "pattern": "0010nnnnmmmm0100",
+      "planned_route": "offline-vector-judgment",
+      "refusing_profiles": [
+        "diagnostic",
+        "scene"
+      ],
+      "starting_evidence_status": "manifest-vector-not-judged",
+      "vector_filename": "0010nnnnmmmm0100_sz0_pr0.json.bin"
+    },
+    {
+      "admitting_profiles": [
+        "program"
+      ],
+      "family": "B1",
+      "form": "mov-w-predec-store",
+      "mask": "0xf00f",
+      "match": "0x2005",
+      "pattern": "0010nnnnmmmm0101",
+      "planned_route": "offline-vector-judgment",
+      "refusing_profiles": [
+        "diagnostic",
+        "scene"
+      ],
+      "starting_evidence_status": "manifest-vector-not-judged",
+      "vector_filename": "0010nnnnmmmm0101_sz0_pr0.json.bin"
+    },
+    {
+      "admitting_profiles": [
+        "program"
+      ],
+      "family": "B1",
+      "form": "mov-b-disp-load-r0",
+      "mask": "0xff00",
+      "match": "0x8400",
+      "pattern": "10000100mmmmdddd",
+      "planned_route": "offline-vector-judgment",
+      "refusing_profiles": [
+        "diagnostic",
+        "scene"
+      ],
+      "starting_evidence_status": "manifest-vector-not-judged",
+      "vector_filename": "10000100mmmmdddd_sz0_pr0.json.bin"
+    },
+    {
+      "admitting_profiles": [
+        "program"
+      ],
+      "family": "B2",
+      "form": "cmp-eq-reg",
+      "mask": "0xf00f",
+      "match": "0x3000",
+      "pattern": "0011nnnnmmmm0000",
+      "planned_route": "offline-vector-judgment",
+      "refusing_profiles": [
+        "diagnostic",
+        "scene"
+      ],
+      "starting_evidence_status": "manifest-vector-not-judged",
+      "vector_filename": "0011nnnnmmmm0000_sz0_pr0.json.bin"
+    },
+    {
+      "admitting_profiles": [
+        "program"
+      ],
+      "family": "B2",
+      "form": "cmp-eq-imm",
+      "mask": "0xff00",
+      "match": "0x8800",
+      "pattern": "10001000iiiiiiii",
+      "planned_route": "offline-vector-judgment",
+      "refusing_profiles": [
+        "diagnostic",
+        "scene"
+      ],
+      "starting_evidence_status": "manifest-vector-not-judged",
+      "vector_filename": "10001000iiiiiiii_sz0_pr0.json.bin"
+    },
+    {
+      "admitting_profiles": [
+        "program"
+      ],
+      "family": "B2",
+      "form": "cmp-hs",
+      "mask": "0xf00f",
+      "match": "0x3002",
+      "pattern": "0011nnnnmmmm0010",
+      "planned_route": "offline-vector-judgment",
+      "refusing_profiles": [
+        "diagnostic",
+        "scene"
+      ],
+      "starting_evidence_status": "manifest-vector-not-judged",
+      "vector_filename": "0011nnnnmmmm0010_sz0_pr0.json.bin"
+    },
+    {
+      "admitting_profiles": [
+        "program"
+      ],
+      "family": "B2",
+      "form": "cmp-ge",
+      "mask": "0xf00f",
+      "match": "0x3003",
+      "pattern": "0011nnnnmmmm0011",
+      "planned_route": "offline-vector-judgment",
+      "refusing_profiles": [
+        "diagnostic",
+        "scene"
+      ],
+      "starting_evidence_status": "manifest-vector-not-judged",
+      "vector_filename": "0011nnnnmmmm0011_sz0_pr0.json.bin"
+    },
+    {
+      "admitting_profiles": [
+        "program"
+      ],
+      "family": "B2",
+      "form": "cmp-hi",
+      "mask": "0xf00f",
+      "match": "0x3006",
+      "pattern": "0011nnnnmmmm0110",
+      "planned_route": "offline-vector-judgment",
+      "refusing_profiles": [
+        "diagnostic",
+        "scene"
+      ],
+      "starting_evidence_status": "manifest-vector-not-judged",
+      "vector_filename": "0011nnnnmmmm0110_sz0_pr0.json.bin"
+    },
+    {
+      "admitting_profiles": [
+        "program"
+      ],
+      "family": "B2",
+      "form": "cmp-gt",
+      "mask": "0xf00f",
+      "match": "0x3007",
+      "pattern": "0011nnnnmmmm0111",
+      "planned_route": "offline-vector-judgment",
+      "refusing_profiles": [
+        "diagnostic",
+        "scene"
+      ],
+      "starting_evidence_status": "manifest-vector-not-judged",
+      "vector_filename": "0011nnnnmmmm0111_sz0_pr0.json.bin"
+    },
+    {
+      "admitting_profiles": [
+        "program"
+      ],
+      "family": "B2",
+      "form": "cmp-pl",
+      "mask": "0xf0ff",
+      "match": "0x4015",
+      "pattern": "0100nnnn00010101",
+      "planned_route": "offline-vector-judgment",
+      "refusing_profiles": [
+        "diagnostic",
+        "scene"
+      ],
+      "starting_evidence_status": "manifest-vector-not-judged",
+      "vector_filename": "0100nnnn00010101_sz0_pr0.json.bin"
+    },
+    {
+      "admitting_profiles": [
+        "program"
+      ],
+      "family": "B2",
+      "form": "cmp-str",
+      "mask": "0xf00f",
+      "match": "0x200c",
+      "pattern": "0010nnnnmmmm1100",
+      "planned_route": "offline-vector-judgment",
+      "refusing_profiles": [
+        "diagnostic",
+        "scene"
+      ],
+      "starting_evidence_status": "manifest-vector-not-judged",
+      "vector_filename": "0010nnnnmmmm1100_sz0_pr0.json.bin"
+    },
+    {
+      "admitting_profiles": [
+        "program"
+      ],
+      "family": "B2",
+      "form": "cmp-pz",
+      "mask": "0xf0ff",
+      "match": "0x4011",
+      "pattern": "0100nnnn00010001",
+      "planned_route": "offline-vector-judgment",
+      "refusing_profiles": [
+        "diagnostic",
+        "scene"
+      ],
+      "starting_evidence_status": "manifest-vector-not-judged",
+      "vector_filename": "0100nnnn00010001_sz0_pr0.json.bin"
+    },
+    {
+      "admitting_profiles": [
+        "program"
+      ],
+      "family": "B2",
+      "form": "movt",
+      "mask": "0xf0ff",
+      "match": "0x0029",
+      "pattern": "0000nnnn00101001",
+      "planned_route": "offline-vector-judgment",
+      "refusing_profiles": [
+        "diagnostic",
+        "scene"
+      ],
+      "starting_evidence_status": "manifest-vector-not-judged",
+      "vector_filename": "0000nnnn00101001_sz0_pr0.json.bin"
+    },
+    {
+      "admitting_profiles": [
+        "program"
+      ],
+      "family": "B2",
+      "form": "clrt",
+      "mask": "0xffff",
+      "match": "0x0008",
+      "pattern": "0000000000001000",
+      "planned_route": "offline-vector-judgment",
+      "refusing_profiles": [
+        "diagnostic",
+        "scene"
+      ],
+      "starting_evidence_status": "manifest-vector-not-judged",
+      "vector_filename": "0000000000001000_sz0_pr0.json.bin"
+    },
+    {
+      "admitting_profiles": [
+        "program"
+      ],
+      "family": "B2",
+      "form": "sett",
+      "mask": "0xffff",
+      "match": "0x0018",
+      "pattern": "0000000000011000",
+      "planned_route": "offline-vector-judgment",
+      "refusing_profiles": [
+        "diagnostic",
+        "scene"
+      ],
+      "starting_evidence_status": "manifest-vector-not-judged",
+      "vector_filename": "0000000000011000_sz0_pr0.json.bin"
+    },
+    {
+      "admitting_profiles": [
+        "program"
+      ],
+      "family": "B3",
+      "form": "sub",
+      "mask": "0xf00f",
+      "match": "0x3008",
+      "pattern": "0011nnnnmmmm1000",
+      "planned_route": "offline-vector-judgment",
+      "refusing_profiles": [
+        "diagnostic",
+        "scene"
+      ],
+      "starting_evidence_status": "manifest-vector-not-judged",
+      "vector_filename": "0011nnnnmmmm1000_sz0_pr0.json.bin"
+    },
+    {
+      "admitting_profiles": [
+        "program"
+      ],
+      "family": "B3",
+      "form": "subc",
+      "mask": "0xf00f",
+      "match": "0x300a",
+      "pattern": "0011nnnnmmmm1010",
+      "planned_route": "offline-vector-judgment",
+      "refusing_profiles": [
+        "diagnostic",
+        "scene"
+      ],
+      "starting_evidence_status": "manifest-vector-not-judged",
+      "vector_filename": "0011nnnnmmmm1010_sz0_pr0.json.bin"
+    },
+    {
+      "admitting_profiles": [
+        "program"
+      ],
+      "family": "B3",
+      "form": "subv",
+      "mask": "0xf00f",
+      "match": "0x300b",
+      "pattern": "0011nnnnmmmm1011",
+      "planned_route": "offline-vector-judgment",
+      "refusing_profiles": [
+        "diagnostic",
+        "scene"
+      ],
+      "starting_evidence_status": "manifest-vector-not-judged",
+      "vector_filename": "0011nnnnmmmm1011_sz0_pr0.json.bin"
+    },
+    {
+      "admitting_profiles": [
+        "program"
+      ],
+      "family": "B3",
+      "form": "addc",
+      "mask": "0xf00f",
+      "match": "0x300e",
+      "pattern": "0011nnnnmmmm1110",
+      "planned_route": "offline-vector-judgment",
+      "refusing_profiles": [
+        "diagnostic",
+        "scene"
+      ],
+      "starting_evidence_status": "manifest-vector-not-judged",
+      "vector_filename": "0011nnnnmmmm1110_sz0_pr0.json.bin"
+    },
+    {
+      "admitting_profiles": [
+        "program"
+      ],
+      "family": "B3",
+      "form": "addv",
+      "mask": "0xf00f",
+      "match": "0x300f",
+      "pattern": "0011nnnnmmmm1111",
+      "planned_route": "offline-vector-judgment",
+      "refusing_profiles": [
+        "diagnostic",
+        "scene"
+      ],
+      "starting_evidence_status": "manifest-vector-not-judged",
+      "vector_filename": "0011nnnnmmmm1111_sz0_pr0.json.bin"
+    },
+    {
+      "admitting_profiles": [
+        "program"
+      ],
+      "family": "B3",
+      "form": "neg",
+      "mask": "0xf00f",
+      "match": "0x600b",
+      "pattern": "0110nnnnmmmm1011",
+      "planned_route": "offline-vector-judgment",
+      "refusing_profiles": [
+        "diagnostic",
+        "scene"
+      ],
+      "starting_evidence_status": "manifest-vector-not-judged",
+      "vector_filename": "0110nnnnmmmm1011_sz0_pr0.json.bin"
+    },
+    {
+      "admitting_profiles": [
+        "program"
+      ],
+      "family": "B3",
+      "form": "negc",
+      "mask": "0xf00f",
+      "match": "0x600a",
+      "pattern": "0110nnnnmmmm1010",
+      "planned_route": "offline-vector-judgment",
+      "refusing_profiles": [
+        "diagnostic",
+        "scene"
+      ],
+      "starting_evidence_status": "manifest-vector-not-judged",
+      "vector_filename": "0110nnnnmmmm1010_sz0_pr0.json.bin"
+    },
+    {
+      "admitting_profiles": [
+        "program"
+      ],
+      "family": "B3",
+      "form": "not",
+      "mask": "0xf00f",
+      "match": "0x6007",
+      "pattern": "0110nnnnmmmm0111",
+      "planned_route": "offline-vector-judgment",
+      "refusing_profiles": [
+        "diagnostic",
+        "scene"
+      ],
+      "starting_evidence_status": "manifest-vector-not-judged",
+      "vector_filename": "0110nnnnmmmm0111_sz0_pr0.json.bin"
+    },
+    {
+      "admitting_profiles": [
+        "program"
+      ],
+      "family": "B3",
+      "form": "and-reg",
+      "mask": "0xf00f",
+      "match": "0x2009",
+      "pattern": "0010nnnnmmmm1001",
+      "planned_route": "offline-vector-judgment",
+      "refusing_profiles": [
+        "diagnostic",
+        "scene"
+      ],
+      "starting_evidence_status": "manifest-vector-not-judged",
+      "vector_filename": "0010nnnnmmmm1001_sz0_pr0.json.bin"
+    },
+    {
+      "admitting_profiles": [
+        "program"
+      ],
+      "family": "B3",
+      "form": "xor-reg",
+      "mask": "0xf00f",
+      "match": "0x200a",
+      "pattern": "0010nnnnmmmm1010",
+      "planned_route": "offline-vector-judgment",
+      "refusing_profiles": [
+        "diagnostic",
+        "scene"
+      ],
+      "starting_evidence_status": "manifest-vector-not-judged",
+      "vector_filename": "0010nnnnmmmm1010_sz0_pr0.json.bin"
+    },
+    {
+      "admitting_profiles": [
+        "program"
+      ],
+      "family": "B3",
+      "form": "or-imm",
+      "mask": "0xff00",
+      "match": "0xcb00",
+      "pattern": "11001011iiiiiiii",
+      "planned_route": "offline-vector-judgment",
+      "refusing_profiles": [
+        "diagnostic",
+        "scene"
+      ],
+      "starting_evidence_status": "manifest-vector-not-judged",
+      "vector_filename": "11001011iiiiiiii_sz0_pr0.json.bin"
+    },
+    {
+      "admitting_profiles": [
+        "program"
+      ],
+      "family": "B3",
+      "form": "xor-imm",
+      "mask": "0xff00",
+      "match": "0xca00",
+      "pattern": "11001010iiiiiiii",
+      "planned_route": "offline-vector-judgment",
+      "refusing_profiles": [
+        "diagnostic",
+        "scene"
+      ],
+      "starting_evidence_status": "manifest-vector-not-judged",
+      "vector_filename": "11001010iiiiiiii_sz0_pr0.json.bin"
+    },
+    {
+      "admitting_profiles": [
+        "program"
+      ],
+      "family": "B3",
+      "form": "xtrct",
+      "mask": "0xf00f",
+      "match": "0x200d",
+      "pattern": "0010nnnnmmmm1101",
+      "planned_route": "offline-vector-judgment",
+      "refusing_profiles": [
+        "diagnostic",
+        "scene"
+      ],
+      "starting_evidence_status": "manifest-vector-not-judged",
+      "vector_filename": "0010nnnnmmmm1101_sz0_pr0.json.bin"
+    },
+    {
+      "admitting_profiles": [
+        "program"
+      ],
+      "family": "B3",
+      "form": "swap-b",
+      "mask": "0xf00f",
+      "match": "0x6008",
+      "pattern": "0110nnnnmmmm1000",
+      "planned_route": "offline-vector-judgment",
+      "refusing_profiles": [
+        "diagnostic",
+        "scene"
+      ],
+      "starting_evidence_status": "manifest-vector-not-judged",
+      "vector_filename": "0110nnnnmmmm1000_sz0_pr0.json.bin"
+    },
+    {
+      "admitting_profiles": [
+        "program"
+      ],
+      "family": "B3",
+      "form": "swap-w",
+      "mask": "0xf00f",
+      "match": "0x6009",
+      "pattern": "0110nnnnmmmm1001",
+      "planned_route": "offline-vector-judgment",
+      "refusing_profiles": [
+        "diagnostic",
+        "scene"
+      ],
+      "starting_evidence_status": "manifest-vector-not-judged",
+      "vector_filename": "0110nnnnmmmm1001_sz0_pr0.json.bin"
+    },
+    {
+      "admitting_profiles": [
+        "program"
+      ],
+      "family": "B3",
+      "form": "exts-b",
+      "mask": "0xf00f",
+      "match": "0x600e",
+      "pattern": "0110nnnnmmmm1110",
+      "planned_route": "offline-vector-judgment",
+      "refusing_profiles": [
+        "diagnostic",
+        "scene"
+      ],
+      "starting_evidence_status": "manifest-vector-not-judged",
+      "vector_filename": "0110nnnnmmmm1110_sz0_pr0.json.bin"
+    },
+    {
+      "admitting_profiles": [
+        "program"
+      ],
+      "family": "B3",
+      "form": "exts-w",
+      "mask": "0xf00f",
+      "match": "0x600f",
+      "pattern": "0110nnnnmmmm1111",
+      "planned_route": "offline-vector-judgment",
+      "refusing_profiles": [
+        "diagnostic",
+        "scene"
+      ],
+      "starting_evidence_status": "manifest-vector-not-judged",
+      "vector_filename": "0110nnnnmmmm1111_sz0_pr0.json.bin"
+    },
+    {
+      "admitting_profiles": [
+        "program"
+      ],
+      "family": "B4",
+      "form": "shll",
+      "mask": "0xf0ff",
+      "match": "0x4000",
+      "pattern": "0100nnnn00000000",
+      "planned_route": "offline-vector-judgment",
+      "refusing_profiles": [
+        "diagnostic",
+        "scene"
+      ],
+      "starting_evidence_status": "manifest-vector-not-judged",
+      "vector_filename": "0100nnnn00000000_sz0_pr0.json.bin"
+    },
+    {
+      "admitting_profiles": [
+        "program"
+      ],
+      "family": "B4",
+      "form": "shll2",
+      "mask": "0xf0ff",
+      "match": "0x4008",
+      "pattern": "0100nnnn00001000",
+      "planned_route": "offline-vector-judgment",
+      "refusing_profiles": [
+        "diagnostic",
+        "scene"
+      ],
+      "starting_evidence_status": "manifest-vector-not-judged",
+      "vector_filename": "0100nnnn00001000_sz0_pr0.json.bin"
+    },
+    {
+      "admitting_profiles": [
+        "program"
+      ],
+      "family": "B4",
+      "form": "shll8",
+      "mask": "0xf0ff",
+      "match": "0x4018",
+      "pattern": "0100nnnn00011000",
+      "planned_route": "offline-vector-judgment",
+      "refusing_profiles": [
+        "diagnostic",
+        "scene"
+      ],
+      "starting_evidence_status": "manifest-vector-not-judged",
+      "vector_filename": "0100nnnn00011000_sz0_pr0.json.bin"
+    },
+    {
+      "admitting_profiles": [
+        "program"
+      ],
+      "family": "B4",
+      "form": "shlr2",
+      "mask": "0xf0ff",
+      "match": "0x4009",
+      "pattern": "0100nnnn00001001",
+      "planned_route": "offline-vector-judgment",
+      "refusing_profiles": [
+        "diagnostic",
+        "scene"
+      ],
+      "starting_evidence_status": "manifest-vector-not-judged",
+      "vector_filename": "0100nnnn00001001_sz0_pr0.json.bin"
+    },
+    {
+      "admitting_profiles": [
+        "program"
+      ],
+      "family": "B4",
+      "form": "shlr8",
+      "mask": "0xf0ff",
+      "match": "0x4019",
+      "pattern": "0100nnnn00011001",
+      "planned_route": "offline-vector-judgment",
+      "refusing_profiles": [
+        "diagnostic",
+        "scene"
+      ],
+      "starting_evidence_status": "manifest-vector-not-judged",
+      "vector_filename": "0100nnnn00011001_sz0_pr0.json.bin"
+    },
+    {
+      "admitting_profiles": [
+        "program"
+      ],
+      "family": "B4",
+      "form": "shlr16",
+      "mask": "0xf0ff",
+      "match": "0x4029",
+      "pattern": "0100nnnn00101001",
+      "planned_route": "offline-vector-judgment",
+      "refusing_profiles": [
+        "diagnostic",
+        "scene"
+      ],
+      "starting_evidence_status": "manifest-vector-not-judged",
+      "vector_filename": "0100nnnn00101001_sz0_pr0.json.bin"
+    },
+    {
+      "admitting_profiles": [
+        "program"
+      ],
+      "family": "B4",
+      "form": "shal",
+      "mask": "0xf0ff",
+      "match": "0x4020",
+      "pattern": "0100nnnn00100000",
+      "planned_route": "offline-vector-judgment",
+      "refusing_profiles": [
+        "diagnostic",
+        "scene"
+      ],
+      "starting_evidence_status": "manifest-vector-not-judged",
+      "vector_filename": "0100nnnn00100000_sz0_pr0.json.bin"
+    },
+    {
+      "admitting_profiles": [
+        "program"
+      ],
+      "family": "B4",
+      "form": "shar",
+      "mask": "0xf0ff",
+      "match": "0x4021",
+      "pattern": "0100nnnn00100001",
+      "planned_route": "offline-vector-judgment",
+      "refusing_profiles": [
+        "diagnostic",
+        "scene"
+      ],
+      "starting_evidence_status": "manifest-vector-not-judged",
+      "vector_filename": "0100nnnn00100001_sz0_pr0.json.bin"
+    },
+    {
+      "admitting_profiles": [
+        "program"
+      ],
+      "family": "B4",
+      "form": "shad",
+      "mask": "0xf00f",
+      "match": "0x400c",
+      "pattern": "0100nnnnmmmm1100",
+      "planned_route": "offline-vector-judgment",
+      "refusing_profiles": [
+        "diagnostic",
+        "scene"
+      ],
+      "starting_evidence_status": "manifest-vector-not-judged",
+      "vector_filename": "0100nnnnmmmm1100_sz0_pr0.json.bin"
+    },
+    {
+      "admitting_profiles": [
+        "program"
+      ],
+      "family": "B4",
+      "form": "rotl",
+      "mask": "0xf0ff",
+      "match": "0x4004",
+      "pattern": "0100nnnn00000100",
+      "planned_route": "offline-vector-judgment",
+      "refusing_profiles": [
+        "diagnostic",
+        "scene"
+      ],
+      "starting_evidence_status": "manifest-vector-not-judged",
+      "vector_filename": "0100nnnn00000100_sz0_pr0.json.bin"
+    },
+    {
+      "admitting_profiles": [
+        "program"
+      ],
+      "family": "B4",
+      "form": "rotr",
+      "mask": "0xf0ff",
+      "match": "0x4005",
+      "pattern": "0100nnnn00000101",
+      "planned_route": "offline-vector-judgment",
+      "refusing_profiles": [
+        "diagnostic",
+        "scene"
+      ],
+      "starting_evidence_status": "manifest-vector-not-judged",
+      "vector_filename": "0100nnnn00000101_sz0_pr0.json.bin"
+    },
+    {
+      "admitting_profiles": [
+        "program"
+      ],
+      "family": "B4",
+      "form": "rotcr",
+      "mask": "0xf0ff",
+      "match": "0x4025",
+      "pattern": "0100nnnn00100101",
+      "planned_route": "offline-vector-judgment",
+      "refusing_profiles": [
+        "diagnostic",
+        "scene"
+      ],
+      "starting_evidence_status": "manifest-vector-not-judged",
+      "vector_filename": "0100nnnn00100101_sz0_pr0.json.bin"
+    },
+    {
+      "admitting_profiles": [
+        "program"
+      ],
+      "family": "B5",
+      "form": "mul-l",
+      "mask": "0xf00f",
+      "match": "0x0007",
+      "pattern": "0000nnnnmmmm0111",
+      "planned_route": "offline-vector-judgment",
+      "refusing_profiles": [
+        "diagnostic",
+        "scene"
+      ],
+      "starting_evidence_status": "manifest-vector-not-judged",
+      "vector_filename": "0000nnnnmmmm0111_sz0_pr0.json.bin"
+    },
+    {
+      "admitting_profiles": [
+        "program"
+      ],
+      "family": "B5",
+      "form": "muls-w",
+      "mask": "0xf00f",
+      "match": "0x200f",
+      "pattern": "0010nnnnmmmm1111",
+      "planned_route": "offline-vector-judgment",
+      "refusing_profiles": [
+        "diagnostic",
+        "scene"
+      ],
+      "starting_evidence_status": "manifest-vector-not-judged",
+      "vector_filename": "0010nnnnmmmm1111_sz0_pr0.json.bin"
+    },
+    {
+      "admitting_profiles": [
+        "program"
+      ],
+      "family": "B5",
+      "form": "mulu-w",
+      "mask": "0xf00f",
+      "match": "0x200e",
+      "pattern": "0010nnnnmmmm1110",
+      "planned_route": "offline-vector-judgment",
+      "refusing_profiles": [
+        "diagnostic",
+        "scene"
+      ],
+      "starting_evidence_status": "manifest-vector-not-judged",
+      "vector_filename": "0010nnnnmmmm1110_sz0_pr0.json.bin"
+    },
+    {
+      "admitting_profiles": [
+        "program"
+      ],
+      "family": "B5",
+      "form": "dmuls-l",
+      "mask": "0xf00f",
+      "match": "0x300d",
+      "pattern": "0011nnnnmmmm1101",
+      "planned_route": "offline-vector-judgment",
+      "refusing_profiles": [
+        "diagnostic",
+        "scene"
+      ],
+      "starting_evidence_status": "manifest-vector-not-judged",
+      "vector_filename": "0011nnnnmmmm1101_sz0_pr0.json.bin"
+    },
+    {
+      "admitting_profiles": [
+        "program"
+      ],
+      "family": "B5",
+      "form": "dmulu-l",
+      "mask": "0xf00f",
+      "match": "0x3005",
+      "pattern": "0011nnnnmmmm0101",
+      "planned_route": "offline-vector-judgment",
+      "refusing_profiles": [
+        "diagnostic",
+        "scene"
+      ],
+      "starting_evidence_status": "manifest-vector-not-judged",
+      "vector_filename": "0011nnnnmmmm0101_sz0_pr0.json.bin"
+    },
+    {
+      "admitting_profiles": [
+        "program"
+      ],
+      "family": "B5",
+      "form": "sts-mach",
+      "mask": "0xf0ff",
+      "match": "0x001a",
+      "pattern": "0000nnnn00011010",
+      "planned_route": "manual-oracle-before-core",
+      "refusing_profiles": [
+        "diagnostic",
+        "scene"
+      ],
+      "starting_evidence_status": "manual-oracle-selected-after-500-of-500-reversed-register vectors",
+      "vector_filename": "0000nnnn00011010_sz0_pr0.json.bin",
+      "disposition_basis": "D-04 manual oracle: all 500 STS vectors use the opposite MAC half"
+    },
+    {
+      "admitting_profiles": [
+        "program"
+      ],
+      "family": "B5",
+      "form": "sts-macl",
+      "mask": "0xf0ff",
+      "match": "0x000a",
+      "pattern": "0000nnnn00001010",
+      "planned_route": "manual-oracle-before-core",
+      "refusing_profiles": [
+        "diagnostic",
+        "scene"
+      ],
+      "starting_evidence_status": "manual-oracle-selected-after-500-of-500-reversed-register vectors",
+      "vector_filename": "0000nnnn00001010_sz0_pr0.json.bin",
+      "disposition_basis": "D-04 manual oracle: all 500 STS vectors use the opposite MAC half"
+    },
+    {
+      "admitting_profiles": [
+        "program"
+      ],
+      "family": "B6",
+      "form": "clrmac",
+      "mask": "0xffff",
+      "match": "0x0028",
+      "pattern": "0000000000101000",
+      "planned_route": "offline-vector-judgment",
+      "refusing_profiles": [
+        "diagnostic",
+        "scene"
+      ],
+      "starting_evidence_status": "manifest-vector-not-judged",
+      "vector_filename": "0000000000101000_sz0_pr0.json.bin"
+    },
+    {
+      "admitting_profiles": [
+        "program"
+      ],
+      "family": "B6",
+      "form": "div0s",
+      "mask": "0xf00f",
+      "match": "0x2007",
+      "pattern": "0010nnnnmmmm0111",
+      "planned_route": "offline-vector-judgment",
+      "refusing_profiles": [
+        "diagnostic",
+        "scene"
+      ],
+      "starting_evidence_status": "manifest-vector-not-judged",
+      "vector_filename": "0010nnnnmmmm0111_sz0_pr0.json.bin"
+    },
+    {
+      "admitting_profiles": [
+        "program"
+      ],
+      "family": "B6",
+      "form": "lds-mach",
+      "mask": "0xf0ff",
+      "match": "0x400a",
+      "pattern": "0100mmmm00001010",
+      "planned_route": "offline-vector-judgment",
+      "refusing_profiles": [
+        "diagnostic",
+        "scene"
+      ],
+      "starting_evidence_status": "manifest-vector-not-judged",
+      "vector_filename": "0100mmmm00001010_sz0_pr0.json.bin"
+    },
+    {
+      "admitting_profiles": [
+        "program"
+      ],
+      "family": "B6",
+      "form": "lds-macl",
+      "mask": "0xf0ff",
+      "match": "0x401a",
+      "pattern": "0100mmmm00011010",
+      "planned_route": "offline-vector-judgment",
+      "refusing_profiles": [
+        "diagnostic",
+        "scene"
+      ],
+      "starting_evidence_status": "manifest-vector-not-judged",
+      "vector_filename": "0100mmmm00011010_sz0_pr0.json.bin"
+    },
+    {
+      "admitting_profiles": [
+        "program"
+      ],
+      "family": "B6",
+      "form": "lds-l-mach",
+      "mask": "0xf0ff",
+      "match": "0x4006",
+      "pattern": "0100mmmm00000110",
+      "planned_route": "offline-vector-judgment",
+      "refusing_profiles": [
+        "diagnostic",
+        "scene"
+      ],
+      "starting_evidence_status": "manifest-vector-not-judged",
+      "vector_filename": "0100mmmm00000110_sz0_pr0.json.bin"
+    },
+    {
+      "admitting_profiles": [
+        "program"
+      ],
+      "family": "B6",
+      "form": "lds-l-macl",
+      "mask": "0xf0ff",
+      "match": "0x4016",
+      "pattern": "0100mmmm00010110",
+      "planned_route": "offline-vector-judgment",
+      "refusing_profiles": [
+        "diagnostic",
+        "scene"
+      ],
+      "starting_evidence_status": "manifest-vector-not-judged",
+      "vector_filename": "0100mmmm00010110_sz0_pr0.json.bin"
+    },
+    {
+      "admitting_profiles": [
+        "program"
+      ],
+      "family": "B6",
+      "form": "sts-l-mach",
+      "mask": "0xf0ff",
+      "match": "0x4002",
+      "pattern": "0100nnnn00000010",
+      "planned_route": "offline-vector-judgment",
+      "refusing_profiles": [
+        "diagnostic",
+        "scene"
+      ],
+      "starting_evidence_status": "manifest-vector-not-judged",
+      "vector_filename": "0100nnnn00000010_sz0_pr0.json.bin"
+    },
+    {
+      "admitting_profiles": [
+        "program"
+      ],
+      "family": "B6",
+      "form": "sts-l-macl",
+      "mask": "0xf0ff",
+      "match": "0x4012",
+      "pattern": "0100nnnn00010010",
+      "planned_route": "offline-vector-judgment",
+      "refusing_profiles": [
+        "diagnostic",
+        "scene"
+      ],
+      "starting_evidence_status": "manifest-vector-not-judged",
+      "vector_filename": "0100nnnn00010010_sz0_pr0.json.bin"
+    },
+    {
+      "admitting_profiles": [
+        "program"
+      ],
+      "family": "B7",
+      "form": "ldc-gbr",
+      "mask": "0xf0ff",
+      "match": "0x401e",
+      "pattern": "0100mmmm00011110",
+      "planned_route": "offline-vector-judgment",
+      "refusing_profiles": [
+        "diagnostic",
+        "scene"
+      ],
+      "starting_evidence_status": "manifest-vector-not-judged",
+      "vector_filename": "0100mmmm00011110_sz0_pr0.json.bin"
+    },
+    {
+      "admitting_profiles": [
+        "program"
+      ],
+      "family": "B7",
+      "form": "ldc-l-gbr",
+      "mask": "0xf0ff",
+      "match": "0x4017",
+      "pattern": "0100mmmm00010111",
+      "planned_route": "offline-vector-judgment",
+      "refusing_profiles": [
+        "diagnostic",
+        "scene"
+      ],
+      "starting_evidence_status": "manifest-vector-not-judged",
+      "vector_filename": "0100mmmm00010111_sz0_pr0.json.bin"
+    },
+    {
+      "admitting_profiles": [
+        "program"
+      ],
+      "family": "B7",
+      "form": "stc-gbr",
+      "mask": "0xf0ff",
+      "match": "0x0012",
+      "pattern": "0000nnnn00010010",
+      "planned_route": "offline-vector-judgment",
+      "refusing_profiles": [
+        "diagnostic",
+        "scene"
+      ],
+      "starting_evidence_status": "manifest-vector-not-judged",
+      "vector_filename": "0000nnnn00010010_sz0_pr0.json.bin"
+    },
+    {
+      "admitting_profiles": [
+        "program"
+      ],
+      "family": "B7",
+      "form": "stc-l-gbr",
+      "mask": "0xf0ff",
+      "match": "0x4013",
+      "pattern": "0100nnnn00010011",
+      "planned_route": "offline-vector-judgment",
+      "refusing_profiles": [
+        "diagnostic",
+        "scene"
+      ],
+      "starting_evidence_status": "manifest-vector-not-judged",
+      "vector_filename": "0100nnnn00010011_sz0_pr0.json.bin"
+    },
+    {
+      "admitting_profiles": [
+        "program"
+      ],
+      "family": "B7",
+      "form": "mov-b-gbr-load",
+      "mask": "0xff00",
+      "match": "0xc400",
+      "pattern": "11000100dddddddd",
+      "planned_route": "offline-vector-judgment",
+      "refusing_profiles": [
+        "diagnostic",
+        "scene"
+      ],
+      "starting_evidence_status": "manifest-vector-not-judged",
+      "vector_filename": "11000100dddddddd_sz0_pr0.json.bin"
+    },
+    {
+      "admitting_profiles": [
+        "program"
+      ],
+      "family": "B7",
+      "form": "mov-w-gbr-load",
+      "mask": "0xff00",
+      "match": "0xc500",
+      "pattern": "11000101dddddddd",
+      "planned_route": "offline-vector-judgment",
+      "refusing_profiles": [
+        "diagnostic",
+        "scene"
+      ],
+      "starting_evidence_status": "manifest-vector-not-judged",
+      "vector_filename": "11000101dddddddd_sz0_pr0.json.bin"
+    },
+    {
+      "admitting_profiles": [
+        "program"
+      ],
+      "family": "B7",
+      "form": "mov-l-gbr-load",
+      "mask": "0xff00",
+      "match": "0xc600",
+      "pattern": "11000110dddddddd",
+      "planned_route": "offline-vector-judgment",
+      "refusing_profiles": [
+        "diagnostic",
+        "scene"
+      ],
+      "starting_evidence_status": "manifest-vector-not-judged",
+      "vector_filename": "11000110dddddddd_sz0_pr0.json.bin"
+    },
+    {
+      "admitting_profiles": [
+        "program"
+      ],
+      "family": "B7",
+      "form": "mov-b-gbr-store",
+      "mask": "0xff00",
+      "match": "0xc000",
+      "pattern": "11000000dddddddd",
+      "planned_route": "offline-vector-judgment",
+      "refusing_profiles": [
+        "diagnostic",
+        "scene"
+      ],
+      "starting_evidence_status": "manifest-vector-not-judged",
+      "vector_filename": "11000000dddddddd_sz0_pr0.json.bin"
+    },
+    {
+      "admitting_profiles": [
+        "program"
+      ],
+      "family": "B7",
+      "form": "mov-w-gbr-store",
+      "mask": "0xff00",
+      "match": "0xc100",
+      "pattern": "11000001dddddddd",
+      "planned_route": "offline-vector-judgment",
+      "refusing_profiles": [
+        "diagnostic",
+        "scene"
+      ],
+      "starting_evidence_status": "manifest-vector-not-judged",
+      "vector_filename": "11000001dddddddd_sz0_pr0.json.bin"
+    },
+    {
+      "admitting_profiles": [
+        "program"
+      ],
+      "family": "B7",
+      "form": "mov-l-gbr-store",
+      "mask": "0xff00",
+      "match": "0xc200",
+      "pattern": "11000010dddddddd",
+      "planned_route": "offline-vector-judgment",
+      "refusing_profiles": [
+        "diagnostic",
+        "scene"
+      ],
+      "starting_evidence_status": "manifest-vector-not-judged",
+      "vector_filename": "11000010dddddddd_sz0_pr0.json.bin"
+    },
+    {
+      "admitting_profiles": [
+        "program"
+      ],
+      "family": "B7",
+      "form": "tst-b-gbr",
+      "mask": "0xff00",
+      "match": "0xcc00",
+      "pattern": "11001100iiiiiiii",
+      "planned_route": "offline-vector-judgment",
+      "refusing_profiles": [
+        "diagnostic",
+        "scene"
+      ],
+      "starting_evidence_status": "manifest-vector-not-judged",
+      "vector_filename": "11001100iiiiiiii_sz0_pr0.json.bin"
+    },
+    {
+      "admitting_profiles": [
+        "program"
+      ],
+      "family": "B7",
+      "form": "and-b-gbr",
+      "mask": "0xff00",
+      "match": "0xcd00",
+      "pattern": "11001101iiiiiiii",
+      "planned_route": "offline-vector-judgment",
+      "refusing_profiles": [
+        "diagnostic",
+        "scene"
+      ],
+      "starting_evidence_status": "manifest-vector-not-judged",
+      "vector_filename": "11001101iiiiiiii_sz0_pr0.json.bin"
+    },
+    {
+      "admitting_profiles": [
+        "program"
+      ],
+      "family": "B7",
+      "form": "xor-b-gbr",
+      "mask": "0xff00",
+      "match": "0xce00",
+      "pattern": "11001110iiiiiiii",
+      "planned_route": "offline-vector-judgment",
+      "refusing_profiles": [
+        "diagnostic",
+        "scene"
+      ],
+      "starting_evidence_status": "manifest-vector-not-judged",
+      "vector_filename": "11001110iiiiiiii_sz0_pr0.json.bin"
+    },
+    {
+      "admitting_profiles": [
+        "program"
+      ],
+      "family": "B7",
+      "form": "or-b-gbr",
+      "mask": "0xff00",
+      "match": "0xcf00",
+      "pattern": "11001111iiiiiiii",
+      "planned_route": "offline-vector-judgment",
+      "refusing_profiles": [
+        "diagnostic",
+        "scene"
+      ],
+      "starting_evidence_status": "manifest-vector-not-judged",
+      "vector_filename": "11001111iiiiiiii_sz0_pr0.json.bin"
+    },
+    {
+      "admitting_profiles": [],
+      "disposition_basis": "D-06 explicit unsupported stop",
+      "family": "B8",
+      "form": "ldc-dbr",
+      "mask": "0xf0ff",
+      "match": "0x40fa",
+      "pattern": "0100mmmm11111010",
+      "planned_route": "tested-unsupported-stop",
+      "refusing_profiles": [
+        "diagnostic",
+        "scene",
+        "program"
+      ],
+      "starting_evidence_status": "manifest-vector-not-judged",
+      "vector_filename": "0100mmmm11111010_sz0_pr0.json.bin"
+    },
+    {
+      "admitting_profiles": [],
+      "disposition_basis": "D-06 explicit unsupported stop",
+      "family": "B8",
+      "form": "ldc-l-dbr",
+      "mask": "0xf0ff",
+      "match": "0x40f6",
+      "pattern": "0100mmmm11110110",
+      "planned_route": "tested-unsupported-stop",
+      "refusing_profiles": [
+        "diagnostic",
+        "scene",
+        "program"
+      ],
+      "starting_evidence_status": "manifest-vector-not-judged",
+      "vector_filename": "0100mmmm11110110_sz0_pr0.json.bin"
+    },
+    {
+      "admitting_profiles": [],
+      "disposition_basis": "D-06 explicit unsupported stop",
+      "family": "B8",
+      "form": "stc-dbr",
+      "mask": "0xf0ff",
+      "match": "0x00fa",
+      "pattern": "0000nnnn11111010",
+      "planned_route": "tested-unsupported-stop",
+      "refusing_profiles": [
+        "diagnostic",
+        "scene",
+        "program"
+      ],
+      "starting_evidence_status": "manifest-vector-not-judged",
+      "vector_filename": "0000nnnn11111010_sz0_pr0.json.bin"
+    },
+    {
+      "admitting_profiles": [],
+      "disposition_basis": "D-06 explicit unsupported stop",
+      "family": "B8",
+      "form": "stc-l-dbr",
+      "mask": "0xf0ff",
+      "match": "0x40f2",
+      "pattern": "0100nnnn11110010",
+      "planned_route": "tested-unsupported-stop",
+      "refusing_profiles": [
+        "diagnostic",
+        "scene",
+        "program"
+      ],
+      "starting_evidence_status": "manifest-vector-not-judged",
+      "vector_filename": "0100nnnn11110010_sz0_pr0.json.bin"
+    },
+    {
+      "admitting_profiles": [],
+      "disposition_basis": "D-06 explicit unsupported stop",
+      "family": "B8",
+      "form": "ldc-l-rn-bank",
+      "mask": "0xf08f",
+      "match": "0x4087",
+      "pattern": "0100mmmm1nnn0111",
+      "planned_route": "tested-unsupported-stop",
+      "refusing_profiles": [
+        "diagnostic",
+        "scene",
+        "program"
+      ],
+      "starting_evidence_status": "manifest-vector-not-judged",
+      "vector_filename": "0100mmmm1nnn0111_sz0_pr0.json.bin"
+    },
+    {
+      "admitting_profiles": [],
+      "disposition_basis": "D-06 explicit unsupported stop",
+      "family": "B8",
+      "form": "ldc-rn-bank",
+      "mask": "0xf08f",
+      "match": "0x408e",
+      "pattern": "0100mmmm1nnn1110",
+      "planned_route": "tested-unsupported-stop",
+      "refusing_profiles": [
+        "diagnostic",
+        "scene",
+        "program"
+      ],
+      "starting_evidence_status": "manifest-vector-not-judged",
+      "vector_filename": "0100mmmm1nnn1110_sz0_pr0.json.bin"
+    },
+    {
+      "admitting_profiles": [],
+      "disposition_basis": "D-06 explicit unsupported stop",
+      "family": "B8",
+      "form": "stc-rn-bank",
+      "mask": "0xf08f",
+      "match": "0x0082",
+      "pattern": "0000nnnn1mmm0010",
+      "planned_route": "tested-unsupported-stop",
+      "refusing_profiles": [
+        "diagnostic",
+        "scene",
+        "program"
+      ],
+      "starting_evidence_status": "manifest-vector-not-judged",
+      "vector_filename": "0000nnnn1mmm0010_sz0_pr0.json.bin"
+    },
+    {
+      "admitting_profiles": [],
+      "disposition_basis": "D-06 explicit unsupported stop",
+      "family": "B8",
+      "form": "stc-l-rn-bank",
+      "mask": "0xf08f",
+      "match": "0x4083",
+      "pattern": "0100nnnn1mmm0011",
+      "planned_route": "tested-unsupported-stop",
+      "refusing_profiles": [
+        "diagnostic",
+        "scene",
+        "program"
+      ],
+      "starting_evidence_status": "manifest-vector-not-judged",
+      "vector_filename": "0100nnnn1mmm0011_sz0_pr0.json.bin"
+    },
+    {
+      "admitting_profiles": [],
+      "disposition_basis": "D-06 explicit unsupported stop",
+      "family": "B8",
+      "form": "ldc-sgr",
+      "mask": "0xf0ff",
+      "match": "0x403a",
+      "pattern": "0100mmmm00111010",
+      "planned_route": "tested-unsupported-stop",
+      "refusing_profiles": [
+        "diagnostic",
+        "scene",
+        "program"
+      ],
+      "starting_evidence_status": "no-vector-explicit-stop-pending",
+      "vector_filename": null
+    },
+    {
+      "admitting_profiles": [],
+      "disposition_basis": "D-06 explicit unsupported stop",
+      "family": "B8",
+      "form": "ldc-l-sgr",
+      "mask": "0xf0ff",
+      "match": "0x4036",
+      "pattern": "0100mmmm00110110",
+      "planned_route": "tested-unsupported-stop",
+      "refusing_profiles": [
+        "diagnostic",
+        "scene",
+        "program"
+      ],
+      "starting_evidence_status": "no-vector-explicit-stop-pending",
+      "vector_filename": null
+    },
+    {
+      "admitting_profiles": [
+        "program"
+      ],
+      "family": "B8",
+      "form": "clrs",
+      "mask": "0xffff",
+      "match": "0x0048",
+      "pattern": "0000000001001000",
+      "planned_route": "offline-vector-judgment",
+      "refusing_profiles": [
+        "diagnostic",
+        "scene"
+      ],
+      "starting_evidence_status": "manifest-vector-not-judged",
+      "vector_filename": "0000000001001000_sz0_pr0.json.bin"
+    },
+    {
+      "admitting_profiles": [
+        "program"
+      ],
+      "family": "B8",
+      "form": "sets",
+      "mask": "0xffff",
+      "match": "0x0058",
+      "pattern": "0000000001011000",
+      "planned_route": "offline-vector-judgment",
+      "refusing_profiles": [
+        "diagnostic",
+        "scene"
+      ],
+      "starting_evidence_status": "manifest-vector-not-judged",
+      "vector_filename": "0000000001011000_sz0_pr0.json.bin"
+    },
+    {
+      "admitting_profiles": [
+        "program"
+      ],
+      "family": "B8",
+      "form": "tas-b",
+      "mask": "0xf0ff",
+      "match": "0x401b",
+      "pattern": "0100nnnn00011011",
+      "planned_route": "offline-vector-judgment",
+      "refusing_profiles": [
+        "diagnostic",
+        "scene"
+      ],
+      "starting_evidence_status": "manifest-vector-not-judged",
+      "vector_filename": "0100nnnn00011011_sz0_pr0.json.bin"
+    },
+    {
+      "admitting_profiles": [
+        "program"
+      ],
+      "disposition_basis": "D-06 manual-cited RAM no-op; store-queue refusal",
+      "family": "B9",
+      "form": "pref",
+      "mask": "0xf0ff",
+      "match": "0x0083",
+      "pattern": "0000nnnn10000011",
+      "planned_route": "manual-oracle-before-core",
+      "refusing_profiles": [
+        "diagnostic",
+        "scene"
+      ],
+      "starting_evidence_status": "no-vector-manual-oracle-pending",
+      "vector_filename": null
+    },
+    {
+      "admitting_profiles": [],
+      "disposition_basis": "D-06 explicit unsupported stop",
+      "family": "B9",
+      "form": "mac-l",
+      "mask": "0xf00f",
+      "match": "0x000f",
+      "pattern": "0000nnnnmmmm1111",
+      "planned_route": "tested-unsupported-stop",
+      "refusing_profiles": [
+        "diagnostic",
+        "scene",
+        "program"
+      ],
+      "starting_evidence_status": "no-vector-explicit-stop-pending",
+      "vector_filename": null
+    },
+    {
+      "admitting_profiles": [],
+      "disposition_basis": "D-06 explicit unsupported stop",
+      "family": "B9",
+      "form": "mac-w",
+      "mask": "0xf00f",
+      "match": "0x400f",
+      "pattern": "0100nnnnmmmm1111",
+      "planned_route": "tested-unsupported-stop",
+      "refusing_profiles": [
+        "diagnostic",
+        "scene",
+        "program"
+      ],
+      "starting_evidence_status": "no-vector-explicit-stop-pending",
+      "vector_filename": null
+    },
+    {
+      "admitting_profiles": [],
+      "disposition_basis": "D-06 explicit unsupported stop",
+      "family": "B9",
+      "form": "sleep",
+      "mask": "0xffff",
+      "match": "0x001b",
+      "pattern": "0000000000011011",
+      "planned_route": "tested-unsupported-stop",
+      "refusing_profiles": [
+        "diagnostic",
+        "scene",
+        "program"
+      ],
+      "starting_evidence_status": "manifest-vector-not-judged",
+      "vector_filename": "0000000000011011_sz0_pr0.json.bin"
+    },
+    {
+      "admitting_profiles": [],
+      "disposition_basis": "D-06 explicit unsupported stop",
+      "family": "B9",
+      "form": "ldtlb",
+      "mask": "0xffff",
+      "match": "0x0038",
+      "pattern": "0000000000111000",
+      "planned_route": "tested-unsupported-stop",
+      "refusing_profiles": [
+        "diagnostic",
+        "scene",
+        "program"
+      ],
+      "starting_evidence_status": "manifest-vector-not-judged",
+      "vector_filename": "0000000000111000_sz0_pr0.json.bin"
+    },
+    {
+      "admitting_profiles": [],
+      "disposition_basis": "D-06 explicit unsupported stop",
+      "family": "B9",
+      "form": "movca-l",
+      "mask": "0xf0ff",
+      "match": "0x00c3",
+      "pattern": "0000nnnn11000011",
+      "planned_route": "tested-unsupported-stop",
+      "refusing_profiles": [
+        "diagnostic",
+        "scene",
+        "program"
+      ],
+      "starting_evidence_status": "manifest-vector-not-judged",
+      "vector_filename": "0000nnnn11000011_sz0_pr0.json.bin"
+    },
+    {
+      "admitting_profiles": [],
+      "disposition_basis": "D-06 explicit unsupported stop",
+      "family": "B9",
+      "form": "ocbi",
+      "mask": "0xf0ff",
+      "match": "0x0093",
+      "pattern": "0000nnnn10010011",
+      "planned_route": "tested-unsupported-stop",
+      "refusing_profiles": [
+        "diagnostic",
+        "scene",
+        "program"
+      ],
+      "starting_evidence_status": "manifest-vector-not-judged",
+      "vector_filename": "0000nnnn10010011_sz0_pr0.json.bin"
+    },
+    {
+      "admitting_profiles": [],
+      "disposition_basis": "D-06 explicit unsupported stop",
+      "family": "B9",
+      "form": "ocbp",
+      "mask": "0xf0ff",
+      "match": "0x00a3",
+      "pattern": "0000nnnn10100011",
+      "planned_route": "tested-unsupported-stop",
+      "refusing_profiles": [
+        "diagnostic",
+        "scene",
+        "program"
+      ],
+      "starting_evidence_status": "manifest-vector-not-judged",
+      "vector_filename": "0000nnnn10100011_sz0_pr0.json.bin"
+    },
+    {
+      "admitting_profiles": [],
+      "disposition_basis": "D-06 explicit unsupported stop",
+      "family": "B9",
+      "form": "ocbwb",
+      "mask": "0xf0ff",
+      "match": "0x00b3",
+      "pattern": "0000nnnn10110011",
+      "planned_route": "tested-unsupported-stop",
+      "refusing_profiles": [
+        "diagnostic",
+        "scene",
+        "program"
+      ],
+      "starting_evidence_status": "manifest-vector-not-judged",
+      "vector_filename": "0000nnnn10110011_sz0_pr0.json.bin"
+    }
+  ],
+  "existing_scene_program_refusals": [
+    {
+      "admitting_profiles": [
+        "scene"
+      ],
+      "form": "ldc-sr",
+      "mask": "0xf0ff",
+      "match": "0x400e",
+      "op": "DB_OP_SYSTEM",
+      "pattern": "0100xxxx00001110",
+      "refusing_profiles": [
+        "diagnostic",
+        "program"
+      ],
+      "row_index": 28
+    },
+    {
+      "admitting_profiles": [
+        "scene"
+      ],
+      "form": "ldc-vbr",
+      "mask": "0xf0ff",
+      "match": "0x402e",
+      "op": "DB_OP_SYSTEM",
+      "pattern": "0100xxxx00101110",
+      "refusing_profiles": [
+        "diagnostic",
+        "program"
+      ],
+      "row_index": 29
+    },
+    {
+      "admitting_profiles": [
+        "scene"
+      ],
+      "form": "ldc-ssr",
+      "mask": "0xf0ff",
+      "match": "0x403e",
+      "op": "DB_OP_SYSTEM",
+      "pattern": "0100xxxx00111110",
+      "refusing_profiles": [
+        "diagnostic",
+        "program"
+      ],
+      "row_index": 30
+    },
+    {
+      "admitting_profiles": [
+        "scene"
+      ],
+      "form": "ldc-spc",
+      "mask": "0xf0ff",
+      "match": "0x404e",
+      "op": "DB_OP_SYSTEM",
+      "pattern": "0100xxxx01001110",
+      "refusing_profiles": [
+        "diagnostic",
+        "program"
+      ],
+      "row_index": 31
+    },
+    {
+      "admitting_profiles": [
+        "scene"
+      ],
+      "form": "ldc-l-sr",
+      "mask": "0xf0ff",
+      "match": "0x4007",
+      "op": "DB_OP_SYSTEM",
+      "pattern": "0100xxxx00000111",
+      "refusing_profiles": [
+        "diagnostic",
+        "program"
+      ],
+      "row_index": 32
+    },
+    {
+      "admitting_profiles": [
+        "scene"
+      ],
+      "form": "ldc-l-vbr",
+      "mask": "0xf0ff",
+      "match": "0x4027",
+      "op": "DB_OP_SYSTEM",
+      "pattern": "0100xxxx00100111",
+      "refusing_profiles": [
+        "diagnostic",
+        "program"
+      ],
+      "row_index": 33
+    },
+    {
+      "admitting_profiles": [
+        "scene"
+      ],
+      "form": "ldc-l-ssr",
+      "mask": "0xf0ff",
+      "match": "0x4037",
+      "op": "DB_OP_SYSTEM",
+      "pattern": "0100xxxx00110111",
+      "refusing_profiles": [
+        "diagnostic",
+        "program"
+      ],
+      "row_index": 34
+    },
+    {
+      "admitting_profiles": [
+        "scene"
+      ],
+      "form": "ldc-l-spc",
+      "mask": "0xf0ff",
+      "match": "0x4047",
+      "op": "DB_OP_SYSTEM",
+      "pattern": "0100xxxx01000111",
+      "refusing_profiles": [
+        "diagnostic",
+        "program"
+      ],
+      "row_index": 35
+    },
+    {
+      "admitting_profiles": [
+        "scene"
+      ],
+      "form": "stc-l-sr",
+      "mask": "0xf0ff",
+      "match": "0x4003",
+      "op": "DB_OP_SYSTEM",
+      "pattern": "0100xxxx00000011",
+      "refusing_profiles": [
+        "diagnostic",
+        "program"
+      ],
+      "row_index": 36
+    },
+    {
+      "admitting_profiles": [
+        "scene"
+      ],
+      "form": "stc-l-vbr",
+      "mask": "0xf0ff",
+      "match": "0x4023",
+      "op": "DB_OP_SYSTEM",
+      "pattern": "0100xxxx00100011",
+      "refusing_profiles": [
+        "diagnostic",
+        "program"
+      ],
+      "row_index": 37
+    },
+    {
+      "admitting_profiles": [
+        "scene"
+      ],
+      "form": "stc-l-ssr",
+      "mask": "0xf0ff",
+      "match": "0x4033",
+      "op": "DB_OP_SYSTEM",
+      "pattern": "0100xxxx00110011",
+      "refusing_profiles": [
+        "diagnostic",
+        "program"
+      ],
+      "row_index": 38
+    },
+    {
+      "admitting_profiles": [
+        "scene"
+      ],
+      "form": "stc-l-spc",
+      "mask": "0xf0ff",
+      "match": "0x4043",
+      "op": "DB_OP_SYSTEM",
+      "pattern": "0100xxxx01000011",
+      "refusing_profiles": [
+        "diagnostic",
+        "program"
+      ],
+      "row_index": 39
+    },
+    {
+      "admitting_profiles": [
+        "scene"
+      ],
+      "form": "stc-l-sgr",
+      "mask": "0xf0ff",
+      "match": "0x4032",
+      "op": "DB_OP_SYSTEM",
+      "pattern": "0100xxxx00110010",
+      "refusing_profiles": [
+        "diagnostic",
+        "program"
+      ],
+      "row_index": 40
+    },
+    {
+      "admitting_profiles": [
+        "scene"
+      ],
+      "form": "stc-sr",
+      "mask": "0xf0ff",
+      "match": "0x0002",
+      "op": "DB_OP_SYSTEM",
+      "pattern": "0000xxxx00000010",
+      "refusing_profiles": [
+        "diagnostic",
+        "program"
+      ],
+      "row_index": 41
+    },
+    {
+      "admitting_profiles": [
+        "scene"
+      ],
+      "form": "stc-vbr",
+      "mask": "0xf0ff",
+      "match": "0x0022",
+      "op": "DB_OP_SYSTEM",
+      "pattern": "0000xxxx00100010",
+      "refusing_profiles": [
+        "diagnostic",
+        "program"
+      ],
+      "row_index": 42
+    },
+    {
+      "admitting_profiles": [
+        "scene"
+      ],
+      "form": "stc-ssr",
+      "mask": "0xf0ff",
+      "match": "0x0032",
+      "op": "DB_OP_SYSTEM",
+      "pattern": "0000xxxx00110010",
+      "refusing_profiles": [
+        "diagnostic",
+        "program"
+      ],
+      "row_index": 43
+    },
+    {
+      "admitting_profiles": [
+        "scene"
+      ],
+      "form": "stc-spc",
+      "mask": "0xf0ff",
+      "match": "0x0042",
+      "op": "DB_OP_SYSTEM",
+      "pattern": "0000xxxx01000010",
+      "refusing_profiles": [
+        "diagnostic",
+        "program"
+      ],
+      "row_index": 44
+    },
+    {
+      "admitting_profiles": [
+        "scene"
+      ],
+      "form": "stc-sgr",
+      "mask": "0xf0ff",
+      "match": "0x003a",
+      "op": "DB_OP_SYSTEM",
+      "pattern": "0000xxxx00111010",
+      "refusing_profiles": [
+        "diagnostic",
+        "program"
+      ],
+      "row_index": 45
+    },
+    {
+      "admitting_profiles": [
+        "scene"
+      ],
+      "form": "trapa",
+      "mask": "0xff00",
+      "match": "0xc300",
+      "op": "DB_OP_SYSTEM",
+      "pattern": "11000011xxxxxxxx",
+      "refusing_profiles": [
+        "diagnostic",
+        "program"
+      ],
+      "row_index": 46
+    },
+    {
+      "admitting_profiles": [
+        "scene"
+      ],
+      "form": "rte",
+      "mask": "0xffff",
+      "match": "0x002b",
+      "op": "DB_OP_SYSTEM",
+      "pattern": "0000000000101011",
+      "refusing_profiles": [
+        "diagnostic",
+        "program"
+      ],
+      "row_index": 47
+    }
+  ],
+  "family_counts": {
+    "B1": 17,
+    "B2": 12,
+    "B3": 17,
+    "B4": 12,
+    "B5": 7,
+    "B6": 8,
+    "B7": 14,
+    "B8": 13,
+    "B9": 9
+  },
+  "schema": 1
+}

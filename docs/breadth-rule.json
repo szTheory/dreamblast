@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "ranking": "Rank by first-stop frequency at the earliest blocking stage. The earliest blocking stage is the earliest stage in ladder order that any image reached, and it is listed first. The remaining stages follow by row count descending, with ladder order as the tiebreak. Within a stage, reasons are ordered by count descending and then by numeric code ascending. The bytes are stable across input order.",
+  "ladder": "docs/probe-reasons.json",
+  "arms": [
+    {
+      "id": "one-title",
+      "minimum_titles": 1,
+      "moves": "one title moved one stage",
+      "status": "operative",
+      "when": "while only one authorized disc is staged"
+    },
+    {
+      "id": "two-title",
+      "minimum_titles": 2,
+      "moves": "two titles moved one stage",
+      "status": "recorded",
+      "when": "when a second disc is staged"
+    }
+  ],
+  "no_move_rule": "A fix that moves no title is reverted or re-scoped, and the re-run delta is recorded."
+}

@@ -1,0 +1,306 @@
+{
+ "schema": 1,
+ "fixture_id": "dreamblast-holly-v1",
+ "profile": "dreamcast-direct-load-video",
+ "sources": {
+  "literals": {
+   "path": "tests/fixtures/sh4/holly_literals.json"
+  },
+  "model": {
+   "path": "tools/spg_model.py"
+  },
+  "suite": {
+   "path": "tests/test_holly_state.c"
+  }
+ },
+ "word_arrays": [
+  {
+   "name": "suite_ack_words",
+   "words": 108,
+   "data_words": 28,
+   "sha256": "05f3f1e4764c619c594ac38239898a0f333cd6fdd6502127e7abaf723e9aa9ad"
+  },
+  {
+   "name": "suite_bits_words",
+   "words": 36,
+   "data_words": 19,
+   "sha256": "ffa7ae41b8c50ef3845ec235775f1f1658c6a58262a01397ade38a3e4316feaa"
+  },
+  {
+   "name": "suite_bl_words",
+   "words": 48,
+   "data_words": 24,
+   "sha256": "79a05bede9b408c5c61a71bb94431a0b46afe8914219b96a2be71f738e1851a0"
+  },
+  {
+   "name": "suite_clock_literal_words",
+   "words": 4,
+   "data_words": 4,
+   "sha256": "621f4d1ae0970a6224d5c3583ae98895447774d07d849931bd1e4f6ee53b5143"
+  },
+  {
+   "name": "suite_clock_prologue_words",
+   "words": 4,
+   "data_words": 0,
+   "sha256": "ed46a53e276c87793ee8fd4662e9ff9d010a63558c87a28c037966a002660443"
+  },
+  {
+   "name": "suite_coin_handler_words",
+   "words": 40,
+   "data_words": 13,
+   "sha256": "2e23bb060f40f6c05dbd9ac13dee760fea37fdee66a27abbbce9398dbd21c645"
+  },
+  {
+   "name": "suite_coin_words",
+   "words": 82,
+   "data_words": 39,
+   "sha256": "27a4916a3f4889fdd5d6eb0b27d1aabae9dbe7b8cf84cea89a9d9d1a5d144e27"
+  },
+  {
+   "name": "suite_const_words",
+   "words": 14,
+   "data_words": 4,
+   "sha256": "c86a86a71ba5ddcf04f574ffaa4839181098f4e6ce91b4b90de44a400bfdc302"
+  },
+  {
+   "name": "suite_diagnostic_words",
+   "words": 14,
+   "data_words": 8,
+   "sha256": "6cea0cb2449a947ac1b07c56a9a7e5ad0faac164a40e72145d1eca588a29c1e4"
+  },
+  {
+   "name": "suite_ent_handler_words",
+   "words": 28,
+   "data_words": 8,
+   "sha256": "55943676e5b91768d42411c58feabeb76cf136b0f9833d760a762c257efea721"
+  },
+  {
+   "name": "suite_handler_words",
+   "words": 24,
+   "data_words": 10,
+   "sha256": "bbcf5db26ea140eb69aabaaed4fa19a348ae03411a6f14fc029d9a586fad80d9"
+  },
+  {
+   "name": "suite_l1_words",
+   "words": 42,
+   "data_words": 20,
+   "sha256": "1f80ca3d992d2effcb21a71c4f1eee3b19359d24a56bf2ffe541d85771151880"
+  },
+  {
+   "name": "suite_l2_words",
+   "words": 44,
+   "data_words": 23,
+   "sha256": "713b84be10d977364745e8dad84a9f4ca95fe124d159a67cb36e2a9756892cce"
+  },
+  {
+   "name": "suite_l3_words",
+   "words": 56,
+   "data_words": 25,
+   "sha256": "62dffd28d4fb51bd12f338834fa9d372179ae4de5a8d55a59cfbf940b5107b9d"
+  },
+  {
+   "name": "suite_lines_words",
+   "words": 44,
+   "data_words": 17,
+   "sha256": "eedce3481d6e7add0db85e97f60fd5708fbd6f957280cd83663e894600c4e211"
+  },
+  {
+   "name": "suite_main_words",
+   "words": 46,
+   "data_words": 25,
+   "sha256": "66d33373ba7d158a6e1034ed68b3bc1607d8c04d2ce521e38bad00f63a28e444"
+  },
+  {
+   "name": "suite_neg_words",
+   "words": 24,
+   "data_words": 13,
+   "sha256": "c5845af04e9279399b39af45a8ed3b0a9d5401de19b87c5e522914355b306f84"
+  },
+  {
+   "name": "suite_prio_handler_words",
+   "words": 42,
+   "data_words": 16,
+   "sha256": "f6de7099a24b2a513de3faeced68d1b6fd3ef7f79b4ca34b8550e947f3c3885c"
+  },
+  {
+   "name": "suite_prio_words",
+   "words": 82,
+   "data_words": 40,
+   "sha256": "0f65d48b149ba3c909c629e39284113cb6664c8aa88c579072a34fa234ddd50c"
+  },
+  {
+   "name": "suite_sched_words",
+   "words": 52,
+   "data_words": 28,
+   "sha256": "2d695cf6753bac0d6eec59711e30ebd155a2c839480253dcb292c3e5c28a20e2"
+  },
+  {
+   "name": "suite_stat_words",
+   "words": 44,
+   "data_words": 19,
+   "sha256": "0d6fc234b9c59e0d106651303f728973ad5e01f6f361804ad3578bf8300b8607"
+  },
+  {
+   "name": "suite_stops_words",
+   "words": 50,
+   "data_words": 24,
+   "sha256": "81407813ae7f77f05dee90025bab91670a2703662d0ed46f06fae9c2847602d7"
+  },
+  {
+   "name": "suite_vtimer_handler_words",
+   "words": 24,
+   "data_words": 8,
+   "sha256": "9942d1ead47e7a21481f6f8cb2fd8baa6ef76da4397064a0dfe19d34b884049e"
+  },
+  {
+   "name": "suite_vtimer_words",
+   "words": 68,
+   "data_words": 36,
+   "sha256": "b3e20752fa46f62cf57483bc1b3b2d21c8e010288ac9e1e6fffbbcffd0497526"
+  }
+ ],
+ "decode_table": {
+  "system_rows": "mask and match of each entry of tests/fixtures/sh4/system_literals.json, resolved by id",
+  "core_rows": "mask and match of each core: entry of the decode table in tests/fixtures/sh4/timer.json, resolved by name",
+  "aliases": {
+   "core:tst-reg": "core:tst",
+   "core:rte": "rte"
+  },
+  "used": {
+   "core": [
+    "core:add",
+    "core:add-imm",
+    "core:bf",
+    "core:bra",
+    "core:dt",
+    "core:mov-b-store",
+    "core:mov-imm",
+    "core:mov-l-disp-store",
+    "core:mov-l-load",
+    "core:mov-l-pcrel",
+    "core:mov-l-store",
+    "core:mov-w-load",
+    "core:mov-w-store",
+    "core:nop",
+    "core:rte",
+    "core:tst-reg"
+   ],
+   "system": [
+    "ldc-sr",
+    "ldc-vbr",
+    "stc-sgr",
+    "stc-spc",
+    "stc-sr",
+    "stc-ssr"
+   ]
+  }
+ },
+ "controls": {
+  "provenance_planted": [
+   "planted-suite-constant-changed",
+   "planted-suite-untagged-row",
+   "planted-suite-unknown-row-name",
+   "planted-suite-pair-equal",
+   "planted-model-offset-differs",
+   "planted-words-digest-changed",
+   "planted-words-core-tag-removed",
+   "planted-token-removed",
+   "planted-crosscheck-deferral-removed",
+   "planted-controls-inventory-short",
+   "planted-simplification-removed"
+  ],
+  "state": [
+   {
+    "name": "wrong-expected-count",
+    "reason_prefix": "mismatch:count-call-1"
+   },
+   {
+    "name": "constant-status",
+    "reason_prefix": "constant-status"
+   },
+   {
+    "name": "uncleared-source",
+    "reason_prefix": "excess-entries"
+   },
+   {
+    "name": "wrong-level-code",
+    "reason_prefix": "mismatch:intevt"
+   },
+   {
+    "name": "swapped-pair-order",
+    "reason_prefix": "mismatch:first-bit"
+   },
+   {
+    "name": "imask-equal-entry",
+    "reason_prefix": "mismatch:entry-count-imask-6"
+   }
+  ]
+ },
+ "video_profile_tokens": [
+  "SPG-time-synthetic",
+  "SPG-wrap-declared",
+  "Holly-sources-other-than-vblank",
+  "interlace-PAL",
+  "HBlank",
+  "SPG-STATUS-bits-10-31",
+  "SPG-reset-values",
+  "spurious-INTEVT-0"
+ ],
+ "rights_status": {
+  "code": "original-local-authorized",
+  "assets": "none",
+  "redistribution": "not-authorized-pending-owner-decision"
+ },
+ "independence_limit": "The Holly and SPG half of this table rests on sources that share one reverse-engineering lineage, so five agreeing sources are not five measurements. The SH-4 half is the vendor manual. The clock, the wrap length and the schedule phase are declared choices, not sourced values. Emulator sources were not read for this table; their statements come from a recorded survey and only corroborate.",
+ "declared_simplifications": [
+  {
+   "id": "clock",
+   "row": "clock-pixel-27mhz",
+   "phrase": "the SPG runs on a declared 27 MHz pixel clock against a 200 MHz iclk, not a measured relation"
+  },
+  {
+   "id": "wrap",
+   "row": "wrap-count-plus-one",
+   "phrase": "a line or frame count of n spans n plus one units, a declared wrap"
+  },
+  {
+   "id": "anchor",
+   "row": "anchor-load-store-plus-one",
+   "phrase": "the schedule is anchored one retired instruction after the SPG_LOAD store"
+  },
+  {
+   "id": "tie-order",
+   "row": "tmu-before-spg-order",
+   "phrase": "when two sources fall due together the timer fires before the SPG and the Holly level wins the tie"
+  },
+  {
+   "id": "no-latency",
+   "row": "retired-is-one-iclk",
+   "phrase": "one retired instruction is one iclk and an interrupt entry takes no time"
+  },
+  {
+   "id": "reset-clears-holly-state",
+   "row": "status-before-load-zero",
+   "phrase": "a reset returns the Holly and SPG state to its power-on values and keeps the loaded image, a declared postcondition and not a measured console reset",
+   "case": "reset-mid-frame"
+  }
+ ],
+ "local_encoding_crosscheck": {
+  "status": "present",
+  "suite": "holly_encoding_crosscheck",
+  "reason": "the hand-written mnemonic of every guest word array is assembled with the pinned SuperH assembler in the local toolchain tier and each assembled word is compared with the committed word"
+ },
+ "tiers": {
+  "portable": [
+   "holly_provenance",
+   "holly_state",
+   "holly_state_probe",
+   "holly_mutation_lane"
+  ],
+  "local_toolchain": [
+   "holly_encoding_crosscheck",
+   "video_guest_admission",
+   "video_guest_contract"
+  ]
+ }
+}

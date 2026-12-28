@@ -1,0 +1,495 @@
+{
+  "fixture_id": "dreamblast-sh4-cpu-v1",
+  "source": {
+    "path": "tests/test_cpu.c",
+    "sha256": "8cec2950b8296344d3c8165fa559f8e4f4edc77583d47379415649853295964f",
+    "revision": "v1 original content-addressed cases"
+  },
+  "recipe": {
+    "encoding": "Extract static uint16_t case_* literal arrays from tests/test_cpu.c; serialize each word as two little-endian bytes.",
+    "runtime": "Python 3.9+ standard library for admission; strict C17 compiler/CMake/CTest for semantic execution.",
+    "command": "sh scripts/check.sh",
+    "cross_toolchain": "not used"
+  },
+  "profile": "dreamcast-direct-load-diagnostic",
+  "expected_source": "Independent literal register/memory/stop assertions in original C tests, derived from Renesas SH-4 Software Manual Rev6 sections9.1 ADD,9.7 BRA,9.24 EXTU,9.48 JMP,9.57 MOV. No expected result is recorded from emulator output.",
+  "reference": "https://www.renesas.com/ja/document/mas/sh-4",
+  "rights_status": {
+    "code": "original-local-authorized",
+    "assets": "none",
+    "generated_binary": "original-local-authorized",
+    "redistribution": "not-authorized-pending-owner-decision"
+  },
+  "cases": [
+    {
+      "id": "case_bra",
+      "size": 8,
+      "sha256": "192686ed7b99a354ae62c60dd42c79265b7b3a1a41e1b869ff45240cfa8290bb",
+      "load": 2348875776,
+      "entry": 2348875776,
+      "budget": 3,
+      "expected": {
+        "r1": 5,
+        "r2": 11,
+        "pc": 2348875784,
+        "pending_branch": 0
+      }
+    },
+    {
+      "id": "case_add",
+      "size": 14,
+      "sha256": "bc9397d00fb248aac297d817c9cd53aa80a243baab016cea000e3cff33b0a704",
+      "load": 2348875776,
+      "entry": 2348875776,
+      "budget": 7,
+      "expected": {
+        "r1": 0,
+        "r2": 127,
+        "r3": 4294967168
+      }
+    },
+    {
+      "id": "case_byte",
+      "size": 24,
+      "sha256": "6bd10a4d95c9b503f5ee586722a75d74540bec1a8bca1da0839a99f51325f955",
+      "load": 2348875776,
+      "entry": 2348875776,
+      "budget": 4,
+      "expected": {
+        "r2": 4294967168,
+        "r3": 128,
+        "ram19_21": [
+          170,
+          128,
+          171
+        ]
+      }
+    },
+    {
+      "id": "case_word",
+      "size": 22,
+      "sha256": "9edfd14f38f74fb694373273ef466b12b7b2b55a038750ec0a657e97f6dff123",
+      "load": 2348875776,
+      "entry": 2348875776,
+      "budget": 2,
+      "expected": {
+        "r2": 4294934529,
+        "r3": 32769
+      }
+    },
+    {
+      "id": "case_long",
+      "size": 24,
+      "sha256": "895cafa011dca2d7f9a7ca8299561dc113e284e21a50e39ecddd9e07de6e08ec",
+      "load": 2348875776,
+      "entry": 2348875776,
+      "budget": 1,
+      "expected": {
+        "r2": 2309737967
+      }
+    },
+    {
+      "id": "case_store_byte",
+      "size": 28,
+      "sha256": "be8d88bd43287e3ce47fda41798ed475ab053bae357d2ff58b1d79c767c8f46c",
+      "load": 2348875776,
+      "entry": 2348875776,
+      "budget": 3,
+      "expected": {
+        "ram23_27": [
+          137,
+          239,
+          34,
+          51,
+          68
+        ]
+      }
+    },
+    {
+      "id": "case_store_word",
+      "size": 28,
+      "sha256": "393c4efc58cd691da7efdcd8ea7be0a8752460e400158e7d8a01aeaf50f33bb3",
+      "load": 2348875776,
+      "entry": 2348875776,
+      "budget": 3,
+      "expected": {
+        "ram23_27": [
+          137,
+          239,
+          205,
+          51,
+          68
+        ]
+      }
+    },
+    {
+      "id": "case_same_load",
+      "size": 24,
+      "sha256": "e3f6d6ae266fc285ae21b8d5db2fd80e976859de85ac507df8a5d33ba477d413",
+      "load": 2348875776,
+      "entry": 2348875776,
+      "budget": 1,
+      "expected": {
+        "r0": 2309737967
+      }
+    },
+    {
+      "id": "case_same_extu",
+      "size": 22,
+      "sha256": "1b49c8325ee7ee13856d257f63f4802f604004425fe8080c1eeec15d0a5f1ac4",
+      "load": 2348875776,
+      "entry": 2348875776,
+      "budget": 3,
+      "expected": {
+        "r1": 1
+      }
+    },
+    {
+      "id": "case_jmp",
+      "size": 22,
+      "sha256": "65cc6de2208d5ef42c60d53d6ff11eeb4dbdc812f9a580af383ab28572e4a922",
+      "load": 2348875776,
+      "entry": 2348875776,
+      "budget": 3,
+      "expected": {
+        "r0": 2348875798,
+        "r2": 9,
+        "pc": 2348875798,
+        "captured_target": 2348875796
+      }
+    },
+    {
+      "id": "case_loop",
+      "size": 4,
+      "sha256": "1dfae308a7f817a4d025b80e7fd5c9b028b213e853ad6c91d0bed30b899bd2f7",
+      "load": 2348875776,
+      "entry": 2348875776,
+      "budget": 10,
+      "expected": {
+        "pc": 2348875776,
+        "retired": 10,
+        "pending_branch": 0
+      }
+    },
+    {
+      "id": "case_slot_branch",
+      "size": 8,
+      "sha256": "29f8a08c70a0c90da11f0e88b6bf34caac3942fec02af640d74dbb5301e19349",
+      "load": 2348875776,
+      "entry": 2348875776,
+      "budget": 2,
+      "expected": {
+        "stop": "illegal_slot",
+        "retired": 1,
+        "pc": 2348875778,
+        "pending_branch": 1,
+        "branch_target": 2348875782
+      }
+    },
+    {
+      "id": "case_slot_jmp",
+      "size": 8,
+      "sha256": "81ca3c79d5ee52b78c8e548a5148a26084d9d3b3d8e7f5705f1ecf814d9a8882",
+      "load": 2348875776,
+      "entry": 2348875776,
+      "budget": 2,
+      "expected": {
+        "stop": "illegal_slot",
+        "retired": 1,
+        "pc": 2348875778,
+        "pending_branch": 1,
+        "branch_target": 2348875782
+      }
+    },
+    {
+      "id": "case_slot_load",
+      "size": 8,
+      "sha256": "bffbcb70724e1db96ca04f6a5d38dc824c79b0c79669fffc41cb28fb7d9e471f",
+      "load": 2348875776,
+      "entry": 2348875776,
+      "budget": 2,
+      "expected": {
+        "stop": "load_fault",
+        "retired": 1,
+        "pc": 2348875778,
+        "pending_branch": 1,
+        "fault_address": 0
+      }
+    },
+    {
+      "id": "case_slot_store",
+      "size": 8,
+      "sha256": "a908df79760f03b633ed06c394b854c042d5753f7e737ed377fd8b2d4e9d2630",
+      "load": 2348875776,
+      "entry": 2348875776,
+      "budget": 2,
+      "expected": {
+        "stop": "store_fault",
+        "retired": 1,
+        "pc": 2348875778,
+        "pending_branch": 1,
+        "fault_address": 0
+      }
+    },
+    {
+      "id": "case_missing_slot",
+      "size": 2,
+      "sha256": "eaf132c40462dd25ee5be6c7944953c92f544953f110bb3a6630b9cb34f13e17",
+      "load": 2348876030,
+      "entry": 2348876030,
+      "budget": 2,
+      "expected": {
+        "stop": "fetch_fault",
+        "retired": 1,
+        "pc": 2348876032,
+        "pending_branch": 1,
+        "branch_target": 2348876034
+      }
+    },
+    {
+      "id": "case_odd_target",
+      "size": 6,
+      "sha256": "e15770896e59ccb3fc99e64eb1300ae2376370e90cfa188ec9d1e9987e8395b4",
+      "load": 2348875776,
+      "entry": 2348875776,
+      "budget": 4,
+      "expected": {
+        "stop": "fetch_fault",
+        "retired": 3,
+        "pc": 2348875797,
+        "fault_address": 2348875797
+      }
+    },
+    {
+      "id": "case_out_target",
+      "size": 6,
+      "sha256": "90249e702ef7a3b1515982c8e2c93b28d811505c47c5f963c2f11a72dc011034",
+      "load": 2348875776,
+      "entry": 2348875776,
+      "budget": 4,
+      "expected": {
+        "stop": "fetch_fault",
+        "retired": 3,
+        "pc": 0,
+        "fault_address": 0
+      }
+    },
+    {
+      "id": "case_edge_byte",
+      "size": 10,
+      "sha256": "5917d9cbc07bf2f2436414e0335a62871edb8ea4dcd41bdf8a435201df675f46",
+      "load": 2348875776,
+      "entry": 2348875776,
+      "budget": 5,
+      "expected": {
+        "r0": 2348876031,
+        "r1": 4294967295
+      }
+    },
+    {
+      "id": "case_edge_word",
+      "size": 10,
+      "sha256": "5e2fd80eb8fc165d78b74da9b71e7c3692f0ad2622bfa69ebff0f87679521191",
+      "load": 2348875776,
+      "entry": 2348875776,
+      "budget": 5,
+      "expected": {
+        "r0": 2348876030,
+        "r1": 4294967295
+      }
+    },
+    {
+      "id": "case_edge_long",
+      "size": 10,
+      "sha256": "c284f2bad6a1724de1993bc44c90fa17a434b07207b6d793cb3095a75027bc39",
+      "load": 2348875776,
+      "entry": 2348875776,
+      "budget": 5,
+      "expected": {
+        "r0": 2348876028,
+        "r1": 4294967295
+      }
+    },
+    {
+      "id": "case_unaligned_word",
+      "size": 4,
+      "sha256": "8e0e51dd7aa9579fc91e86efa999fe279d99ce503d548aa31102a43bdd3752d1",
+      "load": 2348875776,
+      "entry": 2348875776,
+      "budget": 2,
+      "expected": {
+        "stop": "load_fault",
+        "retired": 1,
+        "pc": 2348875778,
+        "fault_address": 2348875797
+      }
+    },
+    {
+      "id": "case_unaligned_long",
+      "size": 4,
+      "sha256": "76516d5b9dad3a36429aac1aba300b63c0bfb58b273af9f8e75189cb7bede40b",
+      "load": 2348875776,
+      "entry": 2348875776,
+      "budget": 2,
+      "expected": {
+        "stop": "load_fault",
+        "retired": 1,
+        "pc": 2348875778,
+        "fault_address": 2348875798
+      }
+    },
+    {
+      "id": "case_out_byte",
+      "size": 4,
+      "sha256": "4cb5302310f63eb5841ea16c38f47e994d97a8b7c5fdbe87f245b6d37905afa9",
+      "load": 2348875776,
+      "entry": 2348875776,
+      "budget": 2,
+      "expected": {
+        "stop": "load_fault",
+        "retired": 1,
+        "pc": 2348875778,
+        "fault_address": 0
+      }
+    },
+    {
+      "id": "case_out_word",
+      "size": 4,
+      "sha256": "db8fd554e06221427a6381c351af43918876ccc33ebe3106055ee3660fc3f1fd",
+      "load": 2348875776,
+      "entry": 2348875776,
+      "budget": 2,
+      "expected": {
+        "stop": "load_fault",
+        "retired": 1,
+        "pc": 2348875778,
+        "fault_address": 0
+      }
+    },
+    {
+      "id": "case_out_long",
+      "size": 4,
+      "sha256": "21d02dcf7ce0a9577fa7e6ee6359b3097faf75e6318d3033b6058bf6a66aff1c",
+      "load": 2348875776,
+      "entry": 2348875776,
+      "budget": 2,
+      "expected": {
+        "stop": "load_fault",
+        "retired": 1,
+        "pc": 2348875778,
+        "fault_address": 0
+      }
+    },
+    {
+      "id": "case_store_unaligned_word",
+      "size": 4,
+      "sha256": "a8b37bc4ca05292e3eedf1b100c5e3d0f05f412805068991e6505f9ef7d2749d",
+      "load": 2348875776,
+      "entry": 2348875776,
+      "budget": 2,
+      "expected": {
+        "stop": "store_fault",
+        "retired": 1,
+        "pc": 2348875778,
+        "fault_address": 2348875797
+      }
+    },
+    {
+      "id": "case_store_unaligned_long",
+      "size": 4,
+      "sha256": "226813cb3d00213aebb50c41b780173f1361d816e5de8cfdaeb759e6a568a34a",
+      "load": 2348875776,
+      "entry": 2348875776,
+      "budget": 2,
+      "expected": {
+        "stop": "store_fault",
+        "retired": 1,
+        "pc": 2348875778,
+        "fault_address": 2348875798
+      }
+    },
+    {
+      "id": "case_store_out_byte",
+      "size": 4,
+      "sha256": "b3e893df98c7f6df64987248b03c776e48ae076db31449e81894a8e9baaa9679",
+      "load": 2348875776,
+      "entry": 2348875776,
+      "budget": 2,
+      "expected": {
+        "stop": "store_fault",
+        "retired": 1,
+        "pc": 2348875778,
+        "fault_address": 0
+      }
+    },
+    {
+      "id": "case_store_out_word",
+      "size": 4,
+      "sha256": "cf2a1370b2c24e994fb8838ee7dbd92c7786609bb8c8958ea81ec35d80029868",
+      "load": 2348875776,
+      "entry": 2348875776,
+      "budget": 2,
+      "expected": {
+        "stop": "store_fault",
+        "retired": 1,
+        "pc": 2348875778,
+        "fault_address": 0
+      }
+    },
+    {
+      "id": "case_store_out_long",
+      "size": 4,
+      "sha256": "4745be03c284da056c5393acfc78f90c3e600e1acd0f655a40afe9a532f629aa",
+      "load": 2348875776,
+      "entry": 2348875776,
+      "budget": 2,
+      "expected": {
+        "stop": "store_fault",
+        "retired": 1,
+        "pc": 2348875778,
+        "fault_address": 0
+      }
+    },
+    {
+      "id": "case_fpu",
+      "size": 2,
+      "sha256": "390400374360c53cad1385d026af51c012f7a8aa7cabdaa2cc6e47ea22b5cb0f",
+      "load": 2348875776,
+      "entry": 2348875776,
+      "budget": 1,
+      "expected": {
+        "stop": "unsupported_opcode",
+        "retired": 0,
+        "pc": 2348875776
+      }
+    },
+    {
+      "id": "case_bra_min",
+      "size": 4,
+      "sha256": "7d5efeb42df629dd35aa338987dd2b4362be05df033b03e481c1e187b5491189",
+      "load": 2348875776,
+      "entry": 2348875776,
+      "budget": 3,
+      "expected": {
+        "stop": "fetch_fault",
+        "retired": 2,
+        "pc": 2348871684,
+        "fault_address": 2348871684
+      }
+    },
+    {
+      "id": "case_bra_max",
+      "size": 4,
+      "sha256": "f2e8b9bd1dca62f2695ef968c513f4e48f55350a0b51ba082fe6b50f0fcae279",
+      "load": 2348875776,
+      "entry": 2348875776,
+      "budget": 3,
+      "expected": {
+        "stop": "fetch_fault",
+        "retired": 2,
+        "pc": 2348879874,
+        "fault_address": 2348879874
+      }
+    }
+  ]
+}

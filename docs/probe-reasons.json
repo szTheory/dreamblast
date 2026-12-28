@@ -1,0 +1,385 @@
+{
+  "schema": 1,
+  "version": 1,
+  "stages": [
+    "firmware-mapped",
+    "BIOS-entry",
+    "disc-read",
+    "IP.BIN",
+    "1ST_READ",
+    "PVR-init",
+    "license-screen",
+    "game-frame"
+  ],
+  "detail_keys": [
+    "pc",
+    "opcode",
+    "fpu",
+    "fault_address",
+    "region",
+    "register",
+    "value",
+    "vector",
+    "selector",
+    "lba",
+    "sense",
+    "command",
+    "dma_dir",
+    "dma_len",
+    "stage",
+    "retired",
+    "seconds",
+    "last_device_read",
+    "ist",
+    "iml",
+    "page",
+    "repeats",
+    "width",
+    "height",
+    "non_uniform",
+    "marker",
+    "sub_reason",
+    "core_stop",
+    "inferred",
+    "security_state",
+    "security_computed",
+    "security_expected",
+    "uniform_value",
+    "native_hash",
+    "record_match",
+    "mismatch_field",
+    "frame_index",
+    "stop_reason",
+    "bpp",
+    "format"
+  ],
+  "entries": [
+    {
+      "code": 0,
+      "name": "ok",
+      "class": "success",
+      "added": "0.13.0",
+      "meaning": "No failure was recorded; the observation completed successfully.",
+      "detail_keys": []
+    },
+    {
+      "code": 1,
+      "name": "unsupported_opcode",
+      "class": "guest-stop",
+      "added": "0.13.0",
+      "meaning": "The decoder has no row for the opcode at pc; the unsupported-opcode branch reads fpu to choose between this code and unsupported_fpu_opcode.",
+      "detail_keys": [
+        "pc",
+        "opcode",
+        "fpu"
+      ]
+    },
+    {
+      "code": 2,
+      "name": "unsupported_fpu_opcode",
+      "class": "guest-stop",
+      "added": "0.13.0",
+      "meaning": "An FPU opcode or mode, such as PR=1, is refused; the unsupported-opcode branch chooses this code when fpu is true.",
+      "detail_keys": [
+        "pc",
+        "opcode",
+        "fpu"
+      ]
+    },
+    {
+      "code": 3,
+      "name": "unimplemented_system_instruction",
+      "class": "guest-stop",
+      "added": "0.13.0",
+      "meaning": "A system instruction the model does not implement.",
+      "detail_keys": [
+        "pc",
+        "opcode"
+      ]
+    },
+    {
+      "code": 4,
+      "name": "unimplemented_register_read",
+      "class": "guest-stop",
+      "added": "0.13.0",
+      "meaning": "A device register read has no model; a load fault in a modelled device region maps here.",
+      "detail_keys": [
+        "fault_address",
+        "region",
+        "register"
+      ]
+    },
+    {
+      "code": 5,
+      "name": "unimplemented_register_write",
+      "class": "guest-stop",
+      "added": "0.13.0",
+      "meaning": "A device register write has no model; a Maple stop maps here with region maple and an AICA stop with region aica, and core_stop carries the stop name.",
+      "detail_keys": [
+        "fault_address",
+        "region",
+        "register",
+        "core_stop"
+      ]
+    },
+    {
+      "code": 6,
+      "name": "load_fault",
+      "class": "guest-stop",
+      "added": "0.13.0",
+      "meaning": "A load from an unmapped or refused address outside a modelled device region.",
+      "detail_keys": [
+        "fault_address",
+        "region",
+        "pc"
+      ]
+    },
+    {
+      "code": 7,
+      "name": "store_fault",
+      "class": "guest-stop",
+      "added": "0.13.0",
+      "meaning": "A store to an unmapped or refused address; a store into flash maps to flash_access_refused instead.",
+      "detail_keys": [
+        "fault_address",
+        "region",
+        "value"
+      ]
+    },
+    {
+      "code": 8,
+      "name": "fetch_fault",
+      "class": "guest-stop",
+      "added": "0.13.0",
+      "meaning": "An instruction fetch from an unmapped address.",
+      "detail_keys": [
+        "fault_address",
+        "pc"
+      ]
+    },
+    {
+      "code": 9,
+      "name": "illegal_slot",
+      "class": "guest-stop",
+      "added": "0.13.0",
+      "meaning": "An illegal instruction slot.",
+      "detail_keys": [
+        "pc",
+        "opcode"
+      ]
+    },
+    {
+      "code": 10,
+      "name": "missing_syscall_vector",
+      "class": "guest-stop",
+      "added": "0.13.0",
+      "meaning": "A call through a vector with no handler; the bios-vector branch chooses this code when no selector is present.",
+      "detail_keys": [
+        "vector",
+        "pc"
+      ]
+    },
+    {
+      "code": 11,
+      "name": "missing_syscall_function",
+      "class": "guest-stop",
+      "added": "0.13.0",
+      "meaning": "A known vector with an unsupported selector; the bios-vector branch chooses this code when a selector is present.",
+      "detail_keys": [
+        "vector",
+        "selector",
+        "pc"
+      ]
+    },
+    {
+      "code": 12,
+      "name": "dma_error",
+      "class": "guest-stop",
+      "added": "0.13.0",
+      "meaning": "A DMA start, length or direction the model refuses.",
+      "detail_keys": [
+        "dma_dir",
+        "dma_len"
+      ]
+    },
+    {
+      "code": 13,
+      "name": "disc_command_unsupported",
+      "class": "guest-stop",
+      "added": "0.13.0",
+      "meaning": "A G1 or SPI command outside the supported set.",
+      "detail_keys": [
+        "command",
+        "lba"
+      ]
+    },
+    {
+      "code": 14,
+      "name": "disc_read_error",
+      "class": "guest-stop",
+      "added": "0.13.0",
+      "meaning": "A sector read outside the image or with a bad mode.",
+      "detail_keys": [
+        "lba",
+        "sense",
+        "command"
+      ]
+    },
+    {
+      "code": 15,
+      "name": "flash_access_refused",
+      "class": "guest-stop",
+      "added": "0.13.0",
+      "meaning": "A flash write or erase the model refuses; a store fault with region flash maps here.",
+      "detail_keys": [
+        "fault_address",
+        "region",
+        "value"
+      ]
+    },
+    {
+      "code": 16,
+      "name": "interrupt_wait",
+      "class": "guest-stop",
+      "added": "0.13.0",
+      "meaning": "The guest spins on a status register with no interrupt raised; inferred from a concentrated page and a device read.",
+      "detail_keys": [
+        "last_device_read",
+        "ist",
+        "iml",
+        "page",
+        "repeats",
+        "inferred"
+      ]
+    },
+    {
+      "code": 17,
+      "name": "infinite_loop",
+      "class": "guest-stop",
+      "added": "0.13.0",
+      "meaning": "The guest spins with no device access and no progress; inferred from a concentrated page and no device read.",
+      "detail_keys": [
+        "page",
+        "repeats",
+        "inferred"
+      ]
+    },
+    {
+      "code": 18,
+      "name": "budget",
+      "class": "bounded-time",
+      "added": "0.13.0",
+      "meaning": "The stage budget expired without progress.",
+      "detail_keys": [
+        "stage",
+        "retired"
+      ]
+    },
+    {
+      "code": 19,
+      "name": "timeout",
+      "class": "error",
+      "added": "0.13.0",
+      "meaning": "The host deadline expired; a harness error, never a game verdict.",
+      "detail_keys": [
+        "seconds",
+        "stage"
+      ]
+    },
+    {
+      "code": 20,
+      "name": "frame",
+      "class": "success",
+      "added": "0.13.0",
+      "meaning": "A non-uniform frame was presented.",
+      "detail_keys": [
+        "width",
+        "height",
+        "non_uniform"
+      ]
+    },
+    {
+      "code": 21,
+      "name": "marker",
+      "class": "success",
+      "added": "0.13.0",
+      "meaning": "The generated-disc marker was written.",
+      "detail_keys": [
+        "marker"
+      ]
+    },
+    {
+      "code": 22,
+      "name": "refused",
+      "class": "refusal",
+      "added": "0.13.0",
+      "meaning": "A pre-run refusal; detail.sub_reason carries the disc or firmware token.",
+      "detail_keys": [
+        "sub_reason"
+      ]
+    },
+    {
+      "code": 23,
+      "name": "harness_failure",
+      "class": "error",
+      "added": "0.13.0",
+      "meaning": "The probe itself failed; detail.stage names the stage it was observing and detail.core_stop carries the stop name when one exists.",
+      "detail_keys": [
+        "stage",
+        "core_stop"
+      ]
+    },
+    {
+      "code": 24,
+      "name": "bl1_exception",
+      "class": "guest-stop",
+      "added": "0.13.0",
+      "meaning": "An exception was accepted while the block bit (SR.BL) was set; detail.vector carries the exception event code, detail.pc the faulting instruction address and detail.opcode its word.",
+      "detail_keys": [
+        "vector",
+        "pc",
+        "opcode"
+      ]
+    },
+    {
+      "code": 25,
+      "name": "security_mismatch",
+      "class": "guest-stop",
+      "added": "0.13.0",
+      "meaning": "The G1 checksum did not match the stored trailer; the ATA window stays blocked.",
+      "detail_keys": [
+        "security_state",
+        "security_computed",
+        "security_expected"
+      ]
+    },
+    {
+      "code": 26,
+      "name": "uniform_frame",
+      "class": "guest-stop",
+      "added": "0.13.0",
+      "meaning": "A frame was captured but every pixel was the same value; the frame bar fails and the uniform value is recorded.",
+      "detail_keys": [
+        "width",
+        "height",
+        "uniform_value",
+        "frame_index",
+        "stop_reason"
+      ]
+    },
+    {
+      "code": 27,
+      "name": "frame_record_mismatch",
+      "class": "error",
+      "added": "0.13.0",
+      "meaning": "A captured frame did not match the pre-registered record; mismatch_field names the first differing field.",
+      "detail_keys": [
+        "mismatch_field",
+        "native_hash",
+        "frame_index",
+        "stop_reason",
+        "uniform_value"
+      ]
+    }
+  ]
+}

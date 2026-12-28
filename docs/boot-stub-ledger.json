@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "version": 1,
+  "evidence_labels": [
+    "accepted-and-recorded",
+    "open-bus-declared",
+    "cache-array-accepted",
+    "sq-accepted",
+    "fixed-synthetic-rtc"
+  ],
+  "entries": [
+    {
+      "address": "unmapped",
+      "width": 0,
+      "access": "read-write",
+      "scope": "unmapped data window; the declared open-bus value 0 is accepted and recorded and is not a hardware claim",
+      "evidence": "open-bus-declared"
+    },
+    {
+      "address": "0x005f6800",
+      "width": 0,
+      "access": "read-write",
+      "scope": "Holly PVR G1 and Maple register window; the G1 task file security DMA and Holly INTC are modeled in Phase 44; the PVR range is modeled in Phase 45 and unknown PVR offsets are recorded in counters.last_device_write; Maple and the remaining registers are accepted and recorded",
+      "evidence": "accepted-and-recorded"
+    },
+    {
+      "address": "0x00700000",
+      "width": 0,
+      "access": "read-write",
+      "scope": "AICA register window; accepted and recorded in Phase 43 and modeled in a later audio phase",
+      "evidence": "accepted-and-recorded"
+    },
+    {
+      "address": "0x00800000",
+      "width": 0,
+      "access": "read-write",
+      "scope": "AICA sound RAM window; accepted and recorded in Phase 43 and modeled in a later audio phase",
+      "evidence": "accepted-and-recorded"
+    },
+    {
+      "address": "0xffc80000",
+      "width": 0,
+      "access": "read-write",
+      "scope": "SH-4 RTC block; fixed synthetic values are accepted and recorded in Phase 43 and a real clock is not modeled",
+      "evidence": "fixed-synthetic-rtc"
+    },
+    {
+      "address": "0xff000000",
+      "width": 0,
+      "access": "read-write",
+      "scope": "SH-4 on-chip peripheral window; TMU1 and TMU2 are modeled in Phase 44 and the remaining on-chip peripherals are accepted and recorded",
+      "evidence": "accepted-and-recorded"
+    },
+    {
+      "address": "0xe0000000",
+      "width": 0,
+      "access": "read-write",
+      "scope": "store-queue window; every address aliases two 32-byte queues and no cache-hit or write-back semantics are claimed",
+      "evidence": "sq-accepted"
+    },
+    {
+      "address": "0xf0000000",
+      "width": 0,
+      "access": "read-write",
+      "scope": "instruction cache address array; accepts and records writes only and no cache-hit invalidation or write-back semantics are claimed",
+      "evidence": "cache-array-accepted"
+    },
+    {
+      "address": "0xf1000000",
+      "width": 0,
+      "access": "read-write",
+      "scope": "instruction cache data array; accepts and records writes only and no cache-hit invalidation or write-back semantics are claimed",
+      "evidence": "cache-array-accepted"
+    },
+    {
+      "address": "0xf4000000",
+      "width": 0,
+      "access": "read-write",
+      "scope": "operand cache address array; accepts and records writes only and no cache-hit invalidation or write-back semantics are claimed",
+      "evidence": "cache-array-accepted"
+    },
+    {
+      "address": "0xf5000000",
+      "width": 0,
+      "access": "read-write",
+      "scope": "operand cache data array; accepts and records writes only and no cache-hit invalidation or write-back semantics are claimed",
+      "evidence": "cache-array-accepted"
+    }
+  ]
+}

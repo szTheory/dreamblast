@@ -1,0 +1,400 @@
+{
+ "schema": 1,
+ "fixture_id": "dreamblast-sh4-system-v1",
+ "profile": "dreamcast-direct-load-scene",
+ "sources": {
+  "literals": {
+   "path": "tests/fixtures/sh4/system_literals.json",
+   "sha256": "278214479b49a2b716840af9b91766e7a5759efe6a0c73aefc6bb16c6510f06e"
+  },
+  "p4_baseline": {
+   "path": "tests/fixtures/sh4/system_p4_baseline.json",
+   "sha256": "7e395c330b4f21a031bba7dd83582faf813e3d248ba4c86378bf11caa28a6f55"
+  },
+  "shared_arrays": [
+   {
+    "name": "case_system_forms_words",
+    "words": 138,
+    "data_words": 45,
+    "suite_sha256": "c60bbb019c4da94c7afaf96fabedab50d76e0f35aeb345f55dd5dbab2e2e5da9",
+    "consumer_sha256": "c60bbb019c4da94c7afaf96fabedab50d76e0f35aeb345f55dd5dbab2e2e5da9"
+   },
+   {
+    "name": "case_system_tracer_words",
+    "words": 403,
+    "data_words": 359,
+    "suite_sha256": "62b111d7a8cf8afcb2ecb527c7da96a18e243592a68ef9fa7cb37576c0949c9c",
+    "consumer_sha256": "62b111d7a8cf8afcb2ecb527c7da96a18e243592a68ef9fa7cb37576c0949c9c"
+   }
+  ],
+  "suite_only": [
+   {
+    "name": "suite_system_bankkeep_expected",
+    "kind": "text",
+    "suite_sha256": "00d83c1c18ea8bd9ccfb485c89d43859ccac471af194a0d21804b68138192b4d"
+   },
+   {
+    "name": "suite_system_bankkeep_words",
+    "kind": "words",
+    "words": 105,
+    "suite_sha256": "7b3d6b27e08c615d9768f97fc474456bcf40d7817bca9e90b4774b8e144fd62d"
+   },
+   {
+    "name": "suite_system_control_slot_words",
+    "kind": "words",
+    "words": 2,
+    "suite_sha256": "ca6fbf3e87344fd75743cbd7eaa1e61b4ed9f5853056c5aba8f1e60adc190cf6"
+   },
+   {
+    "name": "suite_system_control_unsupported_words",
+    "kind": "words",
+    "words": 1,
+    "suite_sha256": "c8701359c651b1827bf38e229bc05e6515f73efe7a429a71fa028be0a1999b13"
+   },
+   {
+    "name": "suite_system_entry_words",
+    "kind": "words",
+    "words": 132,
+    "suite_sha256": "cf295c5bfb08882730a755a71f1c7f600a613d9b342c1ca52269540c48043f7b"
+   },
+   {
+    "name": "suite_system_exclusion_words",
+    "kind": "words",
+    "words": 12,
+    "suite_sha256": "e74aa501e3167b5b394cda27c77ffaea87c85ac53616b1a2c2c250ee9e44f943"
+   },
+   {
+    "name": "suite_system_fault_cases",
+    "kind": "text",
+    "suite_sha256": "f7abe4935581af277b578cbb742bd981cca846fc18e61e722219428d869713d4"
+   },
+   {
+    "name": "suite_system_fault_ldcl_words",
+    "kind": "words",
+    "words": 2,
+    "suite_sha256": "a301667d7f84273bd2b8368ff619e238e1fbfd62826eba9964b291ad6b053665"
+   },
+   {
+    "name": "suite_system_fault_postinc_words",
+    "kind": "words",
+    "words": 2,
+    "suite_sha256": "dd3d6cdceefe9d6e64f0fd667d17a825f4d89ff2f9ca87cec352cfd6f390accd"
+   },
+   {
+    "name": "suite_system_fault_stcl_words",
+    "kind": "words",
+    "words": 2,
+    "suite_sha256": "1eed0d5e164bf6587532c774a13d431752830fd4fd6889e7668528af9172408d"
+   },
+   {
+    "name": "suite_system_forms_expected",
+    "kind": "text",
+    "suite_sha256": "93b63d38410e2aecaa6c77aefe94f7e0d6ae62486aade662036ad5e046b1835b"
+   },
+   {
+    "name": "suite_system_neighbour_words",
+    "kind": "words",
+    "words": 54,
+    "suite_sha256": "d0ca3e3c32d590183f106362b5015b9267bee5b6589fa4ca31f42749660167f8"
+   },
+   {
+    "name": "suite_system_p4_cases",
+    "kind": "p4-rows",
+    "rows": 76,
+    "suite_sha256": "38b04a1e024e4c65a1c39a26febb32ab01e780db91184f18cae4c5c435016c73"
+   },
+   {
+    "name": "suite_system_p4_long_words",
+    "kind": "words",
+    "words": 10,
+    "suite_sha256": "762f1a23f1ca7b9e53189d038d923cc7b2268f9b2b5a989e20ffe8ea99dd1ae9"
+   },
+   {
+    "name": "suite_system_p4_roundtrip_words",
+    "kind": "words",
+    "words": 26,
+    "suite_sha256": "4dc379cf779541f17c185af70293ec28e25f8342ecb2b141a4c2b2a542462fad"
+   },
+   {
+    "name": "suite_system_refusal_ldc_md0_words",
+    "kind": "words",
+    "words": 2,
+    "suite_sha256": "13146e196270ef8a2802da5a65e8f3e6c2ca92a0c4a63d816535befb2a752356"
+   },
+   {
+    "name": "suite_system_refusal_ldcl_md0_words",
+    "kind": "words",
+    "words": 1,
+    "suite_sha256": "566565361ec05ac7d42c40b8732d8b560ebbf08b512067e674a872fff1ffc3df"
+   },
+   {
+    "name": "suite_system_refusal_rte_words",
+    "kind": "words",
+    "words": 1,
+    "suite_sha256": "206014a4266c2082b9433011fb2991059f972d570a8b3c976e5b2b8dfcfbfc8d"
+   },
+   {
+    "name": "suite_system_refusal_trapa_words",
+    "kind": "words",
+    "words": 6,
+    "suite_sha256": "040c204ed94ab896cc430ebc51c93b0c34ae423e909e95a2bd100b4516a698a9"
+   },
+   {
+    "name": "suite_system_rte_fault_words",
+    "kind": "words",
+    "words": 131,
+    "suite_sha256": "c7daead9d17296d3dd4a40790a9aee2046f2b3d88b85f7decd4655778c78f44a"
+   },
+   {
+    "name": "suite_system_sgr_load_words",
+    "kind": "words",
+    "words": 2,
+    "suite_sha256": "530138b6a2e17934691906e18469be58d06b5c418d94eefbda576281235d7fbc"
+   },
+   {
+    "name": "suite_system_slot_branch_words",
+    "kind": "words",
+    "words": 4,
+    "suite_sha256": "c5849701977e4a155a1bc9cdd81748a789559b9506297f0da44358058024ba93"
+   },
+   {
+    "name": "suite_system_slot_form_words",
+    "kind": "words",
+    "words": 4,
+    "suite_sha256": "c8a8f2223496007ac66f8c418eabd425be11d33e4942ae24c131f7c4af5ab6bf"
+   },
+   {
+    "name": "suite_system_slot_legal_branch_words",
+    "kind": "words",
+    "words": 3,
+    "suite_sha256": "d4728a4f0b9c37f289aa7eed4dcce119c9c51962cc7cae58b109f8d76fd8b695"
+   },
+   {
+    "name": "suite_system_slot_legal_cases",
+    "kind": "text",
+    "suite_sha256": "b23161a958572abd75fac33bafe137d32843c4d48156fb241e8eda3125773668"
+   },
+   {
+    "name": "suite_system_slot_legal_words",
+    "kind": "words",
+    "words": 36,
+    "suite_sha256": "af27ef4233c244496f53557519b05003bbcd6bf22c9f2c2d4db1ff1ebdccab4f"
+   },
+   {
+    "name": "suite_system_slot_pool_words",
+    "kind": "words",
+    "words": 4,
+    "suite_sha256": "456b408df8b89b64eadea18a7bf22e15bdb70d27c72bb91c1c897340977a805d"
+   },
+   {
+    "name": "suite_system_slot_prefix_words",
+    "kind": "words",
+    "words": 4,
+    "suite_sha256": "5736a703ab75ff9cf057f2bc318f0a7d55d8f85a8bd61f47a50637fd5619eb8f"
+   },
+   {
+    "name": "suite_system_slot_words",
+    "kind": "words",
+    "words": 2,
+    "suite_sha256": "b2649b50177baf31abcda9d455f51f5210e8c1c4230716aea7a71cbf9cd643f6"
+   },
+   {
+    "name": "suite_system_tflag_expected",
+    "kind": "text",
+    "suite_sha256": "aff641ee286aa472f4a3c00789379f846dac4d52ef76eaa76c68e4442baf5140"
+   },
+   {
+    "name": "suite_system_tflag_words",
+    "kind": "words",
+    "words": 56,
+    "suite_sha256": "970a05500769cb8413476f62d1d266ae333e29c2bcfd344bfbad724ff5b68aaf"
+   },
+   {
+    "name": "suite_system_tracer_encodings",
+    "kind": "text",
+    "suite_sha256": "4e197b8751dfb9c32e0c1281c88ff6051156a8bebca8066b237d77c971b20669"
+   },
+   {
+    "name": "suite_system_tracer_expected",
+    "kind": "text",
+    "suite_sha256": "0113856264cdf94e96230d4ec2baa69c00aa5e755bf99b3f130ceaa8da5356b3"
+   }
+  ]
+ },
+ "decode_table": {
+  "system_rows": "mask and match of each literals-file entry that has them",
+  "core_subset": [
+   {
+    "name": "core:mov-imm",
+    "mask": "F000",
+    "match": "E000",
+    "profiles": [
+     "diagnostic",
+     "scene"
+    ],
+    "citation": "f7c0729 src/dreamblast.c db_run decode chain: MOV #imm,Rn arm"
+   },
+   {
+    "name": "core:add-imm",
+    "mask": "F000",
+    "match": "7000",
+    "profiles": [
+     "diagnostic",
+     "scene"
+    ],
+    "citation": "f7c0729 src/dreamblast.c db_run decode chain: ADD #imm,Rn arm"
+   },
+   {
+    "name": "core:mov-reg",
+    "mask": "F00F",
+    "match": "6003",
+    "profiles": [
+     "diagnostic",
+     "scene"
+    ],
+    "citation": "f7c0729 src/dreamblast.c db_run decode chain: MOV Rm,Rn arm"
+   },
+   {
+    "name": "core:add",
+    "mask": "F00F",
+    "match": "300C",
+    "profiles": [
+     "diagnostic",
+     "scene"
+    ],
+    "citation": "f7c0729 src/dreamblast.c db_run decode chain: ADD Rm,Rn arm"
+   },
+   {
+    "name": "core:mov-l-pcrel",
+    "mask": "F000",
+    "match": "D000",
+    "profiles": [
+     "scene"
+    ],
+    "citation": "f7c0729 src/dreamblast.c db_run decode chain: MOV.L @(disp,PC),Rn scene-gated pc-literal arm"
+   },
+   {
+    "name": "core:mov-l-store",
+    "mask": "F00F",
+    "match": "2002",
+    "profiles": [
+     "diagnostic",
+     "scene"
+    ],
+    "citation": "f7c0729 src/dreamblast.c db_run decode chain: MOV.L Rm,@Rn store arm (0x2000..0x2002)"
+   },
+   {
+    "name": "core:mov-l-disp-store",
+    "mask": "F000",
+    "match": "1000",
+    "profiles": [
+     "scene"
+    ],
+    "citation": "f7c0729 src/dreamblast.c db_run decode chain: MOV.L Rm,@(disp,Rn) scene-gated arm"
+   },
+   {
+    "name": "core:mov-l-load",
+    "mask": "F00F",
+    "match": "6002",
+    "profiles": [
+     "diagnostic",
+     "scene"
+    ],
+    "citation": "f7c0729 src/dreamblast.c db_run decode chain: MOV.L @Rm,Rn load arm (0x6000..0x6002)"
+   },
+   {
+    "name": "core:bra",
+    "mask": "F000",
+    "match": "A000",
+    "profiles": [
+     "diagnostic",
+     "scene"
+    ],
+    "citation": "f7c0729 src/dreamblast.c db_run decode chain: BRA delayed-branch arm"
+   },
+   {
+    "name": "core:jmp",
+    "mask": "F0FF",
+    "match": "402B",
+    "profiles": [
+     "diagnostic",
+     "scene"
+    ],
+    "citation": "f7c0729 src/dreamblast.c db_run decode chain: JMP @Rm delayed-branch arm"
+   },
+   {
+    "name": "core:nop",
+    "mask": "FFFF",
+    "match": "0009",
+    "profiles": [
+     "diagnostic",
+     "scene"
+    ],
+    "citation": "f7c0729 src/dreamblast.c db_run decode chain: NOP final arm"
+   }
+  ]
+ },
+ "recipe": {
+  "command": "sh scripts/check.sh",
+  "cross_toolchain": "local tier only: sh-elf-as and sh-elf-objdump from the admitted Phase 9 toolchain (ctest system_encoding_crosscheck)"
+ },
+ "expected_source": "Manual-cited literals written by hand from the SH7750 Hardware Manual before the Core change (tests/fixtures/sh4/system_literals.json); no expected value is taken from emulator output, compiler output or assembler output.",
+ "reference": "Renesas SH7750/SH7750S/SH7750R Group Hardware Manual R01UH0456EJ0702 Rev. 7.02",
+ "rights_status": {
+  "code": "original-local-authorized",
+  "assets": "none",
+  "generated_binary": "original-local-authorized",
+  "redistribution": "not-authorized-pending-owner-decision"
+ },
+ "independence_limit": "Author-derived from the manual: the same author read sources A and B and wrote the expected values and the Core, so these literals are not an independent oracle and no hardware or third-party emulator result was consulted. Where a second reader is cited it agrees; the SGR-load refusal is a decision, not third-party evidence, because sh-elf-as accepts those encodings.",
+ "declared_simplifications": [
+  {
+   "id": "initial-sr",
+   "stop": null,
+   "token": null,
+   "phrase": "initial direct-load SR is MD=1 RB=0 BL=0 IMASK=0xF, declared and not the 0x700000F0 reset value"
+  },
+  {
+   "id": "p4-stored-as-written",
+   "stop": null,
+   "token": null,
+   "phrase": "EXPEVT, INTEVT and TRA store 32-bit values as written including reserved bits"
+  },
+  {
+   "id": "ldc-sr-md0-refused",
+   "stop": "DB_STOP_UNSUPPORTED_OPCODE",
+   "token": "user-mode",
+   "phrase": "LDC and LDC.L SR with MD=0 refuse atomically; user mode is not modelled"
+  },
+  {
+   "id": "rte-ssr-md0-refused",
+   "stop": "DB_STOP_UNSUPPORTED_OPCODE",
+   "token": "user-mode",
+   "phrase": "RTE with SSR.MD=0 refuses atomically; user mode is not modelled"
+  },
+  {
+   "id": "trapa-bl1-refused",
+   "stop": "DB_STOP_UNSUPPORTED_OPCODE",
+   "token": "exception-reset-state",
+   "phrase": "manual reset transition not modelled"
+  },
+  {
+   "id": "slot-illegal-not-converted",
+   "stop": "DB_STOP_ILLEGAL_SLOT",
+   "token": "slot-illegal-exception",
+   "phrase": "illegal-slot instructions stop ILLEGAL_SLOT; the architectural 0x1A0 exception is not generated"
+  }
+ ],
+ "tiers": {
+  "portable": [
+   "dormant_equivalence",
+   "system_provenance",
+   "system_state",
+   "system_state_probe"
+  ],
+  "local-toolchain": [
+   "dormant_equivalence_compiled",
+   "system_encoding_crosscheck"
+  ]
+ }
+}

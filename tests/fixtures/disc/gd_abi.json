@@ -1,0 +1,388 @@
+{
+  "schema": 1,
+  "repository": "https://github.com/KallistiOS/KallistiOS",
+  "commit": "52ef0ef08486ea31753a35ec04c9794b021a154e",
+  "files": {
+    "kernel/arch/dreamcast/hardware/cdrom.c": "960e17f6e02c8790d1af528e1e53d893fa2148f85416bbc9f079fe3119e5bfd9",
+    "kernel/arch/dreamcast/hardware/syscalls.c": "23d04411b38a0cfb6b1a2b5b0d42b02e21d7015926e8955a1e4a7b8391f858b3",
+    "kernel/arch/dreamcast/include/dc/cdrom.h": "f5644c983c1536079ea051404b0845a476d96f1b891b9179b28cadf5aab10c38",
+    "kernel/arch/dreamcast/include/dc/syscalls.h": "392031cdd59e3ddf758d9f5cf66497437e14fecef17081023f77b57bf6a43ebd"
+  },
+  "license": {
+    "name": "KallistiOS new-BSD style",
+    "file": "doc/license/LICENSE.KOS",
+    "sha256": "2a347a831429e50b3c9712242fa514d568f4072ea2191ff4c554f587f778364f"
+  },
+  "authors": [
+    "Andy Barajas",
+    "Megan Potter",
+    "Lawrence Sebald",
+    "Donald Haase",
+    "Ruslan Rostovtsev"
+  ],
+  "notes": "https://mc.pp.se/dc/syscalls.html",
+  "constants": {
+    "STANDBY": {
+      "value": 2,
+      "kind": "fact",
+      "source": {
+        "file": "kernel/arch/dreamcast/include/dc/syscalls.h",
+        "symbol": "CD_STATUS_STANDBY"
+      }
+    },
+    "NO_DISC": {
+      "value": 7,
+      "kind": "fact",
+      "source": {
+        "file": "kernel/arch/dreamcast/include/dc/syscalls.h",
+        "symbol": "CD_STATUS_NO_DISC"
+      }
+    },
+    "DISC_TYPE": {
+      "value": 128,
+      "kind": "fact",
+      "source": {
+        "file": "kernel/arch/dreamcast/include/dc/syscalls.h",
+        "symbol": "CD_GDROM"
+      }
+    },
+    "PIO_READ": {
+      "value": 16,
+      "kind": "fact",
+      "source": {
+        "file": "kernel/arch/dreamcast/include/dc/syscalls.h",
+        "symbol": "CD_CMD_PIOREAD"
+      }
+    },
+    "GETTOC2": {
+      "value": 19,
+      "kind": "fact",
+      "source": {
+        "file": "kernel/arch/dreamcast/include/dc/syscalls.h",
+        "symbol": "CD_CMD_GETTOC2"
+      }
+    },
+    "INIT_COMMAND": {
+      "value": 24,
+      "kind": "fact",
+      "source": {
+        "file": "kernel/arch/dreamcast/include/dc/syscalls.h",
+        "symbol": "CD_CMD_INIT"
+      }
+    },
+    "CHECK_NOT_FOUND": {
+      "value": 0,
+      "kind": "fact",
+      "source": {
+        "file": "kernel/arch/dreamcast/include/dc/syscalls.h",
+        "symbol": "CD_CMD_NOT_FOUND"
+      }
+    },
+    "CHECK_PROCESSING": {
+      "value": 1,
+      "kind": "fact",
+      "source": {
+        "file": "kernel/arch/dreamcast/include/dc/syscalls.h",
+        "symbol": "CD_CMD_PROCESSING"
+      }
+    },
+    "CHECK_COMPLETED": {
+      "value": 2,
+      "kind": "fact",
+      "source": {
+        "file": "kernel/arch/dreamcast/include/dc/syscalls.h",
+        "symbol": "CD_CMD_COMPLETED"
+      }
+    },
+    "CHECK_FAILED": {
+      "value": 4294967295,
+      "kind": "fact",
+      "source": {
+        "file": "kernel/arch/dreamcast/include/dc/syscalls.h",
+        "symbol": "CD_CMD_FAILED"
+      }
+    },
+    "TOC_WORDS": {
+      "value": 102,
+      "kind": "fact",
+      "source": {
+        "file": "kernel/arch/dreamcast/include/dc/syscalls.h",
+        "symbol": "cd_toc_t"
+      }
+    },
+    "TOC_FIRST": {
+      "value": 99,
+      "kind": "fact",
+      "source": {
+        "file": "kernel/arch/dreamcast/include/dc/syscalls.h",
+        "symbol": "cd_toc_t.first"
+      }
+    },
+    "TOC_LAST": {
+      "value": 100,
+      "kind": "fact",
+      "source": {
+        "file": "kernel/arch/dreamcast/include/dc/syscalls.h",
+        "symbol": "cd_toc_t.last"
+      }
+    },
+    "TOC_LEADOUT": {
+      "value": 101,
+      "kind": "fact",
+      "source": {
+        "file": "kernel/arch/dreamcast/include/dc/syscalls.h",
+        "symbol": "cd_toc_t.leadout_sector"
+      }
+    },
+    "TOC_CONTROL_SHIFT": {
+      "value": 28,
+      "kind": "fact",
+      "source": {
+        "file": "kernel/arch/dreamcast/include/dc/cdrom.h",
+        "symbol": "TOC_CTRL"
+      }
+    },
+    "TOC_ADDRESS_SHIFT": {
+      "value": 24,
+      "kind": "fact",
+      "source": {
+        "file": "kernel/arch/dreamcast/include/dc/cdrom.h",
+        "symbol": "TOC_ADR"
+      }
+    },
+    "TOC_NUMBER_SHIFT": {
+      "value": 16,
+      "kind": "fact",
+      "source": {
+        "file": "kernel/arch/dreamcast/include/dc/cdrom.h",
+        "symbol": "TOC_TRACK"
+      }
+    },
+    "FAD_OFFSET": {
+      "value": 150,
+      "kind": "fact",
+      "source": {
+        "page": "https://github.com/KallistiOS/KallistiOS/blob/52ef0ef08486ea31753a35ec04c9794b021a154e/kernel/arch/dreamcast/fs/fs_iso9660.c",
+        "section": "ISO sector reads and session base"
+      }
+    },
+    "VECTOR": {
+      "value": 188,
+      "kind": "fact",
+      "source": {
+        "page": "https://mc.pp.se/dc/syscalls.html",
+        "section": "Vector 8C0000BC"
+      }
+    },
+    "SUPER": {
+      "value": 0,
+      "kind": "fact",
+      "source": {
+        "page": "https://mc.pp.se/dc/syscalls.html",
+        "section": "Function call list"
+      }
+    },
+    "SEND": {
+      "value": 0,
+      "kind": "fact",
+      "source": {
+        "page": "https://mc.pp.se/dc/syscalls.html",
+        "section": "GDROM_SEND_COMMAND"
+      }
+    },
+    "CHECK": {
+      "value": 1,
+      "kind": "fact",
+      "source": {
+        "page": "https://mc.pp.se/dc/syscalls.html",
+        "section": "GDROM_CHECK_COMMAND"
+      }
+    },
+    "SERVER": {
+      "value": 2,
+      "kind": "fact",
+      "source": {
+        "page": "https://mc.pp.se/dc/syscalls.html",
+        "section": "GDROM_MAINLOOP"
+      }
+    },
+    "INIT": {
+      "value": 3,
+      "kind": "fact",
+      "source": {
+        "page": "https://mc.pp.se/dc/syscalls.html",
+        "section": "GDROM_INIT"
+      }
+    },
+    "DRIVE_STATUS": {
+      "value": 4,
+      "kind": "fact",
+      "source": {
+        "page": "https://mc.pp.se/dc/syscalls.html",
+        "section": "GDROM_CHECK_DRIVE"
+      }
+    },
+    "SECTOR_MODE": {
+      "value": 10,
+      "kind": "fact",
+      "source": {
+        "page": "https://mc.pp.se/dc/syscalls.html",
+        "section": "GDROM_SECTOR_MODE"
+      }
+    },
+    "MODE_SET": {
+      "value": 0,
+      "kind": "fact",
+      "source": {
+        "page": "https://mc.pp.se/dc/syscalls.html",
+        "section": "GDROM_SECTOR_MODE"
+      }
+    },
+    "MODE_GET": {
+      "value": 1,
+      "kind": "fact",
+      "source": {
+        "page": "https://mc.pp.se/dc/syscalls.html",
+        "section": "GDROM_SECTOR_MODE"
+      }
+    },
+    "MODE_WHOLE": {
+      "value": 4096,
+      "kind": "fact",
+      "source": {
+        "file": "kernel/arch/dreamcast/include/dc/syscalls.h",
+        "symbol": "CDROM_READ_WHOLE_SECTOR"
+      }
+    },
+    "MODE_DATA": {
+      "value": 8192,
+      "kind": "fact",
+      "source": {
+        "file": "kernel/arch/dreamcast/include/dc/syscalls.h",
+        "symbol": "CDROM_READ_DATA_AREA"
+      }
+    },
+    "TRACK_DEFAULT": {
+      "value": 0,
+      "kind": "fact",
+      "source": {
+        "page": "https://mc.pp.se/dc/syscalls.html",
+        "section": "GDROM_SECTOR_MODE"
+      }
+    },
+    "TRACK_MODE1": {
+      "value": 1024,
+      "kind": "fact",
+      "source": {
+        "page": "https://mc.pp.se/dc/syscalls.html",
+        "section": "GDROM_SECTOR_MODE"
+      }
+    },
+    "SENTINEL_BASE": {
+      "value": 4294967040,
+      "kind": "project_declared",
+      "source": {
+        "decision": "HLE sentinel prefix"
+      },
+      "evidence": "project-authored agreement, not hardware evidence"
+    },
+    "HIGH_AREA_START": {
+      "value": 45000,
+      "kind": "project_declared",
+      "source": {
+        "decision": "Disc layout split"
+      },
+      "evidence": "project-authored agreement, not hardware evidence"
+    },
+    "MAX_SECTORS": {
+      "value": 16,
+      "kind": "project_declared",
+      "source": {
+        "decision": "Bound for one atomic PIO request"
+      },
+      "evidence": "project-authored agreement, not hardware evidence"
+    },
+    "TOC_DATA_CONTROL": {
+      "value": 4,
+      "kind": "project_declared",
+      "source": {
+        "decision": "Data track control nibble"
+      },
+      "evidence": "project-authored agreement, not hardware evidence"
+    },
+    "TOC_ADDRESS": {
+      "value": 1,
+      "kind": "project_declared",
+      "source": {
+        "decision": "Track position address nibble"
+      },
+      "evidence": "project-authored agreement, not hardware evidence"
+    },
+    "ERROR_COMMAND": {
+      "value": 1,
+      "kind": "project_declared",
+      "source": {
+        "decision": "Unsupported command parameter"
+      },
+      "evidence": "project-authored agreement, not hardware evidence"
+    },
+    "ERROR_RANGE": {
+      "value": 2,
+      "kind": "project_declared",
+      "source": {
+        "decision": "Request outside guest or disc range"
+      },
+      "evidence": "project-authored agreement, not hardware evidence"
+    },
+    "ERROR_NOT_DATA": {
+      "value": 3,
+      "kind": "project_declared",
+      "source": {
+        "decision": "Request addressed an audio track"
+      },
+      "evidence": "project-authored agreement, not hardware evidence"
+    },
+    "ERROR_NO_RAW": {
+      "value": 4,
+      "kind": "project_declared",
+      "source": {
+        "decision": "Track does not store raw sectors"
+      },
+      "evidence": "project-authored agreement, not hardware evidence"
+    },
+    "ERROR_READER": {
+      "value": 5,
+      "kind": "project_declared",
+      "source": {
+        "decision": "Host reader failed"
+      },
+      "evidence": "project-authored agreement, not hardware evidence"
+    },
+    "ERROR_NO_DISC": {
+      "value": 6,
+      "kind": "project_declared",
+      "source": {
+        "decision": "Host reader is detached"
+      },
+      "evidence": "project-authored agreement, not hardware evidence"
+    }
+  },
+  "vector_offsets": {
+    "values": [
+      176,
+      180,
+      184,
+      188,
+      192,
+      224
+    ],
+    "source": {
+      "page": "https://mc.pp.se/dc/syscalls.html",
+      "section": "Function call list"
+    }
+  },
+  "retired_cost": {
+    "value": 1,
+    "evidence": "project-authored agreement, not hardware evidence"
+  }
+}

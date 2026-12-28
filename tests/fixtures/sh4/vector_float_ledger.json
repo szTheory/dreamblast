@@ -1,0 +1,621 @@
+{
+  "schema": 1,
+  "lane": "float",
+  "commit": "48975cb1a9569abb5a0cba587013ea54edf79100",
+  "core_commit": "cc1191e87c7c9cb12daed5090c0d15160eda58a5",
+  "rules": [
+    {
+      "name": "fd-set",
+      "fact": "SR.FD is 1 in the initial state: the recorded post-state of an FPU-disable exception is not comparable with the project entry (manual: general FPU disable exception, event code H'800, section 5.6.2) and is excluded, never rewritten"
+    },
+    {
+      "name": "reserved-rm",
+      "fact": "initial FPSCR rounding mode is 2 or 3: only round to nearest and round toward zero are supported (manual 6.3.2, RM field)"
+    },
+    {
+      "name": "dn-clear",
+      "fact": "initial FPSCR.DN is 0: denormal results and operands are not modelled (manual 6.2.3)"
+    },
+    {
+      "name": "enable-bits",
+      "fact": "an FPSCR exception enable bit is set in the initial state: float traps are not implemented"
+    },
+    {
+      "name": "pr-set",
+      "fact": "initial FPSCR.PR is 1 with SZ=0: double-precision forms are not implemented"
+    },
+    {
+      "name": "sz-pr-set",
+      "fact": "initial FPSCR.SZ and PR are both 1: that mode is not implemented"
+    },
+    {
+      "name": "fpscr-write-refused",
+      "fact": "the value an FPSCR load would store has PR set, a reserved rounding mode, DN clear or an enable bit set"
+    },
+    {
+      "name": "nan-pattern",
+      "fact": "FDIV, FSQRT or FMAC recorded destination is a NaN other than H'7FBFFFFF: the manual fixes the canonical qNaN output (6.2.2) and the recorded pattern is kept and excluded, never rewritten"
+    },
+    {
+      "name": "nan-operand-or-result",
+      "fact": "a source or the recorded destination of FADD, FSUB, FMUL, FDIV, FSQRT or FMAC is a NaN: NaN payloads are excluded, never rewritten (manual 6.2.2)"
+    },
+    {
+      "name": "ftrc-disagree",
+      "fact": "FTRC source is +INF or a positive value of at least 2^31 and the recorded FPUL is not H'7FFFFFFF: the manual table gives +MAX for positive overflow (9.46) and the Core follows the manual; the record is listed by id and never rewritten"
+    },
+    {
+      "name": "unaligned-data",
+      "fact": "the effective address of a data access is not a multiple of its size"
+    }
+  ],
+  "judged": [
+    {
+      "name": "0000nnnn01011010_sz0_pr0.json.bin",
+      "form": "sts-fpul",
+      "total": 500,
+      "admitted": 67,
+      "excluded": {
+        "fd-set": 257,
+        "reserved-rm": 109,
+        "dn-clear": 67
+      }
+    },
+    {
+      "name": "0000nnnn01101010_sz0_pr0.json.bin",
+      "form": "sts-fpscr",
+      "total": 500,
+      "admitted": 75,
+      "excluded": {
+        "fd-set": 242,
+        "reserved-rm": 124,
+        "dn-clear": 59
+      }
+    },
+    {
+      "name": "0100mmmm01010110_sz0_pr0.json.bin",
+      "form": "lds-l-fpul",
+      "total": 500,
+      "admitted": 18,
+      "excluded": {
+        "fd-set": 254,
+        "reserved-rm": 121,
+        "dn-clear": 63,
+        "unaligned-data": 44
+      }
+    },
+    {
+      "name": "0100mmmm01011010_sz0_pr0.json.bin",
+      "form": "lds-fpul",
+      "total": 500,
+      "admitted": 73,
+      "excluded": {
+        "fd-set": 238,
+        "reserved-rm": 115,
+        "dn-clear": 74
+      }
+    },
+    {
+      "name": "0100mmmm01100110_sz0_pr0.json.bin",
+      "form": "lds-l-fpscr",
+      "total": 500,
+      "admitted": 0,
+      "excluded": {
+        "fd-set": 245,
+        "reserved-rm": 134,
+        "dn-clear": 64,
+        "fpscr-write-refused": 57
+      }
+    },
+    {
+      "name": "0100mmmm01101010_sz0_pr0.json.bin",
+      "form": "lds-fpscr",
+      "total": 500,
+      "admitted": 0,
+      "excluded": {
+        "fd-set": 264,
+        "reserved-rm": 112,
+        "dn-clear": 56,
+        "fpscr-write-refused": 68
+      }
+    },
+    {
+      "name": "0100nnnn01010010_sz0_pr0.json.bin",
+      "form": "sts-l-fpul",
+      "total": 500,
+      "admitted": 16,
+      "excluded": {
+        "fd-set": 252,
+        "reserved-rm": 126,
+        "dn-clear": 61,
+        "unaligned-data": 45
+      }
+    },
+    {
+      "name": "0100nnnn01100010_sz0_pr0.json.bin",
+      "form": "sts-l-fpscr",
+      "total": 500,
+      "admitted": 9,
+      "excluded": {
+        "fd-set": 274,
+        "reserved-rm": 123,
+        "dn-clear": 55,
+        "unaligned-data": 39
+      }
+    },
+    {
+      "name": "1111001111111101_sz0_pr0.json.bin",
+      "form": "fschg",
+      "total": 500,
+      "admitted": 59,
+      "excluded": {
+        "fd-set": 258,
+        "reserved-rm": 119,
+        "dn-clear": 64
+      }
+    },
+    {
+      "name": "1111101111111101_sz0_pr0.json.bin",
+      "form": "frchg",
+      "total": 500,
+      "admitted": 74,
+      "excluded": {
+        "fd-set": 242,
+        "reserved-rm": 126,
+        "dn-clear": 58
+      }
+    },
+    {
+      "name": "1111nnn0mmm01100_sz1_pr0.json.bin",
+      "form": "pair-dr-from-dr",
+      "total": 500,
+      "admitted": 57,
+      "excluded": {
+        "fd-set": 256,
+        "reserved-rm": 115,
+        "dn-clear": 72
+      }
+    },
+    {
+      "name": "1111nnn0mmm11100_sz1_pr0.json.bin",
+      "form": "pair-dr-from-xd",
+      "total": 500,
+      "admitted": 76,
+      "excluded": {
+        "fd-set": 223,
+        "reserved-rm": 132,
+        "dn-clear": 69
+      }
+    },
+    {
+      "name": "1111nnn0mmmm0110_sz1_pr0.json.bin",
+      "form": "pair-dr-load-indexed",
+      "total": 500,
+      "admitted": 10,
+      "excluded": {
+        "fd-set": 254,
+        "reserved-rm": 110,
+        "dn-clear": 70,
+        "unaligned-data": 56
+      }
+    },
+    {
+      "name": "1111nnn0mmmm1000_sz1_pr0.json.bin",
+      "form": "pair-dr-load",
+      "total": 500,
+      "admitted": 6,
+      "excluded": {
+        "fd-set": 237,
+        "reserved-rm": 131,
+        "dn-clear": 66,
+        "unaligned-data": 60
+      }
+    },
+    {
+      "name": "1111nnn0mmmm1001_sz1_pr0.json.bin",
+      "form": "pair-dr-load-postinc",
+      "total": 500,
+      "admitted": 9,
+      "excluded": {
+        "fd-set": 266,
+        "reserved-rm": 113,
+        "dn-clear": 58,
+        "unaligned-data": 54
+      }
+    },
+    {
+      "name": "1111nnn1mmm01100_sz1_pr0.json.bin",
+      "form": "pair-xd-from-dr",
+      "total": 500,
+      "admitted": 67,
+      "excluded": {
+        "fd-set": 239,
+        "reserved-rm": 132,
+        "dn-clear": 62
+      }
+    },
+    {
+      "name": "1111nnn1mmm11100_sz1_pr0.json.bin",
+      "form": "pair-xd-from-xd",
+      "total": 500,
+      "admitted": 59,
+      "excluded": {
+        "fd-set": 241,
+        "reserved-rm": 140,
+        "dn-clear": 60
+      }
+    },
+    {
+      "name": "1111nnn1mmmm0110_sz1_pr0.json.bin",
+      "form": "pair-xd-load-indexed",
+      "total": 500,
+      "admitted": 6,
+      "excluded": {
+        "fd-set": 241,
+        "reserved-rm": 118,
+        "dn-clear": 60,
+        "unaligned-data": 75
+      }
+    },
+    {
+      "name": "1111nnn1mmmm1000_sz1_pr0.json.bin",
+      "form": "pair-xd-load",
+      "total": 500,
+      "admitted": 9,
+      "excluded": {
+        "fd-set": 255,
+        "reserved-rm": 137,
+        "dn-clear": 60,
+        "unaligned-data": 39
+      }
+    },
+    {
+      "name": "1111nnn1mmmm1001_sz1_pr0.json.bin",
+      "form": "pair-xd-load-postinc",
+      "total": 500,
+      "admitted": 8,
+      "excluded": {
+        "fd-set": 253,
+        "reserved-rm": 118,
+        "dn-clear": 57,
+        "unaligned-data": 64
+      }
+    },
+    {
+      "name": "1111nnnnmmm00111_sz1_pr0.json.bin",
+      "form": "pair-dr-store-indexed",
+      "total": 500,
+      "admitted": 7,
+      "excluded": {
+        "fd-set": 251,
+        "reserved-rm": 131,
+        "dn-clear": 55,
+        "unaligned-data": 56
+      }
+    },
+    {
+      "name": "1111nnnnmmm01010_sz1_pr0.json.bin",
+      "form": "pair-dr-store",
+      "total": 500,
+      "admitted": 10,
+      "excluded": {
+        "fd-set": 233,
+        "reserved-rm": 132,
+        "dn-clear": 63,
+        "unaligned-data": 62
+      }
+    },
+    {
+      "name": "1111nnnnmmm01011_sz1_pr0.json.bin",
+      "form": "pair-dr-store-predec",
+      "total": 500,
+      "admitted": 4,
+      "excluded": {
+        "fd-set": 244,
+        "reserved-rm": 132,
+        "dn-clear": 57,
+        "unaligned-data": 63
+      }
+    },
+    {
+      "name": "1111nnnnmmm10111_sz1_pr0.json.bin",
+      "form": "pair-xd-store-indexed",
+      "total": 500,
+      "admitted": 8,
+      "excluded": {
+        "fd-set": 238,
+        "reserved-rm": 133,
+        "dn-clear": 69,
+        "unaligned-data": 52
+      }
+    },
+    {
+      "name": "1111nnnnmmm11010_sz1_pr0.json.bin",
+      "form": "pair-xd-store",
+      "total": 500,
+      "admitted": 12,
+      "excluded": {
+        "fd-set": 248,
+        "reserved-rm": 126,
+        "dn-clear": 64,
+        "unaligned-data": 50
+      }
+    },
+    {
+      "name": "1111nnnnmmm11011_sz1_pr0.json.bin",
+      "form": "pair-xd-store-predec",
+      "total": 500,
+      "admitted": 7,
+      "excluded": {
+        "fd-set": 241,
+        "reserved-rm": 110,
+        "dn-clear": 74,
+        "unaligned-data": 68
+      }
+    },
+    {
+      "name": "1111nnnnmmmm0000_sz0_pr0.json.bin",
+      "form": "fadd",
+      "total": 500,
+      "admitted": 63,
+      "excluded": {
+        "fd-set": 258,
+        "reserved-rm": 118,
+        "dn-clear": 61
+      }
+    },
+    {
+      "name": "1111nnnnmmmm0001_sz0_pr0.json.bin",
+      "form": "fsub",
+      "total": 500,
+      "admitted": 72,
+      "excluded": {
+        "fd-set": 246,
+        "reserved-rm": 112,
+        "dn-clear": 70
+      }
+    },
+    {
+      "name": "1111nnnnmmmm0010_sz0_pr0.json.bin",
+      "form": "fmul",
+      "total": 500,
+      "admitted": 76,
+      "excluded": {
+        "fd-set": 250,
+        "reserved-rm": 120,
+        "dn-clear": 54
+      }
+    },
+    {
+      "name": "1111nnnnmmmm0110_sz0_pr0.json.bin",
+      "form": "fmov-s-load-indexed",
+      "total": 500,
+      "admitted": 18,
+      "excluded": {
+        "fd-set": 248,
+        "reserved-rm": 132,
+        "dn-clear": 59,
+        "unaligned-data": 43
+      }
+    },
+    {
+      "name": "1111nnnnmmmm0111_sz0_pr0.json.bin",
+      "form": "fmov-s-store-indexed",
+      "total": 500,
+      "admitted": 16,
+      "excluded": {
+        "fd-set": 238,
+        "reserved-rm": 137,
+        "dn-clear": 61,
+        "unaligned-data": 48
+      }
+    },
+    {
+      "name": "1111nnnnmmmm1000_sz0_pr0.json.bin",
+      "form": "fmov-s-load",
+      "total": 500,
+      "admitted": 15,
+      "excluded": {
+        "fd-set": 231,
+        "reserved-rm": 132,
+        "dn-clear": 59,
+        "unaligned-data": 63
+      }
+    },
+    {
+      "name": "1111nnnnmmmm1001_sz0_pr0.json.bin",
+      "form": "fmov-s-load-postinc",
+      "total": 500,
+      "admitted": 10,
+      "excluded": {
+        "fd-set": 257,
+        "reserved-rm": 124,
+        "dn-clear": 66,
+        "unaligned-data": 43
+      }
+    },
+    {
+      "name": "1111nnnnmmmm1010_sz0_pr0.json.bin",
+      "form": "fmov-s-store",
+      "total": 500,
+      "admitted": 10,
+      "excluded": {
+        "fd-set": 246,
+        "reserved-rm": 144,
+        "dn-clear": 64,
+        "unaligned-data": 36
+      }
+    },
+    {
+      "name": "1111nnnnmmmm1011_sz0_pr0.json.bin",
+      "form": "fmov-s-store-predec",
+      "total": 500,
+      "admitted": 16,
+      "excluded": {
+        "fd-set": 248,
+        "reserved-rm": 119,
+        "dn-clear": 72,
+        "unaligned-data": 45
+      }
+    },
+    {
+      "name": "1111nnnnmmmm1100_sz0_pr0.json.bin",
+      "form": "fmov",
+      "total": 500,
+      "admitted": 79,
+      "excluded": {
+        "fd-set": 236,
+        "reserved-rm": 117,
+        "dn-clear": 68
+      }
+    },
+    {
+      "name": "1111mmmm00011101_sz0_pr0.json.bin",
+      "form": "flds",
+      "total": 500,
+      "admitted": 58,
+      "excluded": {
+        "fd-set": 258,
+        "reserved-rm": 135,
+        "dn-clear": 49
+      }
+    },
+    {
+      "name": "1111mmmm00111101_sz0_pr0.json.bin",
+      "form": "ftrc",
+      "total": 500,
+      "admitted": 53,
+      "excluded": {
+        "fd-set": 239,
+        "reserved-rm": 144,
+        "dn-clear": 58,
+        "ftrc-disagree": 6
+      }
+    },
+    {
+      "name": "1111nnnn00001101_sz0_pr0.json.bin",
+      "form": "fsts",
+      "total": 500,
+      "admitted": 80,
+      "excluded": {
+        "fd-set": 226,
+        "reserved-rm": 138,
+        "dn-clear": 56
+      }
+    },
+    {
+      "name": "1111nnnn00101101_sz0_pr0.json.bin",
+      "form": "float",
+      "total": 500,
+      "admitted": 65,
+      "excluded": {
+        "fd-set": 251,
+        "reserved-rm": 122,
+        "dn-clear": 62
+      }
+    },
+    {
+      "name": "1111nnnn01001101_sz0_pr0.json.bin",
+      "form": "fneg",
+      "total": 500,
+      "admitted": 64,
+      "excluded": {
+        "fd-set": 236,
+        "reserved-rm": 141,
+        "dn-clear": 59
+      }
+    },
+    {
+      "name": "1111nnnn01011101_sz0_pr0.json.bin",
+      "form": "fabs",
+      "total": 500,
+      "admitted": 65,
+      "excluded": {
+        "fd-set": 258,
+        "reserved-rm": 109,
+        "dn-clear": 68
+      }
+    },
+    {
+      "name": "1111nnnn01101101_sz0_pr0.json.bin",
+      "form": "fsqrt",
+      "total": 500,
+      "admitted": 33,
+      "excluded": {
+        "fd-set": 258,
+        "reserved-rm": 123,
+        "dn-clear": 64,
+        "nan-pattern": 22
+      }
+    },
+    {
+      "name": "1111nnnn10001101_sz0_pr0.json.bin",
+      "form": "fldi0",
+      "total": 500,
+      "admitted": 59,
+      "excluded": {
+        "fd-set": 242,
+        "reserved-rm": 127,
+        "dn-clear": 72
+      }
+    },
+    {
+      "name": "1111nnnn10011101_sz0_pr0.json.bin",
+      "form": "fldi1",
+      "total": 500,
+      "admitted": 65,
+      "excluded": {
+        "fd-set": 236,
+        "reserved-rm": 128,
+        "dn-clear": 71
+      }
+    },
+    {
+      "name": "1111nnnnmmmm0011_sz0_pr0.json.bin",
+      "form": "fdiv",
+      "total": 500,
+      "admitted": 80,
+      "excluded": {
+        "fd-set": 204,
+        "reserved-rm": 138,
+        "dn-clear": 78
+      }
+    },
+    {
+      "name": "1111nnnnmmmm0100_sz0_pr0.json.bin",
+      "form": "fcmp-eq",
+      "total": 500,
+      "admitted": 55,
+      "excluded": {
+        "fd-set": 263,
+        "reserved-rm": 132,
+        "dn-clear": 50
+      }
+    },
+    {
+      "name": "1111nnnnmmmm0101_sz0_pr0.json.bin",
+      "form": "fcmp-gt",
+      "total": 500,
+      "admitted": 67,
+      "excluded": {
+        "fd-set": 234,
+        "reserved-rm": 130,
+        "dn-clear": 69
+      }
+    },
+    {
+      "name": "1111nnnnmmmm1110_sz0_pr0.json.bin",
+      "form": "fmac",
+      "total": 500,
+      "admitted": 57,
+      "excluded": {
+        "fd-set": 238,
+        "reserved-rm": 132,
+        "dn-clear": 72,
+        "nan-pattern": 1
+      }
+    }
+  ],
+  "pending": [],
+  "refused": []
+}

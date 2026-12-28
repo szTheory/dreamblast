@@ -1,0 +1,16 @@
+#!/bin/sh
+# Refuse to stage planning or owner-local data in the public repository.
+root=$(git rev-parse --show-toplevel 2>/dev/null) || exit 0
+name=${PLANNING_MOUNT_NAME:-planning}
+status=0
+while IFS= read -r path; do
+  case "$path" in
+    ".$name"/*|*"/.$name"/*|local/*|*/local/*|.local/*|*/.local/*)
+      echo "refusing: '$path' belongs in the private planning repo or the ignored local/ directory" >&2
+      status=1
+      ;;
+  esac
+done <<EOF
+$(git -C "$root" diff --cached --name-only --diff-filter=ACMR)
+EOF
+exit $status

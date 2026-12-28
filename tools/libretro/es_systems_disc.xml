@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<!--
+  ES-DE custom system for .gdi discs booted by the Dreamblast libretro core.
+  Merge this single <system> block into the owner's custom file; do not
+  overwrite the bundled ES-DE file and do not reuse an existing <name>.
+  One folder per disc under the ROM path; point ES-DE at the .gdi descriptor.
+-->
+<systemList>
+  <system>
+    <name>dreamblast-disc-libretro</name>
+    <fullname>Dreamblast Disc (RetroArch)</fullname>
+    <path>%ROMPATH%/dreamblast-disc</path>
+    <extension>.gdi .GDI</extension>
+    <command>%EMULATOR_RETROARCH% -L %CORE_RETROARCH%/dreamblast_libretro.so %ROM%</command>
+  </system>
+</systemList>

@@ -1,0 +1,335 @@
+{
+  "schema": 1,
+  "fixtures": [
+    {
+      "fixture_id": "dreamblast-disc-boot-a-v1",
+      "variant": "a",
+      "generator": {
+        "path": "tools/disc_image.py"
+      },
+      "recipe": {
+        "command": "python3 -I tools/disc_image.py --out build/disc --seed 1 --variant a",
+        "seed": 1,
+        "runtime": "Python 3.9 or newer; standard library only"
+      },
+      "disc_sha256": "1eb844dfd3d099f577622aabbe8fbd169cc0758c98b69cda0d7e7919239b15fa",
+      "disc_sha256_scope": "the written files concatenated in name order",
+      "external_assets": "none",
+      "note": "Contains the 16-byte hardware id string required by the boot check and no other vendor material; every other byte is a function of the seed and the layout.",
+      "rights": {
+        "code": "original-local-authorized",
+        "generated_data": "original-local-authorized",
+        "redistribution": "not-authorized-pending-owner-decision",
+        "binaries": "generated at test time and never committed"
+      },
+      "generator_sha256": "1ff534def5d201d2972ef26a1dacf74711e4cf1d74b3e7ff53a39a217aaca441"
+    },
+    {
+      "fixture_id": "dreamblast-disc-boot-b-v1",
+      "variant": "b",
+      "generator": {
+        "path": "tools/disc_image.py"
+      },
+      "recipe": {
+        "command": "python3 -I tools/disc_image.py --out build/disc --seed 1 --variant b",
+        "seed": 1,
+        "runtime": "Python 3.9 or newer; standard library only"
+      },
+      "disc_sha256": "8e3ac2c34e95513697a17f25f5e80319880196ebaa8bb227275b4dbbc39d784d",
+      "disc_sha256_scope": "the written files concatenated in name order",
+      "external_assets": "none",
+      "note": "Contains the 16-byte hardware id string required by the boot check and no other vendor material; every other byte is a function of the seed and the layout.",
+      "rights": {
+        "code": "original-local-authorized",
+        "generated_data": "original-local-authorized",
+        "redistribution": "not-authorized-pending-owner-decision",
+        "binaries": "generated at test time and never committed"
+      },
+      "generator_sha256": "1ff534def5d201d2972ef26a1dacf74711e4cf1d74b3e7ff53a39a217aaca441"
+    },
+    {
+      "fixture_id": "dreamblast-disc-boot-b-missing_file-v1",
+      "variant": "b",
+      "fault": "missing_file",
+      "generator": {
+        "path": "tools/disc_image.py"
+      },
+      "recipe": {
+        "command": "python3 -I tools/disc_image.py --out build/disc --seed 1 --variant b --fault missing_file",
+        "seed": 1,
+        "runtime": "Python 3.9 or newer; standard library only"
+      },
+      "disc_sha256": "0fb1eaa62923c828b55372c7c521e513158a177575940b8910082f09f1415f8e",
+      "disc_sha256_scope": "the written files concatenated in name order",
+      "external_assets": "none",
+      "note": "Contains the 16-byte hardware id string required by the boot check and no other vendor material; every other byte is a function of the seed and the layout.",
+      "rights": {
+        "code": "original-local-authorized",
+        "generated_data": "original-local-authorized",
+        "redistribution": "not-authorized-pending-owner-decision",
+        "binaries": "generated at test time and never committed"
+      },
+      "generator_sha256": "1ff534def5d201d2972ef26a1dacf74711e4cf1d74b3e7ff53a39a217aaca441"
+    },
+    {
+      "fixture_id": "dreamblast-disc-boot-a-bad_hardware_id-v1",
+      "variant": "a",
+      "fault": "bad_hardware_id",
+      "generator": {
+        "path": "tools/disc_image.py"
+      },
+      "recipe": {
+        "command": "python3 -I tools/disc_image.py --out build/disc --seed 1 --variant a --fault bad_hardware_id",
+        "seed": 1,
+        "runtime": "Python 3.9 or newer; standard library only"
+      },
+      "disc_sha256": "887b361ae3042c833a75fd1ccc346a74eb2f58a54143d84bb2c50bd3389fbe66",
+      "disc_sha256_scope": "the written files concatenated in name order",
+      "external_assets": "none",
+      "note": "Contains the 16-byte hardware id string required by the boot check and no other vendor material; every other byte is a function of the seed and the layout.",
+      "rights": {
+        "code": "original-local-authorized",
+        "generated_data": "original-local-authorized",
+        "redistribution": "not-authorized-pending-owner-decision",
+        "binaries": "generated at test time and never committed"
+      },
+      "generator_sha256": "1ff534def5d201d2972ef26a1dacf74711e4cf1d74b3e7ff53a39a217aaca441"
+    },
+    {
+      "fixture_id": "dreamblast-disc-boot-b-bad_boot_name-v1",
+      "variant": "b",
+      "fault": "bad_boot_name",
+      "generator": {
+        "path": "tools/disc_image.py"
+      },
+      "recipe": {
+        "command": "python3 -I tools/disc_image.py --out build/disc --seed 1 --variant b --fault bad_boot_name",
+        "seed": 1,
+        "runtime": "Python 3.9 or newer; standard library only"
+      },
+      "disc_sha256": "a0b9615b8584b9d7e38b3306c22dd4af590af81bf39df2a8ae22c8eaa7d1a66b",
+      "disc_sha256_scope": "the written files concatenated in name order",
+      "external_assets": "none",
+      "note": "Contains the 16-byte hardware id string required by the boot check and no other vendor material; every other byte is a function of the seed and the layout.",
+      "rights": {
+        "code": "original-local-authorized",
+        "generated_data": "original-local-authorized",
+        "redistribution": "not-authorized-pending-owner-decision",
+        "binaries": "generated at test time and never committed"
+      },
+      "generator_sha256": "1ff534def5d201d2972ef26a1dacf74711e4cf1d74b3e7ff53a39a217aaca441"
+    },
+    {
+      "fixture_id": "dreamblast-disc-boot-a-empty_file-v1",
+      "variant": "a",
+      "fault": "empty_file",
+      "generator": {
+        "path": "tools/disc_image.py"
+      },
+      "recipe": {
+        "command": "python3 -I tools/disc_image.py --out build/disc --seed 1 --variant a --fault empty_file",
+        "seed": 1,
+        "runtime": "Python 3.9 or newer; standard library only"
+      },
+      "disc_sha256": "011fe91289a830e5c3fde3cc76eb53b729aa5baa7ab24957305fd416c7aafe57",
+      "disc_sha256_scope": "the written files concatenated in name order",
+      "external_assets": "none",
+      "note": "Contains the 16-byte hardware id string required by the boot check and no other vendor material; every other byte is a function of the seed and the layout.",
+      "rights": {
+        "code": "original-local-authorized",
+        "generated_data": "original-local-authorized",
+        "redistribution": "not-authorized-pending-owner-decision",
+        "binaries": "generated at test time and never committed"
+      },
+      "generator_sha256": "1ff534def5d201d2972ef26a1dacf74711e4cf1d74b3e7ff53a39a217aaca441"
+    },
+    {
+      "fixture_id": "dreamblast-disc-boot-b-large_file-v1",
+      "variant": "b",
+      "fault": "large_file",
+      "generator": {
+        "path": "tools/disc_image.py"
+      },
+      "recipe": {
+        "command": "python3 -I tools/disc_image.py --out build/disc --seed 1 --variant b --fault large_file",
+        "seed": 1,
+        "runtime": "Python 3.9 or newer; standard library only"
+      },
+      "disc_sha256": "b8bc0389584fdf01c7cf0fafc244346b9ab09c4b8830a3a9d895f105ab0aa2cf",
+      "disc_sha256_scope": "the written files concatenated in name order",
+      "external_assets": "none",
+      "note": "Contains the 16-byte hardware id string required by the boot check and no other vendor material; every other byte is a function of the seed and the layout.",
+      "rights": {
+        "code": "original-local-authorized",
+        "generated_data": "original-local-authorized",
+        "redistribution": "not-authorized-pending-owner-decision",
+        "binaries": "generated at test time and never committed"
+      },
+      "generator_sha256": "1ff534def5d201d2972ef26a1dacf74711e4cf1d74b3e7ff53a39a217aaca441"
+    },
+    {
+      "fixture_id": "dreamblast-disc-boot-a-gap_extent-v1",
+      "variant": "a",
+      "fault": "gap_extent",
+      "generator": {
+        "path": "tools/disc_image.py"
+      },
+      "recipe": {
+        "command": "python3 -I tools/disc_image.py --out build/disc --seed 1 --variant a --fault gap_extent",
+        "seed": 1,
+        "runtime": "Python 3.9 or newer; standard library only"
+      },
+      "disc_sha256": "76de07644c51f7db0a49ac223902efe73dd3d5cc4fccbc83a5cebda8b6ce02b6",
+      "disc_sha256_scope": "the written files concatenated in name order",
+      "external_assets": "none",
+      "note": "Contains the 16-byte hardware id string required by the boot check and no other vendor material; every other byte is a function of the seed and the layout.",
+      "rights": {
+        "code": "original-local-authorized",
+        "generated_data": "original-local-authorized",
+        "redistribution": "not-authorized-pending-owner-decision",
+        "binaries": "generated at test time and never committed"
+      },
+      "generator_sha256": "1ff534def5d201d2972ef26a1dacf74711e4cf1d74b3e7ff53a39a217aaca441"
+    },
+    {
+      "fixture_id": "dreamblast-disc-boot-a-bad_sector_mode-v1",
+      "variant": "a",
+      "fault": "bad_sector_mode",
+      "generator": {
+        "path": "tools/disc_image.py"
+      },
+      "recipe": {
+        "command": "python3 -I tools/disc_image.py --out build/disc --seed 1 --variant a --fault bad_sector_mode",
+        "seed": 1,
+        "runtime": "Python 3.9 or newer; standard library only"
+      },
+      "disc_sha256": "9e602c60f2c0b89943c76024febe6e270e639036b889f5e0aaf3d379c8427975",
+      "disc_sha256_scope": "the written files concatenated in name order",
+      "external_assets": "none",
+      "note": "Contains the 16-byte hardware id string required by the boot check and no other vendor material; every other byte is a function of the seed and the layout.",
+      "rights": {
+        "code": "original-local-authorized",
+        "generated_data": "original-local-authorized",
+        "redistribution": "not-authorized-pending-owner-decision",
+        "binaries": "generated at test time and never committed"
+      },
+      "generator_sha256": "1ff534def5d201d2972ef26a1dacf74711e4cf1d74b3e7ff53a39a217aaca441"
+    },
+    {
+      "fixture_id": "dreamblast-disc-boot-b-bad_volume_descriptor-v1",
+      "variant": "b",
+      "fault": "bad_volume_descriptor",
+      "generator": {
+        "path": "tools/disc_image.py"
+      },
+      "recipe": {
+        "command": "python3 -I tools/disc_image.py --out build/disc --seed 1 --variant b --fault bad_volume_descriptor",
+        "seed": 1,
+        "runtime": "Python 3.9 or newer; standard library only"
+      },
+      "disc_sha256": "de0f7496de0ef26e34c6212d08c0b7cbe34cfe4e03cadcca58a32c2b80671110",
+      "disc_sha256_scope": "the written files concatenated in name order",
+      "external_assets": "none",
+      "note": "Contains the 16-byte hardware id string required by the boot check and no other vendor material; every other byte is a function of the seed and the layout.",
+      "rights": {
+        "code": "original-local-authorized",
+        "generated_data": "original-local-authorized",
+        "redistribution": "not-authorized-pending-owner-decision",
+        "binaries": "generated at test time and never committed"
+      },
+      "generator_sha256": "1ff534def5d201d2972ef26a1dacf74711e4cf1d74b3e7ff53a39a217aaca441"
+    },
+    {
+      "fixture_id": "dreamblast-disc-boot-a-iso-v1",
+      "variant": "a",
+      "generator": {
+        "path": "tools/disc_image.py"
+      },
+      "recipe": {
+        "command": "python3 -I tools/disc_image.py --out build/disc --seed 1 --variant a --form iso --base-lba 45000",
+        "seed": 1,
+        "runtime": "Python 3.9 or newer; standard library only"
+      },
+      "disc_sha256": "927b9a131f6af63f90c873e06a301ecfb914a78b2e7ae5847af97e4a2be1d0aa",
+      "disc_sha256_scope": "the written image file",
+      "external_assets": "none",
+      "note": "A plain image of the variant a disc from LBA 45000 through 45207 with deterministic filler where the generator has no data sector; the same hardware id string as the variant a disc and no other vendor material.",
+      "rights": {
+        "code": "original-local-authorized",
+        "generated_data": "original-local-authorized",
+        "redistribution": "not-authorized-pending-owner-decision",
+        "binaries": "generated at test time and never committed"
+      },
+      "generator_sha256": "1ff534def5d201d2972ef26a1dacf74711e4cf1d74b3e7ff53a39a217aaca441"
+    },
+    {
+      "fixture_id": "dreamblast-disc-boot-a-raw-v1",
+      "variant": "a",
+      "generator": {
+        "path": "tools/disc_image.py"
+      },
+      "recipe": {
+        "command": "python3 -I tools/disc_image.py --out build/disc --seed 1 --variant a --form raw --base-lba 45000",
+        "seed": 1,
+        "runtime": "Python 3.9 or newer; standard library only"
+      },
+      "disc_sha256": "b7679e9b0f8a2077d66151a04fd89fd12704a897857b313fc3f27217330f9eb6",
+      "disc_sha256_scope": "the written image file",
+      "external_assets": "none",
+      "note": "A plain image of the variant a disc from LBA 45000 through 45207 with deterministic filler where the generator has no data sector; the same hardware id string as the variant a disc and no other vendor material.",
+      "rights": {
+        "code": "original-local-authorized",
+        "generated_data": "original-local-authorized",
+        "redistribution": "not-authorized-pending-owner-decision",
+        "binaries": "generated at test time and never committed"
+      },
+      "generator_sha256": "1ff534def5d201d2972ef26a1dacf74711e4cf1d74b3e7ff53a39a217aaca441"
+    },
+    {
+      "fixture_id": "dreamblast-disc-boot-c-v1",
+      "variant": "c",
+      "generator": {
+        "path": "tools/disc_image.py"
+      },
+      "recipe": {
+        "command": "python3 -I tools/disc_image.py --out build/disc --seed 1 --variant c",
+        "seed": 1,
+        "runtime": "Python 3.9 or newer; standard library only"
+      },
+      "disc_sha256": "fbc0da938fc9518d6549f3c0ce806a5214e4ef23efbfc391f94c5edd650bb1bf",
+      "disc_sha256_scope": "the written files concatenated in name order",
+      "external_assets": "none",
+      "note": "A generated disc with a table-driven BIOS vector guest and a second file on a raw data track. The file starts with a seed-derived marker. The same hardware ID string as variant a is the only vendor material.",
+      "rights": {
+        "code": "original-local-authorized",
+        "generated_data": "original-local-authorized",
+        "redistribution": "not-authorized-pending-owner-decision",
+        "binaries": "generated at test time and never committed"
+      },
+      "generator_sha256": "1ff534def5d201d2972ef26a1dacf74711e4cf1d74b3e7ff53a39a217aaca441"
+    },
+    {
+      "fixture_id": "dreamblast-disc-boot-d-v1",
+      "variant": "d",
+      "generator": {
+        "path": "tools/disc_image.py"
+      },
+      "recipe": {
+        "command": "python3 -I tools/disc_image.py --out build/disc --seed 1 --variant d",
+        "seed": 1,
+        "runtime": "Python 3.9 or newer; standard library only"
+      },
+      "disc_sha256": "62cc63aa024cd7a444238d1e16dfd33bceca519a58df7843816a66c780c4cdac",
+      "disc_sha256_scope": "the written files concatenated in name order",
+      "external_assets": "none",
+      "note": "A generated disc with a hand-encoded guest that drives the G1 packet registers directly, and the second file of variant c on a raw data track. The file starts with a seed-derived marker. The same hardware ID string as variant a is the only vendor material.",
+      "rights": {
+        "code": "original-local-authorized",
+        "generated_data": "original-local-authorized",
+        "redistribution": "not-authorized-pending-owner-decision",
+        "binaries": "generated at test time and never committed"
+      },
+      "generator_sha256": "1ff534def5d201d2972ef26a1dacf74711e4cf1d74b3e7ff53a39a217aaca441"
+    }
+  ]
+}

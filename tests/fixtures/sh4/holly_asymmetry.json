@@ -1,0 +1,439 @@
+{
+  "schema": 1,
+  "note": "Asymmetry data of the video-profile guests: pair, LOAD, mask, IMASK and mailbox sentinel values, checked by the test suite against the guest arrays and row tables of the C suite. Only the acknowledge guest stores sentinel words; every other guest array carries none by design and has an empty sentinel row.",
+  "pairs": [
+    {
+      "case": "pair-a",
+      "word": "0x00150104",
+      "out": 21,
+      "in": 260,
+      "state": "pinned"
+    },
+    {
+      "case": "pair-b",
+      "word": "0x00150208",
+      "out": 21,
+      "in": 520,
+      "state": "pinned"
+    },
+    {
+      "case": "pair-c",
+      "word": "0x00150105",
+      "out": 21,
+      "in": 261,
+      "state": "pinned"
+    },
+    {
+      "case": "line-above-vcount",
+      "word": "0x00150258",
+      "out": 21,
+      "in": 600,
+      "state": "pinned"
+    },
+    {
+      "case": "pair-d",
+      "word": "0x001A0104",
+      "out": 26,
+      "in": 260,
+      "state": "pinned"
+    },
+    {
+      "case": "symmetric-trap",
+      "word": "0x00640064",
+      "out": 100,
+      "in": 100,
+      "state": "control"
+    }
+  ],
+  "loads": [
+    {
+      "case": "suite_ack_words",
+      "word": "0x020C0359",
+      "columns": 858,
+      "state": "pinned"
+    },
+    {
+      "case": "suite_bits_words",
+      "word": "0x020C0359",
+      "columns": 858,
+      "state": "pinned"
+    },
+    {
+      "case": "suite_bl_words",
+      "word": "0x020C0359",
+      "columns": 858,
+      "state": "pinned"
+    },
+    {
+      "case": "suite_l1_words",
+      "word": "0x020C0359",
+      "columns": 858,
+      "state": "pinned"
+    },
+    {
+      "case": "suite_l2_words",
+      "word": "0x020C0359",
+      "columns": 858,
+      "state": "pinned"
+    },
+    {
+      "case": "suite_l3_words",
+      "word": "0x020C0359",
+      "columns": 858,
+      "state": "pinned"
+    },
+    {
+      "case": "suite_lines_words",
+      "word": "0x020C0359",
+      "columns": 858,
+      "state": "pinned"
+    },
+    {
+      "case": "suite_main_words",
+      "word": "0x020C0359",
+      "columns": 858,
+      "state": "pinned"
+    },
+    {
+      "case": "suite_neg_words",
+      "word": "0x020C0359",
+      "columns": 858,
+      "state": "pinned"
+    },
+    {
+      "case": "suite_prio_words",
+      "word": "0x020C0359",
+      "columns": 858,
+      "state": "pinned"
+    },
+    {
+      "case": "suite_sched_words",
+      "word": "0x020C0359",
+      "columns": 858,
+      "state": "pinned"
+    },
+    {
+      "case": "suite_stat_words",
+      "word": "0x020C0359",
+      "columns": 858,
+      "state": "pinned"
+    },
+    {
+      "case": "col859-out26-before",
+      "word": "0x020C035A",
+      "columns": 859,
+      "state": "patched"
+    },
+    {
+      "case": "col859-out26-at",
+      "word": "0x020C035A",
+      "columns": 859,
+      "state": "patched"
+    },
+    {
+      "case": "suite_coin_words",
+      "word": "0x020C0359",
+      "columns": 858,
+      "state": "pinned"
+    },
+    {
+      "case": "suite_vtimer_words",
+      "word": "0x020C0359",
+      "columns": 858,
+      "state": "pinned"
+    }
+  ],
+  "mask_rows": [
+    {
+      "case": "iml2",
+      "address_low": "0x6910",
+      "intevt": "0x000003A0",
+      "iml": "0x00000008",
+      "state": "pinned"
+    },
+    {
+      "case": "iml4",
+      "address_low": "0x6920",
+      "intevt": "0x00000360",
+      "iml": "0x00000008",
+      "state": "pinned"
+    },
+    {
+      "case": "iml6",
+      "address_low": "0x6930",
+      "intevt": "0x00000320",
+      "iml": "0x00000008",
+      "state": "pinned"
+    }
+  ],
+  "imask_rows": [
+    {
+      "case": "l6-imask5",
+      "level": 6,
+      "imask": 5,
+      "enters": 1,
+      "state": "pinned"
+    },
+    {
+      "case": "l6-imask6",
+      "level": 6,
+      "imask": 6,
+      "enters": 0,
+      "state": "pinned"
+    },
+    {
+      "case": "l6-imask7",
+      "level": 6,
+      "imask": 7,
+      "enters": 0,
+      "state": "pinned"
+    },
+    {
+      "case": "l4-imask3",
+      "level": 4,
+      "imask": 3,
+      "enters": 1,
+      "state": "pinned"
+    },
+    {
+      "case": "l4-imask4",
+      "level": 4,
+      "imask": 4,
+      "enters": 0,
+      "state": "pinned"
+    },
+    {
+      "case": "l2-imask1",
+      "level": 2,
+      "imask": 1,
+      "enters": 1,
+      "state": "pinned"
+    },
+    {
+      "case": "l2-imask2",
+      "level": 2,
+      "imask": 2,
+      "enters": 0,
+      "state": "pinned"
+    },
+    {
+      "case": "l6-imask0",
+      "level": 6,
+      "imask": 0,
+      "enters": 1,
+      "state": "pinned"
+    },
+    {
+      "case": "l4-imask0",
+      "level": 4,
+      "imask": 0,
+      "enters": 1,
+      "state": "pinned"
+    },
+    {
+      "case": "l2-imask0",
+      "level": 2,
+      "imask": 0,
+      "enters": 1,
+      "state": "pinned"
+    }
+  ],
+  "sentinels": [
+    {
+      "array": "suite_ack_words",
+      "slots": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "values": [
+        "0xFFFFFFFF",
+        "0xFFFFFFFF",
+        "0xFFFFFFFF",
+        "0xFFFFFFFF",
+        "0xFFFFFFFF",
+        "0xFFFFFFFF",
+        "0xFFFFFFFF",
+        "0xFFFFFFFF",
+        "0xFFFFFFFF",
+        "0xFFFFFFFF",
+        "0xFFFFFFFF"
+      ],
+      "introduced_in": "base"
+    },
+    {
+      "array": "suite_bits_words",
+      "slots": [],
+      "values": [],
+      "introduced_in": "base"
+    },
+    {
+      "array": "suite_bl_words",
+      "slots": [],
+      "values": [],
+      "introduced_in": "base"
+    },
+    {
+      "array": "suite_clock_literal_words",
+      "slots": [],
+      "values": [],
+      "introduced_in": "phase"
+    },
+    {
+      "array": "suite_clock_prologue_words",
+      "slots": [],
+      "values": [],
+      "introduced_in": "phase"
+    },
+    {
+      "array": "suite_const_words",
+      "slots": [],
+      "values": [],
+      "introduced_in": "base"
+    },
+    {
+      "array": "suite_ent_handler_words",
+      "slots": [],
+      "values": [],
+      "introduced_in": "base"
+    },
+    {
+      "array": "suite_handler_words",
+      "slots": [],
+      "values": [],
+      "introduced_in": "base"
+    },
+    {
+      "array": "suite_l1_words",
+      "slots": [],
+      "values": [],
+      "introduced_in": "base"
+    },
+    {
+      "array": "suite_l2_words",
+      "slots": [],
+      "values": [],
+      "introduced_in": "base"
+    },
+    {
+      "array": "suite_l3_words",
+      "slots": [],
+      "values": [],
+      "introduced_in": "base"
+    },
+    {
+      "array": "suite_lines_words",
+      "slots": [],
+      "values": [],
+      "introduced_in": "base"
+    },
+    {
+      "array": "suite_main_words",
+      "slots": [],
+      "values": [],
+      "introduced_in": "base"
+    },
+    {
+      "array": "suite_neg_words",
+      "slots": [],
+      "values": [],
+      "introduced_in": "base"
+    },
+    {
+      "array": "suite_prio_handler_words",
+      "slots": [],
+      "values": [],
+      "introduced_in": "base"
+    },
+    {
+      "array": "suite_prio_words",
+      "slots": [],
+      "values": [],
+      "introduced_in": "base"
+    },
+    {
+      "array": "suite_sched_words",
+      "slots": [],
+      "values": [],
+      "introduced_in": "base"
+    },
+    {
+      "array": "suite_stat_words",
+      "slots": [],
+      "values": [],
+      "introduced_in": "base"
+    },
+    {
+      "array": "suite_diagnostic_words",
+      "slots": [],
+      "values": [],
+      "introduced_in": "phase"
+    },
+    {
+      "array": "suite_stops_words",
+      "slots": [],
+      "values": [],
+      "introduced_in": "phase"
+    },
+    {
+      "array": "suite_coin_words",
+      "slots": [],
+      "values": [],
+      "introduced_in": "phase"
+    },
+    {
+      "array": "suite_coin_handler_words",
+      "slots": [],
+      "values": [],
+      "introduced_in": "phase"
+    },
+    {
+      "array": "suite_vtimer_words",
+      "slots": [],
+      "values": [],
+      "introduced_in": "phase"
+    },
+    {
+      "array": "suite_vtimer_handler_words",
+      "slots": [],
+      "values": [],
+      "introduced_in": "phase"
+    }
+  ],
+  "exemptions": [
+    {
+      "scope": "pairs",
+      "subjects": [
+        "symmetric-trap"
+      ],
+      "rule": "in-differs-out",
+      "reason": "A control row used only by the schedule model self-test: the symmetric pair is the value that shows a swap cannot be detected, and no guest stores it."
+    },
+    {
+      "scope": "mask_rows",
+      "subjects": [
+        "iml2",
+        "iml4",
+        "iml6"
+      ],
+      "rule": "iml-values-distinct",
+      "reason": "The three level rows patch only the mask address of the one counting guest, whose mask value is the single vblank-in bit; the rows are separated by their mask address and by their distinct expected INTEVT, and a mutant that mixes the levels changes that INTEVT."
+    },
+    {
+      "scope": "sentinels",
+      "subjects": [
+        "suite_ack_words"
+      ],
+      "rule": "sentinel-non-uniform",
+      "reason": "The acknowledge guest stores one all-ones word in eleven mailbox slots, and each slot is compared with its own distinct final value after the guest runs, so a slot written or cleared out of order shows against a different expected word."
+    }
+  ]
+}

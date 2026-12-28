@@ -1,0 +1,360 @@
+{
+ "schema": 1,
+ "rows": [
+  {
+   "id": "greeting-text",
+   "value": "Hello, world!",
+   "source": "the string constant read by the string-drawing routine",
+   "grade": "listing",
+   "derived": ""
+  },
+  {
+   "id": "text-x",
+   "value": 0,
+   "source": "the x argument the entry routine passes to the string-drawing routine",
+   "grade": "listing",
+   "derived": ""
+  },
+  {
+   "id": "text-y",
+   "value": 0,
+   "source": "the y argument the entry routine passes to the string-drawing routine",
+   "grade": "listing",
+   "derived": ""
+  },
+  {
+   "id": "ink-rgb",
+   "value": 65535,
+   "source": "the colour argument (minus one) the entry routine passes",
+   "grade": "listing",
+   "derived": "low 16 bits of -1"
+  },
+  {
+   "id": "background",
+   "value": 0,
+   "source": "the colour argument the entry routine passes to the clearing routine",
+   "grade": "listing",
+   "derived": ""
+  },
+  {
+   "id": "screen-width",
+   "value": 640,
+   "source": "the pixel count constant of the clearing routine and the draw modulus",
+   "grade": "listing",
+   "derived": ""
+  },
+  {
+   "id": "screen-height",
+   "value": 480,
+   "source": "the pixel count constant of the clearing routine",
+   "grade": "listing",
+   "derived": "640*480 pixels cleared"
+  },
+  {
+   "id": "line-bytes",
+   "value": 1280,
+   "source": "the destination address arithmetic of the character routine (y times 5 shifted left 8)",
+   "grade": "listing",
+   "derived": ""
+  },
+  {
+   "id": "glyph-width",
+   "value": 12,
+   "source": "the per-line pixel loop count of the character routine",
+   "grade": "listing",
+   "derived": ""
+  },
+  {
+   "id": "glyph-height",
+   "value": 24,
+   "source": "the line loop count of the character routine",
+   "grade": "listing",
+   "derived": ""
+  },
+  {
+   "id": "glyph-advance",
+   "value": 12,
+   "source": "the x step the string routine adds after each character",
+   "grade": "listing",
+   "derived": ""
+  },
+  {
+   "id": "glyph-bytes",
+   "value": 36,
+   "source": "the offset arithmetic times 36 in the character routine",
+   "grade": "listing",
+   "derived": "ceil(24*12/8)"
+  },
+  {
+   "id": "bit-order",
+   "value": "msb-first-set-draws",
+   "source": "the rotate-left then branch-on-clear loop of the character routine",
+   "grade": "listing",
+   "derived": ""
+  },
+  {
+   "id": "index-rule",
+   "value": {
+    "first": 33,
+    "last": 126,
+    "offset": -32
+   },
+   "source": "the range compare and subtract of the character routine",
+   "grade": "listing",
+   "derived": ""
+  },
+  {
+   "id": "blank-index",
+   "value": 288,
+   "source": "the blank selection (constant 72 shifted left by 2) of the character routine",
+   "grade": "listing",
+   "derived": ""
+  },
+  {
+   "id": "vram-base",
+   "value": 2768240640,
+   "source": "the video memory base constant of the character and clearing routines",
+   "grade": "listing",
+   "derived": "0xA5000000"
+  },
+  {
+   "id": "vram-bytes",
+   "value": 614400,
+   "source": "the 640 by 480 16-bit window",
+   "grade": "listing",
+   "derived": ""
+  },
+  {
+   "id": "font-vector",
+   "value": 2348810420,
+   "source": "the long the character routine reads to find the font lookup routine",
+   "grade": "declared",
+   "derived": "supplied by the host image; the Core installs nothing"
+  },
+  {
+   "id": "exit-rule",
+   "value": {
+    "pr_at_entry": 0,
+    "final_fetch": 0,
+    "stop": "fetch-fault"
+   },
+   "source": "the entry routine saves PR and returns through it",
+   "grade": "declared",
+   "derived": "PR is 0 on a fresh video instance, so the last return fetches at 0"
+  },
+  {
+   "id": "uncached-alias",
+   "value": {
+    "first": 2885681152,
+    "last": 2902458367
+   },
+   "source": "the linked-address hop that ORs 0xA0000000",
+   "grade": "declared",
+   "derived": "fetch, PC-relative reads and the data accesses of the later load and store forms in the video profile; the older MOV.B/W/L @Rm,Rn and Rm,@Rn forms do not use it"
+  },
+  {
+   "id": "cache-control",
+   "value": {
+    "address": 4278190108,
+    "value": 2317,
+    "from": "alias-only"
+   },
+   "source": "the cache setup store",
+   "grade": "declared",
+   "derived": ""
+  },
+  {
+   "id": "cable-port",
+   "value": {
+    "long": 4286578732,
+    "reads_back_last_written": true,
+    "reset": 0,
+    "word": 4286578736,
+    "word_value": 0,
+    "vga_bits_clear": [
+     9,
+     8
+    ],
+    "other": "refuse"
+   },
+   "source": "the cable check routine",
+   "grade": "declared",
+   "derived": ""
+  },
+  {
+   "id": "pref-rule",
+   "value": "PREF outside 0xE0000000-0xE3FFFFFF is a no-op; the store-queue range still stops",
+   "source": "the character routine prefetches the font table",
+   "grade": "declared",
+   "derived": ""
+  },
+  {
+   "id": "register-sequence",
+   "value": [
+    [
+     2690613256,
+     0
+    ],
+    [
+     2690613312,
+     0
+    ],
+    [
+     2690613332,
+     1280
+    ],
+    [
+     2690613456,
+     256
+    ],
+    [
+     2690613488,
+     2359332
+    ],
+    [
+     2690613468,
+     2359812
+    ],
+    [
+     2690613484,
+     164
+    ],
+    [
+     2691705856,
+     0
+    ]
+   ],
+   "source": "the ordered non-RAM stores observed in the write log",
+   "grade": "declared",
+   "derived": "program order only; cursor reset with the machine"
+  },
+  {
+   "id": "sequence-conditions",
+   "value": {
+    "sof2": "only after the display control word holds the 640x480 row control with the clock bit masked equal to 1",
+    "size_words": "only with the size word 0x00177D3F"
+   },
+   "source": "the write log",
+   "grade": "declared",
+   "derived": ""
+  },
+  {
+   "id": "admitted-rows",
+   "value": [
+    {
+     "name": "OR Rm,Rn",
+     "mask": 61455,
+     "match": 8203
+    },
+    {
+     "name": "AND Rm,Rn",
+     "mask": 61455,
+     "match": 8201
+    },
+    {
+     "name": "STS PR,Rn",
+     "mask": 61695,
+     "match": 42
+    },
+    {
+     "name": "LDS Rm,PR",
+     "mask": 61695,
+     "match": 16426
+    },
+    {
+     "name": "BSR",
+     "mask": 61440,
+     "match": 45056
+    },
+    {
+     "name": "JSR @Rm",
+     "mask": 61695,
+     "match": 16395
+    },
+    {
+     "name": "RTS",
+     "mask": 65535,
+     "match": 11
+    },
+    {
+     "name": "MOVA @(disp,PC),R0",
+     "mask": 65280,
+     "match": 50944
+    },
+    {
+     "name": "BT/S",
+     "mask": 65280,
+     "match": 36096
+    },
+    {
+     "name": "CMP/GT Rm,Rn",
+     "mask": 61455,
+     "match": 12295
+    },
+    {
+     "name": "CMP/GE Rm,Rn",
+     "mask": 61455,
+     "match": 12291
+    },
+    {
+     "name": "SHLL Rn",
+     "mask": 61695,
+     "match": 16384
+    },
+    {
+     "name": "SHLL2 Rn",
+     "mask": 61695,
+     "match": 16392
+    },
+    {
+     "name": "SHLL8 Rn",
+     "mask": 61695,
+     "match": 16408
+    },
+    {
+     "name": "SHLR8 Rn",
+     "mask": 61695,
+     "match": 16409
+    },
+    {
+     "name": "SHLL16 Rn",
+     "mask": 61695,
+     "match": 16424
+    },
+    {
+     "name": "ROTL Rn",
+     "mask": 61695,
+     "match": 16388
+    },
+    {
+     "name": "ROTR Rn",
+     "mask": 61695,
+     "match": 16389
+    },
+    {
+     "name": "MOV.B @Rm+,Rn",
+     "mask": 61455,
+     "match": 24580
+    },
+    {
+     "name": "MOV.B @(R0,Rm),Rn",
+     "mask": 61455,
+     "match": 12
+    },
+    {
+     "name": "MOV.W @(disp,Rm),R0",
+     "mask": 65280,
+     "match": 34048
+    },
+    {
+     "name": "PREF @Rn",
+     "mask": 61695,
+     "match": 131
+    }
+   ],
+   "source": "executed forms read from the disassembly of the relinked image",
+   "grade": "declared",
+   "derived": "every one an existing program-profile row"
+  }
+ ]
+}
